@@ -1,0 +1,35 @@
+---
+// "What's included" cards for a service page. Four items lay out as a 2×2 grid.
+interface Item {
+  title: string;
+  for: string;
+  ticks: string[];
+}
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  lead?: string;
+  items: Item[];
+}
+const { eyebrow = "What's included", heading, lead, items } = Astro.props;
+---
+<section id="services">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{heading}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <div class:list={['cards', { 'cols-2': items.length % 2 === 0 && items.length % 3 !== 0 }]}>
+      {items.map((item) => (
+        <article class="card">
+          <h3>{item.title}</h3>
+          <p class="for">{item.for}</p>
+          <ul class="ticks">
+            {item.ticks.map((t) => <li>{t}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

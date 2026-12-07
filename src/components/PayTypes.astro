@@ -1,0 +1,17 @@
+---
+import { PAY_TYPES } from '../data/plans';
+---
+<h3 class="pay-head">How you pay</h3>
+<p class="pay-sub">Every quote names one of these three, so there is no confusion later.</p>
+<div class="paytypes">
+  {PAY_TYPES.map((t) => (
+    <div class="paytype">
+      <h4>{t.title}</h4>
+      <p class="covers">{t.covers}</p>
+      <dl>
+        <dt>When you pay</dt><dd>{t.when}</dd>
+        <dt>Can it change?</dt><dd>{t.change}</dd>
+      </dl>
+    </div>
+  ))}
+</div>

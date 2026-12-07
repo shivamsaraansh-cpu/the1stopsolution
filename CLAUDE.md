@@ -8,30 +8,59 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Marketing site for **The 1 Stop Solution** (Lucknow-based agency: websites, apps, SEO, ads). It is a single static page — no build step, no package manager, no tests, no linter.
+Marketing site for **The 1 Stop Solution** (Lucknow-based agency: websites, apps, SEO, ads), built with **Astro** as a fully static site (no client framework; a few small inline scripts). No tests or linter beyond `astro check`.
 
-- `index.html` — the entire site: inline `<style>`, markup, and one inline `<script>` at the bottom. External loads are Google Fonts (Plus Jakarta Sans) and Google Tag Manager (`GTM-T2XGS6KG`, top of `<head>`). GTM only loads when the hostname is the prod domain, so the dev site and local previews don't send analytics — keep that guard.
-- `CNAME` — custom domain for GitHub Pages (`the1stopsolution.in`).
-- `netlify.toml` — config for the dev site only (see Deployment).
+```sh
+npm install        # once
+npm run dev        # dev server with hot reload, http://localhost:4321
+npm run build      # static output in dist/
+npm run preview    # serve dist/ (maps /seo-services to seo-services.html like prod does)
+npm run check      # TypeScript + Astro diagnostics
+```
 
-To preview locally, open `index.html` in a browser or serve the folder, e.g. `python3 -m http.server 8000`.
+Node version is in `.nvmrc` (Astro 7 needs Node ≥ 22.23).
+
+### Pages
+
+| URL | File | Purpose |
+|---|---|---|
+| `/` | `src/pages/index.astro` | Home: all services, full pricing, FAQ |
+| `/website-development` | `src/pages/website-development.astro` | "Build" landing page (websites, stores, apps) |
+| `/seo-services` | `src/pages/seo-services.astro` | "Get found" landing page (SEO, local SEO) |
+| `/google-ads-management` | `src/pages/google-ads-management.astro` | "Get leads" landing page (Google/Meta ads) |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Generated from the files in `src/pages` |
+
+The service landing pages are what Google Ads campaigns point at — keep their URLs stable. Pages build as `name.html` (`build.format: 'file'`, `trailingSlash: 'never'`) and are served without the extension, so canonicals and ad URLs have no trailing slash.
+
+### Layout
+
+- `src/data/` — **single source of truth** for content shared across pages:
+  - `site.ts` — business details (phone, email, address, WhatsApp number), GTM id + prod hostnames, `NAV` (desktop and mobile nav both render from it), lead-form `NEEDS`, helpers `inr()`, `whatsappLink()`, `pagePath()`.
+  - `plans.ts` — pricing plans, the `PAY_TYPES` cards, and the derived JSON-LD `PRICE_RANGE` (lowest plan price).
+  - `services.ts` — the three services (home cards, landing page URLs, pre-selected form "need"), and `serviceSchema()` for landing-page JSON-LD.
+  - `faqs.ts` — all FAQs with ids; home shows all, landing pages pick with `faqsById([...])` (a typo fails the build).
+  - `team.ts` — founders and photos.
+- `src/layouts/Base.astro` — every page's shell: `<head>` (GTM, meta/OG, canonical, fonts, JSON-LD), header, footer, floating WhatsApp button, legal dialog, reload-to-top script. Pages pass `title`, `description`, optional `ogTitle`/`ogDescription` and extra `schema` objects.
+- `src/components/` — sections (`Hero`, `Problem`, `ServiceCards`, `Included`, `Pricing`, `CostBreakdown`, `Process`, `OtherServices`, `Team`, `Faq`, `Contact`) and parts (`PlanCard`, `KickstartCard`, `PayTypes`, `PricingFine`, `Icon`, `Header`, `Footer`, `WhatsAppFloat`, `LegalDialog`). Component `<script>`s are bundled by Astro and run once per page.
+- `src/styles/global.css` — all CSS, imported once by `Base.astro`.
+- `src/assets/` — logo and team photos (already small WebP, used as-is via `img.src`; no re-encoding).
+- `public/` — copied to the site root untouched: `CNAME`, favicons, `robots.txt`.
 
 ## Deployment
 
-- **Prod**: `main` branch → GitHub Pages → https://the1stopsolution.in. GitHub Pages ignores `netlify.toml`.
-- **Dev**: `develop` branch → Netlify → dev.the1stopsolution.in. `netlify.toml` publishes the repo root and sends `X-Robots-Tag: noindex, nofollow` so the dev site doesn't compete with prod in search. Keep that header.
+- **Prod**: push to `main` → `.github/workflows/deploy-pages.yml` builds and deploys to GitHub Pages → https://the1stopsolution.in. Repo Settings → Pages → Source must be **GitHub Actions**. GitHub Pages ignores `netlify.toml`.
+- **Dev**: `develop` branch → Netlify → dev.the1stopsolution.in. `netlify.toml` runs `npm run build`, publishes `dist/`, and sends `X-Robots-Tag: noindex, nofollow` so the dev site doesn't compete with prod in search. Keep that header.
+- GTM (`GTM-T2XGS6KG`) only loads when the hostname is in `SITE.prodHosts`, so the dev site and local previews don't send analytics — keep that guard (it's in `Base.astro`).
 
-## Page structure and behaviour
+## Behaviour that spans files
 
-Sections in `<main>` are anchored by id and linked from both the desktop nav and the `#mobile-menu`: `#services`, `#pricing`, `#how`, `#team`, `#faq`, `#contact`. When adding/renaming a section, update both navs.
+- **Contact details** live only in `src/data/site.ts`. JSON-LD, visible markup, legal text and the lead-form script all read from there.
+- **Pricing → contact form**: plan buttons carry `data-plan={plan.formValue}`; the `#f-plan` options are generated from the same `formValue`s (`FORM_PLAN_ORDER`), so they always match. Clicking a plan button pre-selects the package. A plan whose `formValue` isn't in `FORM_PLAN_ORDER` must reuse an existing one (as `seo` reuses the ads/SEO option).
+- **Lead form (`#lead-form`, `Contact.astro`)** has no backend. On submit it builds a plain-text message and opens WhatsApp (`wa.me`) or a `mailto:` link, chosen by the submit button's `data-via` (`whatsapp` default, or `email`). The first line names the page the lead came from (`data-source`). Field `name`s (`fullname`, `phone`, `business`, `need`, `plan`, `message`) are read by the script, so renaming one means updating it. Only name and phone are required (custom validity messages). Landing pages pre-select "What do you need?" via the `need` prop.
+- **Legal dialog (`LegalDialog.astro`)**: Privacy / Terms / Refund / Disclaimer are `.legal-tab` sections with ids `legal-<tab>`. Any element with `data-legal="<tab>"` opens it on that tab; tab buttons use `data-tab="<tab>"`. A new tab needs a section and a button.
+- **Section anchors** (`#services`, `#pricing`, `#how`, `#team`, `#faq`, `#contact`): header/footer links use `/#id` so they work from every page. Landing pages reuse the same ids for their own sections; the header still links to the home page's sections.
+- **New page**: add `src/pages/<slug>.astro` using `Base`; it appears in the sitemap automatically (add to `EXCLUDE` in `sitemap.xml.ts` if it shouldn't). For a new service landing page, also add it to `SERVICES` so it shows in the home cards, footer and "Pair it with" section.
 
-Things that span multiple places and must stay in sync:
+## Styling and copy conventions
 
-- **Contact details** (phone, email, address) appear in the JSON-LD `<script type="application/ld+json">` in `<head>`, in visible markup (contact section/footer), and in the JS constants `WHATSAPP_NUMBER` / `EMAIL` at the top of the inline script. Change all of them together.
-- **Pricing → contact form**: buttons with `data-plan="..."` pre-select the `#f-plan` `<select>`. A `data-plan` value must match an `<option>` value in `#f-plan`. The JSON-LD `priceRange` should reflect the lowest plan price.
-- **Lead form (`#lead-form`)** has no backend. On submit it builds a plain-text message from the fields and opens either WhatsApp (`wa.me`) or a `mailto:` link, chosen by the submit button's `data-via` attribute (`whatsapp` default, or `email`). Field `name` attributes (`fullname`, `phone`, `business`, `need`, `plan`, `message`) are read directly by the script, so renaming them requires updating the handler. Only name and phone are required (custom validity messages).
-- **Legal dialog (`<dialog id="legal">`)**: Privacy / Terms / Refund / Disclaimer live as `.legal-tab` sections with ids `legal-<tab>`. Footer links call `openLegal('<tab>')`; tab buttons use `data-tab="<tab>"`. A new tab needs a matching section id and button.
-
-## Styling conventions
-
-Colors and shared values are CSS custom properties on `:root` (`--navy`, `--blue`, `--cyan`, `--ink`, `--text`, `--muted`, `--line`, `--bg`, `--bg-2`, …). Use these variables rather than hardcoding colors. SEO/meta tags (`description`, canonical, Open Graph, `theme-color`) live in `<head>` and should be updated if the site's positioning or copy changes significantly.
+Colors and shared values are CSS custom properties on `:root` (`--navy`, `--blue`, `--cyan`, `--ink`, `--text`, `--muted`, `--line`, `--bg`, `--bg-2`, …). Use these variables rather than hardcoding colors. Prices are written with `inr()` from numbers in the data files, not typed as strings. Landing-page copy only makes claims that the Terms, Refund policy or existing pricing already state — no invented stats, testimonials or guarantees. Update each page's `title`/`description` if its positioning changes.

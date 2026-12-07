@@ -1,0 +1,64 @@
+---
+// Landing page for "Get leads": Google and Meta ads, landing pages and lead follow-up.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Included from '../components/Included.astro';
+import CostBreakdown from '../components/CostBreakdown.astro';
+import Process from '../components/Process.astro';
+import OtherServices from '../components/OtherServices.astro';
+import Team from '../components/Team.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { faqsById } from '../data/faqs';
+import { service, serviceSchema } from '../data/services';
+import { inr } from '../data/site';
+
+const s = service('leads');
+const description = `Google and Meta ads set up and managed, with a landing page, leads sent to your WhatsApp and a monthly cost-per-lead report. From ${inr(9999)}/month; your ad spend stays in your own account.`;
+---
+<Base
+  title="Google Ads & Meta Ads Management | Lead Generation | The 1 Stop Solution"
+  description={description}
+  ogTitle="Ads that bring calls and WhatsApp enquiries | The 1 Stop Solution"
+  ogDescription={`Google and Meta ads managed from ${inr(9999)}/month, with a monthly cost-per-lead report.`}
+  schema={[serviceSchema({ id: 'leads', name: s.pageName, serviceType: 'Pay-per-click advertising management', description, minPrice: 9999 })]}
+>
+  <Hero
+    eyebrow="Get leads · Google and Meta ads"
+    lead={`We set up and run your Google and Meta (Instagram, Facebook) ads, build the landing page, and send every lead straight to your WhatsApp or CRM. Management from ${inr(9999)} a month, and a report every month on what each lead cost you.`}
+    promises={['Ad spend stays in your own ad account', 'Cost per lead reported monthly', 'Price locked for 12 months']}
+    whatsappText="Hi, I found you on the1stopsolution.in and want to discuss Google or Meta ads."
+  >Ads that bring <em>calls and WhatsApp enquiries</em>, not just clicks.</Hero>
+
+  <Included
+    heading="Everything between the ad and the enquiry"
+    lead="Clicks don't pay the bills. We set up the whole path from ad to enquiry, and measure what each lead costs."
+    items={[
+      {
+        title: 'Google and Meta ads',
+        for: 'Search, Instagram and Facebook',
+        ticks: ['Google Ads for people searching for what you sell', 'Meta ads on Instagram and Facebook', 'Campaigns run from your own ad accounts'],
+      },
+      {
+        title: 'Landing page and tracking',
+        for: 'Included in the one-time setup',
+        ticks: ['A landing page built to convert', 'Conversion tracking, so you see which ads bring leads', 'WhatsApp follow-up set up for new leads'],
+      },
+      {
+        title: 'Leads and reporting',
+        for: 'Know exactly what you get',
+        ticks: ['Leads sent straight to WhatsApp or your CRM', 'Cost-per-lead tracking, so you see what works', 'A monthly report on leads and cost per lead'],
+      },
+    ]}
+  />
+
+  <CostBreakdown />
+  <Process />
+  <OtherServices current="leads" />
+  <Team />
+  <Faq
+    items={faqsById(['ad-spend', 'price-increase', 'cancel-monthly', 'not-included', 'ownership', 'other-city'])}
+    heading="Questions about ads"
+  />
+  <Contact heading="Want more enquiries? Tell us about your business." need={s.need} />
+</Base>
