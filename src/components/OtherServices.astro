@@ -1,0 +1,32 @@
+---
+// Links to the other two services from a service page.
+import Icon from './Icon.astro';
+import { SERVICES, type Service } from '../data/services';
+
+interface Props {
+  current: Service['id'];
+}
+const others = SERVICES.filter((s) => s.id !== Astro.props.current);
+---
+<section class="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">One team for all of it</span>
+      <h2>Pair it with the rest of the plan</h2>
+      <p class="lead">Add another service whenever you're ready. Same team, same monthly report, one invoice.</p>
+    </div>
+    <div class="cards cols-2">
+      {others.map((s) => (
+        <article class="card">
+          <div class="icon"><Icon name={s.icon} /></div>
+          <h3>{s.name}</h3>
+          <p class="for">{s.for}</p>
+          <ul class="ticks">
+            {s.summary.map((t) => <li>{t}</li>)}
+          </ul>
+          <a class="card-link" href={s.href}>{s.pageName} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import type { Plan } from '../data/plans';
+import { inr } from '../data/site';
+
+interface Props {
+  plan: Plan;
+  /** Where the button goes. Defaults to the contact form on the same page. */
+  href?: string;
+}
+const { plan, href = '#contact' } = Astro.props;
+---
+<article class:list={['plan', { featured: plan.featured }]}>
+  {plan.badge && <span class="badge">{plan.badge}</span>}
+  <span class="tag">{plan.tag}</span>
+  <h3>{plan.title}</h3>
+  <p class="who">{plan.who}</p>
+  <div class="price">{plan.from && <span class="from">from</span>} {inr(plan.price)}{plan.suffix && <> <small>{plan.suffix}</small></>}</div>
+  {plan.plus && <p class="plus">{plan.plus}</p>}
+  <ul class="ticks">
+    {plan.ticks.map((t) => <li>{t}</li>)}
+  </ul>
+  {plan.credit && <p class="credit">{plan.credit}</p>}
+  <p class="pay" set:html={plan.pay} />
+  <a class={`btn btn-${plan.ctaStyle}`} href={href} data-plan={plan.formValue}>{plan.cta}</a>
+</article>

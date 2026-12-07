@@ -1,8 +1,12 @@
 # Netlify config for the dev site (dev.the1stopsolution.in, deployed from `develop`).
-# Prod is served by GitHub Pages, which ignores this file.
+# Prod is served by GitHub Pages (see .github/workflows/deploy-pages.yml), which ignores this file.
 
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
 
 # Keep the dev site out of search engines so it doesn't compete with prod.
 [[headers]]

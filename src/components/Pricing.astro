@@ -1,0 +1,39 @@
+---
+// Pricing section. With no props it is the home page's full pricing: three plans,
+// Kickstart, how you pay and the small print. Service pages pass a subset.
+import PlanCard from './PlanCard.astro';
+import KickstartCard from './KickstartCard.astro';
+import PayTypes from './PayTypes.astro';
+import PricingFine from './PricingFine.astro';
+import { PLANS, type Plan } from '../data/plans';
+
+interface Props {
+  plans?: Plan['id'][];
+  kickstart?: boolean; // the wide Kickstart card under the plans
+  payTypes?: boolean;
+  heading?: string;
+  lead?: string;
+}
+const {
+  plans = ['website', 'leads', 'custom'],
+  kickstart = true,
+  payTypes = true,
+  heading = 'Clear prices. You always know how you pay.',
+  lead = 'Every project starts with a free call and a written quote. Each price below says whether it is one-time, paid in milestones, or monthly.',
+} = Astro.props;
+---
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Pricing</span>
+      <h2>{heading}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class:list={['plans', { 'cols-2': plans.length === 2, 'cols-1': plans.length === 1 }]}>
+      {plans.map((id) => <PlanCard plan={PLANS[id]} />)}
+    </div>
+    {kickstart && <KickstartCard />}
+    {payTypes && <PayTypes />}
+    <PricingFine />
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { TEAM } from '../data/team';
+---
+<section id="team">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Who you'll work with</span>
+      <h2>Three founders. You talk to us directly.</h2>
+      <p class="lead">No account managers passing messages. The people who plan your project are the people who build and run it.</p>
+    </div>
+    <div class="team">
+      {TEAM.map((p) => (
+        <div class="person">
+          <img src={p.photo.src} alt={p.name} width="112" height="112" loading="lazy">
+          <h3>{p.name}</h3>
+          <div class="role">{p.role}</div>
+          <p>{p.bio}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

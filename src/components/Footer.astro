@@ -1,0 +1,54 @@
+---
+import logo from '../assets/logo.webp';
+import { SITE } from '../data/site';
+import { SERVICES } from '../data/services';
+
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="logo"><img src={logo.src} alt={SITE.domain} width="136" height="34" loading="lazy"></span>
+        <p>Your one stop solution for websites, mobile apps, SEO and digital marketing. We build it, get it found and turn visitors into enquiries, all under one roof.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          {SERVICES.map((s) => <li><a href={s.href}>{s.pageName}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#how">How we work</a></li>
+          <li><a href="/#team">Team</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><button class="link" data-legal="privacy">Privacy Policy</button></li>
+          <li><button class="link" data-legal="terms">Terms &amp; Conditions</button></li>
+          <li><button class="link" data-legal="refund">Refund &amp; Cancellation</button></li>
+          <li><button class="link" data-legal="disclaimer">Disclaimer &amp; Cookies</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>{SITE.address.street},<br>{SITE.address.locality} {SITE.address.postalCode}, {SITE.address.countryName}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-line">
+      <!-- Add your registered entity name and GSTIN here once you have them, e.g. "The 1 Stop Solution LLP · GSTIN 09XXXXX" -->
+      <span>© {year} {SITE.name} ({SITE.domain}). All rights reserved.</span>
+    </div>
+  </div>
+</footer>

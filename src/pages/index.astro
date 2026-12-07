@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Problem from '../components/Problem.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Pricing from '../components/Pricing.astro';
+import Process from '../components/Process.astro';
+import Team from '../components/Team.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { FAQS } from '../data/faqs';
+import { PLANS } from '../data/plans';
+import { inr } from '../data/site';
+---
+<Base
+  title="The 1 Stop Solution | Websites, Apps, SEO & Lead Generation"
+  description="We build fast websites and apps for small businesses, then run the Google, Meta and SEO campaigns that bring in enquiries. Fixed quotes, and you own everything. Working with businesses across India."
+  ogTitle="The 1 Stop Solution | Websites and apps that bring you customers"
+  ogDescription="One team for your website, app, SEO and ads. Fixed quotes before we start."
+>
+  <Hero
+    eyebrow="Websites · Apps · SEO · Ads"
+    lead={`We build your website or app, then run the Google, Meta and SEO campaigns that turn it into calls, WhatsApp messages and sales. One team, one plan, one invoice. Packages start at ${inr(PLANS.kickstart.price)}.`}
+    promises={['Fixed written quote before we start', 'You own the code, domain and ad accounts', 'Reply within 24 hours']}
+  >Websites and apps that <em>bring you customers</em>, not just visitors.</Hero>
+  <Problem />
+  <ServiceCards />
+  <Pricing />
+  <Process />
+  <Team />
+  <Faq items={FAQS} />
+  <Contact />
+</Base>

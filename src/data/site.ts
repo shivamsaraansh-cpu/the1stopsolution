@@ -1,0 +1,71 @@
+// Business details used across the whole site: visible markup, JSON-LD, the lead form
+// script and WhatsApp links all read from here. Change a detail once, here.
+
+export const SITE = {
+  name: 'The 1 Stop Solution',
+  domain: 'the1stopsolution.in',
+  url: 'https://the1stopsolution.in',
+  email: 'info@the1stopsolution.in',
+  phone: {
+    tel: '+919278251901', // for tel: links
+    display: '+91 92782 51901', // shown to visitors
+    schema: '+91-9278251901', // JSON-LD format
+  },
+  whatsapp: '919278251901', // wa.me number: country code, no "+"
+  address: {
+    street: '545k New Colony Para',
+    locality: 'Lucknow',
+    region: 'Uttar Pradesh',
+    postalCode: '226017',
+    country: 'IN',
+    countryName: 'India',
+  },
+  themeColor: '#0b1736',
+  // Google Tag Manager only loads on these hostnames, so the dev site
+  // (dev.the1stopsolution.in) and local previews don't count as traffic.
+  gtmId: 'GTM-T2XGS6KG',
+  prodHosts: ['the1stopsolution.in', 'www.the1stopsolution.in'],
+} as const;
+
+/** JSON-LD @id of the business, so service pages can point at it as the provider. */
+export const BUSINESS_ID = `${SITE.url}/#business`;
+
+export const WHATSAPP_DEFAULT_TEXT =
+  'Hi, I found you on the1stopsolution.in and want to discuss a project.';
+
+export function whatsappLink(text: string = WHATSAPP_DEFAULT_TEXT): string {
+  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Public path of a page, without ".html": "/" for home, "/seo-services" for a service page.
+ * (At build time Astro.url.pathname is "/index.html" / "/seo-services.html".)
+ */
+export function pagePath(url: URL): string {
+  return url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+}
+
+/** Indian-format rupee amount, e.g. 150000 -> "₹1,50,000". */
+export function inr(amount: number): string {
+  return '₹' + amount.toLocaleString('en-IN');
+}
+
+/** Header and mobile-menu links. Both navs render from this one list. */
+export const NAV = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'How we work', href: '/#how' },
+  { label: 'Team', href: '/#team' },
+  { label: 'FAQ', href: '/#faq' },
+];
+
+/** Options of the "What do you need?" select in the lead form. */
+export const NEEDS = [
+  'New website',
+  'Mobile app',
+  'Online store',
+  'SEO / Google ranking',
+  'Google or Meta ads / more leads',
+  'Not sure yet',
+] as const;
+export type Need = (typeof NEEDS)[number];

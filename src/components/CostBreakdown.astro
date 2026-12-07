@@ -1,0 +1,52 @@
+---
+// Pricing section for the ads page: our fee, setup and ad budget side by side,
+// so it's clear what goes to us and what goes to Google or Meta.
+import PricingFine from './PricingFine.astro';
+import { PLANS } from '../data/plans';
+import { inr } from '../data/site';
+
+const plan = PLANS.leads;
+const costs = [
+  {
+    title: 'Our management fee',
+    amount: `from ${inr(9999)}`,
+    unit: '/ month',
+    text: "Managing your Google or Meta campaigns, plus a monthly report on leads and cost per lead. Billed in advance. 2-month minimum, then cancel with 15 days' notice.",
+  },
+  {
+    title: 'One-time setup',
+    amount: inr(14999),
+    unit: 'once',
+    text: 'Covers your landing page, tracking and WhatsApp follow-up. Paid once, with month one.',
+  },
+  {
+    title: 'Your ad budget',
+    amount: `${inr(15000)}+`,
+    unit: '/ month',
+    text: 'Paid by you directly to Google or Meta, from your own ad account, so you see every rupee. For a local business we suggest at least this much.',
+  },
+];
+---
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Pricing</span>
+      <h2>What you pay, and who you pay it to</h2>
+      <p class="lead">Our fee and your ad budget are kept separate, so you always know what the ads cost and what our work costs.</p>
+    </div>
+    <div class="paytypes">
+      {costs.map((c) => (
+        <div class="paytype">
+          <h4>{c.title}</h4>
+          <p class="cost">{c.amount} <small>{c.unit}</small></p>
+          <p class="covers">{c.text}</p>
+        </div>
+      ))}
+    </div>
+    <p class="cost-note">Your monthly fee is locked for 12 months. It moves to the next tier only if your ad budget grows past your plan's limit for two months in a row.</p>
+    <div class="center">
+      <a class="btn btn-primary" href="#contact" data-plan={plan.formValue}>{plan.cta}</a>
+    </div>
+    <PricingFine />
+  </div>
+</section>
