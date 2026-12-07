@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../data/site';
 
-const EXCLUDE = new Set(['/404']);
+const EXCLUDE = new Set(['/404', '/thank-you']);
 
 const pages = Object.keys(import.meta.glob('./**/*.astro'))
   .map((file) => file.replace(/^\.\//, '/').replace(/\.astro$/, '').replace(/\/index$/, '') || '/')

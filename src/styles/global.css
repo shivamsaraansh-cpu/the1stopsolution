@@ -234,3 +234,17 @@ dialog::backdrop{background:rgba(11,23,54,.65)}
 .paytype .cost{font-size:1.8rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:6px 0 10px}
 .paytype .cost small{font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0}
 .cost-note{text-align:center;color:var(--muted);max-width:620px;margin:28px auto 20px}
+
+/* Lead form: inline errors, status line, honeypot */
+.field-error{margin:6px 0 0;font-size:.85rem;font-weight:600;color:#b91c1c}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#dc2626}
+.form-status{margin:0;padding:12px 14px;border-radius:10px;background:#fef2f2;color:#991b1b;font-size:.92rem;font-weight:600}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+
+/* Thank-you page */
+.thanks .lead{margin-bottom:28px}
+.thanks-note{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:18px 20px;margin:0 0 28px;max-width:680px;color:#e2e8f0}
+.thanks-note strong{color:#fff}
+.steps.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.steps.three{grid-template-columns:1fr}}
