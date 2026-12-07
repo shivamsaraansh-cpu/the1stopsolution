@@ -1,7 +1,7 @@
 ---
-// Contact section and lead form. There is no backend: on submit the script builds a
-// plain-text message and opens WhatsApp (default) or the email app, picked by the
-// submit button's data-via. The script reads fields by their name attribute.
+// Contact section and lead form. Submitting saves the lead to the Google Sheet and goes to
+// /thank-you; "Send on WhatsApp" also opens WhatsApp with the message prefilled. All the
+// logic is in src/scripts/lead-form.ts, which reads fields by their name attribute.
 // Buttons anywhere on the page with data-plan="<formValue>" pre-select the package.
 import Icon from './Icon.astro';
 import { NEEDS, SITE, pagePath, type Need } from '../data/site';
@@ -36,12 +36,13 @@ const source = SITE.domain + (path === '/' ? '' : path);
         <div><label for="f-phone">WhatsApp / phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required></div>
       </div>
       <div class="row">
+        <div><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
         <div><label for="f-biz">Business name <span class="opt">(optional)</span></label><input id="f-biz" name="business" autocomplete="organization"></div>
-        <div><label for="f-need">What do you need?</label>
-          <select id="f-need" name="need">
-            {NEEDS.map((n) => <option selected={n === need}>{n}</option>)}
-          </select>
-        </div>
+      </div>
+      <div><label for="f-need">What do you need?</label>
+        <select id="f-need" name="need">
+          {NEEDS.map((n) => <option selected={n === need}>{n}</option>)}
+        </select>
       </div>
       <div><label for="f-plan">Package <span class="opt">(optional)</span></label>
         <select id="f-plan" name="plan">
@@ -50,63 +51,18 @@ const source = SITE.domain + (path === '/' ? '' : path);
         </select>
       </div>
       <div><label for="f-msg">Anything else? <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" rows="3" placeholder="Your website link, goals, deadline..."></textarea></div>
+      <!-- Honeypot: hidden from people, filled in by spam bots. Leads with it filled are dropped. -->
+      <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="company_website" tabindex="-1" autocomplete="off"></div>
       <div class="form-actions">
         <button type="submit" class="btn btn-wa" data-via="whatsapp"><Icon name="whatsapp" /> Send on WhatsApp</button>
-        <button type="submit" class="btn btn-ghost" data-via="email">Send by email</button>
+        <button type="submit" class="btn btn-ghost" data-via="form">Send enquiry</button>
       </div>
+      <p class="form-status" role="alert" hidden></p>
       <p class="form-note">We only use your details to reply to you. See our <button type="button" class="link inline-link" data-legal="privacy">Privacy Policy</button>.</p>
     </form>
   </div>
 </section>
 
 <script>
-  import { SITE } from '../data/site';
-
-  const form = document.getElementById('lead-form') as HTMLFormElement;
-  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-
-  // Plan buttons pre-select the package in the form
-  document.querySelectorAll<HTMLElement>('[data-plan]').forEach((b) =>
-    b.addEventListener('click', () => {
-      field('plan').value = b.dataset.plan!;
-    }),
-  );
-
-  // Lead form: builds the message and opens WhatsApp or the email app, so no lead is lost
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const submitter = (e as SubmitEvent).submitter as HTMLElement | null;
-    const via = submitter?.dataset.via || 'whatsapp';
-    const nameEl = field('fullname') as HTMLInputElement;
-    const phoneEl = field('phone') as HTMLInputElement;
-    const name = nameEl.value.trim();
-    const phone = phoneEl.value.trim();
-    if (!name || !phone) {
-      const missing = name ? phoneEl : nameEl;
-      missing.focus();
-      missing.setCustomValidity('Please fill this in');
-      missing.reportValidity();
-      return;
-    }
-    const business = field('business').value.trim();
-    const plan = field('plan').value;
-    const message = field('message').value.trim();
-    const lines = [
-      'New enquiry from ' + form.dataset.source,
-      'Name: ' + name,
-      'Phone: ' + phone,
-      business ? 'Business: ' + business : '',
-      'Needs: ' + field('need').value,
-      plan ? 'Package: ' + plan : '',
-      message ? 'Details: ' + message : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
-    if (via === 'email') {
-      location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Website enquiry from ' + name) + '&body=' + encodeURIComponent(lines);
-    } else {
-      window.open('https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(lines), '_blank', 'noopener');
-    }
-  });
-  ['fullname', 'phone'].forEach((n) => field(n).addEventListener('input', (e) => (e.target as HTMLInputElement).setCustomValidity('')));
+  import '../scripts/lead-form';
 </script>

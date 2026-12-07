@@ -16,9 +16,11 @@ interface Props {
   ogDescription?: string;
   /** Extra JSON-LD objects for this page (the business itself is always included). */
   schema?: Record<string, unknown>[];
+  /** Keep this page out of search results (e.g. /thank-you). */
+  noindex?: boolean;
 }
 
-const { title, description, ogTitle = title, ogDescription = description, schema = [] } = Astro.props;
+const { title, description, ogTitle = title, ogDescription = description, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(pagePath(Astro.url), SITE.url).href;
 
 const ORGANIZATION = {
@@ -59,6 +61,7 @@ if (prodHosts.includes(location.hostname)) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
 <link rel="canonical" href={canonical}>
 <meta property="og:type" content="website">
 <meta property="og:url" content={canonical}>
@@ -87,6 +90,14 @@ if (prodHosts.includes(location.hostname)) {
 <LegalDialog />
 
 <script>
+  import { captureAttribution } from '../scripts/attribution';
+  import { trackContactClicks } from '../scripts/tracking';
+
+  // Remember where this visitor came from (ads, UTM tags), for leads they send later.
+  captureAttribution();
+  // WhatsApp / phone / email link clicks → "contact_click" events for GTM.
+  trackContactClicks();
+
   // On refresh, start at the top instead of jumping back to a leftover #section in the URL
   const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
   if (nav?.type === 'reload') {

@@ -1,0 +1,78 @@
+---
+// Shown after the contact form is submitted. Counts the conversion: it sends a
+// "generate_lead" event to GTM once per submitted lead (not on refresh or a direct
+// visit). Kept out of search results and the sitemap.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { SITE, whatsappLink } from '../data/site';
+---
+<Base
+  title="Thank you | The 1 Stop Solution"
+  description="Thanks for your enquiry. We'll reply within 24 hours."
+  noindex
+>
+  <section class="hero thanks">
+    <div class="wrap">
+      <span class="eyebrow">Enquiry received</span>
+      <h1>Thanks<span data-lead-name></span>, <em>we've got your details</em>.</h1>
+      <p class="lead">We'll reply within 24 hours on WhatsApp or a call, with ideas and a rough price. No obligation, no spam.</p>
+      <p class="thanks-note" data-whatsapp-note hidden><strong>WhatsApp should have opened with your message.</strong> If it didn't, tap "Open WhatsApp" below to send it, or just wait for our reply.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href={whatsappLink()} target="_blank" rel="noopener" data-lead-whatsapp><Icon name="whatsapp" /> <span data-whatsapp-label>Chat on WhatsApp</span></a>
+        <a class="btn btn-ghost" href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">What happens next</span>
+        <h2>From your enquiry to a fixed quote</h2>
+      </div>
+      <ol class="steps three">
+        <li><h3>We read your details</h3><p>One of the founders looks at your business and what you need, not an account manager.</p></li>
+        <li><h3>We reply within 24 hours</h3><p>On WhatsApp or a call, to set up a free 20-minute consultation at a time that suits you.</p></li>
+        <li><h3>You get a written proposal</h3><p>Scope, timeline and a fixed price in writing. Nothing starts until you approve it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <ServiceCards />
+</Base>
+
+<script>
+  import { readHandoff, saveHandoff } from '../scripts/lead-handoff';
+  import { track } from '../scripts/tracking';
+
+  const lead = readHandoff();
+  if (lead) {
+    const nameEl = document.querySelector<HTMLElement>('[data-lead-name]');
+    if (nameEl && lead.firstName) nameEl.textContent = ', ' + lead.firstName;
+
+    // Prefill "Open WhatsApp" with the message they sent (or meant to send).
+    const wa = document.querySelector<HTMLAnchorElement>('[data-lead-whatsapp]');
+    if (wa && lead.whatsappUrl) wa.href = lead.whatsappUrl;
+    if (lead.via === 'whatsapp') {
+      document.querySelector<HTMLElement>('[data-whatsapp-note]')!.hidden = false;
+      document.querySelector<HTMLElement>('[data-whatsapp-label]')!.textContent = 'Open WhatsApp';
+    }
+
+    if (!lead.counted) {
+      track('generate_lead', {
+        method: lead.via, // "whatsapp" or "form"
+        need: lead.need,
+        plan: lead.plan || '(not decided)',
+        lead_page: lead.page,
+        // For Google Ads enhanced conversions only. Don't send these to GA4.
+        user_data: {
+          ...(lead.email ? { email: lead.email } : {}),
+          ...(lead.phone ? { phone_number: lead.phone } : {}),
+        },
+      });
+      // Count once, and drop the contact details now they've been used.
+      saveHandoff({ ...lead, counted: true, email: undefined, phone: undefined });
+    }
+  }
+</script>

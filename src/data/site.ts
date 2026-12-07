@@ -27,6 +27,16 @@ export const SITE = {
   prodHosts: ['the1stopsolution.in', 'www.the1stopsolution.in'],
 } as const;
 
+/**
+ * Google Apps Script web app that saves form leads to the Google Sheet and emails the
+ * team (code and setup: integrations/google-sheets/). Paste the deployment's "/exec" URL
+ * here. Set PUBLIC_LEAD_ENDPOINT at build time to send leads somewhere else (e.g. tests).
+ * While this is empty, "Send enquiry" falls back to opening the visitor's email app.
+ */
+export const LEAD_ENDPOINT: string =
+  import.meta.env.PUBLIC_LEAD_ENDPOINT ||
+  'https://script.google.com/macros/s/AKfycbwSfmLHGXaBLaob_3T996sTCdPB3Wp1PXz1a-kEPZ-fR1NnKeG6RUaJOrqlMuCj2BPKrw/exec';
+
 /** JSON-LD @id of the business, so service pages can point at it as the provider. */
 export const BUSINESS_ID = `${SITE.url}/#business`;
 
