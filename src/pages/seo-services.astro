@@ -1,0 +1,70 @@
+---
+// Landing page for "Get found": SEO, local SEO and Google Business Profile.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Included from '../components/Included.astro';
+import Pricing from '../components/Pricing.astro';
+import Process from '../components/Process.astro';
+import OtherServices from '../components/OtherServices.astro';
+import Team from '../components/Team.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { faqsById } from '../data/faqs';
+import { service, serviceSchema } from '../data/services';
+import { inr } from '../data/site';
+
+const s = service('found');
+const description = `Technical SEO, keyword research, on-page optimisation and Google Business Profile setup, with a ranking and traffic report every month. Local SEO from ${inr(9999)}/month.`;
+---
+<Base
+  title="SEO & Local SEO Services | Google Business Profile | The 1 Stop Solution"
+  description={description}
+  ogTitle="Show up when customers search for what you sell | The 1 Stop Solution"
+  ogDescription={`SEO and local search from ${inr(9999)}/month, with a clear monthly report. Start from ${inr(6999)} with Digital Kickstart.`}
+  schema={[serviceSchema({ id: 'found', name: s.pageName, serviceType: 'Search engine optimisation', description, minPrice: 6999 })]}
+>
+  <Hero
+    eyebrow="Get found · SEO and local search"
+    lead={`We fix your site's technical SEO, target the words your customers actually search for, and set up your Google Business Profile so you show up in Maps and local results. Local SEO from ${inr(9999)} a month, or start with a one-time ${inr(6999)} Kickstart.`}
+    promises={['Monthly ranking and traffic report', 'Price locked for 12 months', 'No fake ranking guarantees']}
+    whatsappText="Hi, I found you on the1stopsolution.in and want to discuss SEO for my business."
+  >Show up when customers <em>search for what you sell</em>.</Hero>
+
+  <Included
+    heading="SEO work you can see in a monthly report"
+    lead="No jargon. Every month you see where you rank, how much traffic Google sends you, and what we'll work on next."
+    items={[
+      {
+        title: 'Technical SEO',
+        for: 'Make sure Google can read your site',
+        ticks: ['Technical SEO audit of your site', 'Fixes for the problems the audit finds', 'SEO audit report included in Digital Kickstart'],
+      },
+      {
+        title: 'Keywords and on-page',
+        for: 'Rank for what customers type',
+        ticks: ['Keyword research for your services and area', 'On-page optimisation of titles, headings and content', 'Pages matched to what people search for'],
+      },
+      {
+        title: 'Local search',
+        for: 'Google Maps and "near me" searches',
+        ticks: ['Google Business Profile set up for Maps and local search', 'Monthly ranking and traffic report'],
+      },
+    ]}
+  />
+
+  <Pricing
+    plans={['kickstart', 'seo']}
+    kickstart={false}
+    payTypes={false}
+    heading="Start small, or go monthly"
+    lead="Kickstart is a one-time setup with no monthly fee. Local SEO is monthly, because rankings take steady work."
+  />
+  <Process heading="From first call to first ranking report" />
+  <OtherServices current="found" />
+  <Team />
+  <Faq
+    items={faqsById(['google-guarantee', 'one-time-or-monthly', 'price-increase', 'cancel-monthly', 'not-included', 'ownership', 'other-city'])}
+    heading="Questions about SEO"
+  />
+  <Contact heading="Want to rank higher? Tell us about your business." need={s.need} />
+</Base>

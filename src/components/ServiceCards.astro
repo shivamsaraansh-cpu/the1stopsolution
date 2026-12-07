@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { SERVICES } from '../data/services';
+---
+<section id="services">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">What we do</span>
+      <h2>Build it, get it found, fill it with leads.</h2>
+      <p class="lead">Pick one service or let us run the whole thing.</p>
+    </div>
+    <div class="cards">
+      {SERVICES.map((s) => (
+        <article class="card">
+          <div class="icon"><Icon name={s.icon} /></div>
+          <h3>{s.name}</h3>
+          <p class="for">{s.for}</p>
+          <ul class="ticks">
+            {s.summary.map((t) => <li>{t}</li>)}
+          </ul>
+          <a class="card-link" href={s.href}>{s.pageName} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

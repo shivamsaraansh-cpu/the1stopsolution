@@ -1,0 +1,38 @@
+---
+// Dark hero band. Put the <h1> text in the default slot; wrap the highlighted words in <em>.
+import Icon from './Icon.astro';
+import { whatsappLink } from '../data/site';
+
+interface Props {
+  eyebrow: string;
+  lead: string;
+  promises?: string[];
+  ctaLabel?: string;
+  ctaHref?: string;
+  whatsappText?: string;
+}
+const {
+  eyebrow,
+  lead,
+  promises = [],
+  ctaLabel = 'Get a free consultation',
+  ctaHref = '#contact',
+  whatsappText,
+} = Astro.props;
+---
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1><slot /></h1>
+    <p class="lead">{lead}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href={ctaHref}>{ctaLabel}</a>
+      <a class="btn btn-wa" href={whatsappLink(whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+    </div>
+    {promises.length > 0 && (
+      <ul class="promises">
+        {promises.map((p) => <li>{p}</li>)}
+      </ul>
+    )}
+  </div>
+</section>

@@ -1,0 +1,94 @@
+---
+// Landing page for "Build": websites, online stores, mobile apps and custom builds.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Included from '../components/Included.astro';
+import Pricing from '../components/Pricing.astro';
+import Process from '../components/Process.astro';
+import OtherServices from '../components/OtherServices.astro';
+import Team from '../components/Team.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { faqsById } from '../data/faqs';
+import { service, serviceSchema } from '../data/services';
+import { inr } from '../data/site';
+
+const s = service('build');
+const description = `Business websites from ${inr(19999)}, Shopify and WooCommerce stores from ${inr(59999)}, and Android and iOS apps. Fixed written quote, mobile-first design, and you own everything once it's paid.`;
+---
+<Base
+  title="Website & App Development | Fixed Quotes | The 1 Stop Solution"
+  description={description}
+  ogTitle="Websites and apps built to bring in enquiries | The 1 Stop Solution"
+  ogDescription={`Business websites from ${inr(19999)}, online stores and mobile apps. Fixed written quote before we start.`}
+  schema={[serviceSchema({ id: 'build', name: s.pageName, serviceType: 'Website and mobile app development', description, minPrice: 19999 })]}
+>
+  <Hero
+    eyebrow="Build · Websites, stores and apps"
+    lead={`Business websites from ${inr(19999)}, online stores from ${inr(59999)}, and Android and iOS apps from ${inr(150000)}. You get a fixed written quote before we start, and you own the code, domain and admin access once it's paid.`}
+    promises={['Fixed written quote before we start', 'Mobile-first, with a WhatsApp button', 'Free bug fixes after launch']}
+    whatsappText="Hi, I found you on the1stopsolution.in and want to discuss a website or app."
+  >Websites and apps <em>built to bring in enquiries</em>, not just look good.</Hero>
+
+  <Included
+    heading="Everything you need to sell online"
+    lead="Pick what fits your business. Every website is mobile-first with basic SEO included, and everything we build is handed over to you once it's paid."
+    items={[
+      {
+        title: 'Business websites',
+        for: 'For businesses that need enquiries from their site',
+        ticks: [
+          `Up to 5 pages from ${inr(19999)}, or up to 10 pages with a blog from ${inr(34999)}`,
+          'Mobile-first design that loads fast on mobile',
+          'WhatsApp button and basic SEO included',
+          'Two rounds of revisions included',
+        ],
+      },
+      {
+        title: 'Online stores',
+        for: 'Shopify and WooCommerce',
+        ticks: [
+          `Online store from ${inr(59999)}`,
+          'Mobile-first design and WhatsApp button included',
+          'Payment gateway, theme and plugin costs billed at cost, with no markup',
+          'You own the store, domain and admin access once paid',
+        ],
+      },
+      {
+        title: 'Mobile apps',
+        for: 'Android and iOS, built with Flutter or React Native',
+        ticks: [
+          `Apps from ${inr(150000)}, fixed price after a free scoping call`,
+          'Paid in milestones, each due after you approve the stage before',
+          'Free bug fixes for 60 days after launch',
+          `Optional app care plan from ${inr(4999)} / month`,
+        ],
+      },
+      {
+        title: 'Custom web apps',
+        for: 'Dashboards, portals and integrations',
+        ticks: [
+          'Custom web apps, dashboards and API integrations',
+          'One dedicated point of contact',
+          'You review and approve at each milestone',
+          'Custom code transferred to you once fully paid',
+        ],
+      },
+    ]}
+  />
+
+  <Pricing
+    plans={['website', 'custom']}
+    kickstart={false}
+    heading="Fixed prices, agreed in writing"
+    lead="Every build starts with a free call and a written quote. The price is fixed for the agreed scope, and anything extra is quoted before we start."
+  />
+  <Process heading="From first call to launch" />
+  <OtherServices current="build" />
+  <Team />
+  <Faq
+    items={faqsById(['payments', 'scope-changes', 'not-included', 'after-launch', 'care-plan', 'ownership', 'other-city', 'outside-india'])}
+    heading="Questions about websites and apps"
+  />
+  <Contact heading="Tell us about your website or app. We'll reply within 24 hours." need={s.need} />
+</Base>

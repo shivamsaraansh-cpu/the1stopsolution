@@ -1,0 +1,37 @@
+---
+import logo from '../assets/logo.webp';
+import { NAV, SITE } from '../data/site';
+---
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/#top" aria-label="The 1 Stop Solution home"><img src={logo.src} alt={SITE.domain} width="160" height="40"></a>
+    <ul>
+      {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+    <div class="nav-cta">
+      <a class="nav-phone" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
+      <a class="btn btn-primary" href="/#contact">Free consultation</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu">
+    {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
+    <a class="btn btn-primary" href="/#contact" style="margin-top:8px;color:#fff">Get a free consultation</a>
+  </nav>
+</header>
+
+<script>
+  const menu = document.getElementById('mobile-menu')!;
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }),
+  );
+</script>
