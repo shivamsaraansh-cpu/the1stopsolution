@@ -1,0 +1,31 @@
+// Google Tag Manager events. GTM only loads on the prod domain (see Base.astro); on other
+// hosts the events still go into window.dataLayer, which is handy for testing.
+
+export function track(event: string, params: Record<string, unknown> = {}): void {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, ...params });
+}
+
+/** Where on the page a link is: "header", "footer", "floating_button", or the section. */
+function clickLocation(a: HTMLAnchorElement): string {
+  if (a.classList.contains('wa-float')) return 'floating_button';
+  if (a.closest('header')) return 'header';
+  if (a.closest('footer')) return 'footer';
+  const section = a.closest('section');
+  return section?.id || section?.classList[0] || 'page';
+}
+
+/**
+ * Sends a "contact_click" event for every WhatsApp, phone and email link click,
+ * e.g. { method: 'whatsapp', click_location: 'hero' }. Form submits are tracked
+ * separately as "generate_lead" on the thank-you page.
+ */
+export function trackContactClicks(): void {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const method = href.startsWith('https://wa.me/') ? 'whatsapp' : href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : null;
+    if (method) track('contact_click', { method, click_location: clickLocation(a) });
+  });
+}
