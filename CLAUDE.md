@@ -71,6 +71,10 @@ The service landing pages are what Google Ads campaigns point at — keep their 
 - **Header width**: the desktop nav, phone number and button must fit on one line down to 900px (below that the mobile menu takes over). The phone number hides below 1100px. Adding a nav item means checking ~900–1000px widths.
 - **New page**: add `src/pages/<slug>.astro` using `Base`; it appears in the sitemap automatically (add to `EXCLUDE` in `sitemap.xml.ts` if it shouldn't). For a new service landing page, also add it to `SERVICES` so it shows in the home cards, footer and "Pair it with" section.
 
+## Team website guide (Google Sheet)
+
+A plain-language guide for the whole team, including people who aren't technical: [The 1 Stop Solution – Website Guide](https://docs.google.com/spreadsheets/d/1eHjzqNTovVOo__eZazU4U58q_TT5LE28fzEb0zf55c0/edit) (sheet id `1eHjzqNTovVOo__eZazU4U58q_TT5LE28fzEb0zf55c0`). Tabs: **Pages** (every URL, what it's for, where to use it, Live / Coming soon), **Business details** (mirrors `SITE`), **Good to know**, **Change log** (newest first). When a page is added, renamed or goes live, or contact details or prices change, update the matching tab and add a Change log row. Edit it in place with the Google Sheets connector; never make a new file. Write it for non-technical readers, with no jargon.
+
 ## Styling and copy conventions
 
 Colors and shared values are CSS custom properties on `:root` (`--navy`, `--blue`, `--cyan`, `--ink`, `--text`, `--muted`, `--line`, `--bg`, `--bg-2`, …). Use these variables rather than hardcoding colors. Prices are written with `inr()` from numbers in the data files, not typed as strings. Landing-page copy only makes claims that the Terms, Refund policy or existing pricing already state — no invented stats, testimonials or guarantees. Update each page's `title`/`description` if its positioning changes.
