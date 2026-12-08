@@ -1,6 +1,12 @@
 ---
 import logo from '../assets/logo.webp';
 import { NAV, SITE } from '../data/site';
+
+interface Props {
+  /** Where "Free consultation" goes: the form on this page, or the contact page. */
+  ctaHref?: string;
+}
+const { ctaHref = '#contact' } = Astro.props;
 ---
 <header>
   <div class="wrap nav">
@@ -10,14 +16,14 @@ import { NAV, SITE } from '../data/site';
     </ul>
     <div class="nav-cta">
       <a class="nav-phone" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
-      <a class="btn btn-primary" href="/#contact">Free consultation</a>
+      <a class="btn btn-primary" href={ctaHref}>Free consultation</a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
   </div>
   <nav class="mobile-menu" id="mobile-menu">
     {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
     <a href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
-    <a class="btn btn-primary" href="/#contact" style="margin-top:8px;color:#fff">Get a free consultation</a>
+    <a class="btn btn-primary" href={ctaHref} style="margin-top:8px;color:#fff">Get a free consultation</a>
   </nav>
 </header>
 

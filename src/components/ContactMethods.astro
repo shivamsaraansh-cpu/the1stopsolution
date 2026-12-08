@@ -1,0 +1,40 @@
+---
+// Ways to reach us: WhatsApp, call, email, office. Used on /contact.
+import Icon from './Icon.astro';
+import { SITE, mapsLink, whatsappLink } from '../data/site';
+---
+<section id="reach-us" class="section-alt">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Reach us directly</span>
+      <h2>Pick whatever suits you</h2>
+      <p class="lead">You talk to the founders directly, whichever way you get in touch. We reply within 24 hours.</p>
+    </div>
+    <div class="cards cols-4">
+      <article class="card method">
+        <div class="icon"><Icon name="whatsapp" /></div>
+        <h3>WhatsApp</h3>
+        <p class="for">The quickest way to reach us. Send a message, a voice note or your current website link.</p>
+        <a class="method-link" href={whatsappLink()} target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </article>
+      <article class="card method">
+        <div class="icon"><Icon name="phone" /></div>
+        <h3>Call</h3>
+        <p class="for">Talk to us directly, {SITE.hours.display}.</p>
+        <a class="method-link" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
+      </article>
+      <article class="card method">
+        <div class="icon"><Icon name="mail" /></div>
+        <h3>Email</h3>
+        <p class="for">For briefs, documents and anything longer.</p>
+        <a class="method-link" href={`mailto:${SITE.email}`}>{SITE.email.split('@')[0]}@<wbr>{SITE.email.split('@')[1]}</a>
+      </article>
+      <article class="card method">
+        <div class="icon"><Icon name="pin" /></div>
+        <h3>Office</h3>
+        <p class="for">{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}, {SITE.address.region}</p>
+        <a class="method-link" href={mapsLink()} target="_blank" rel="noopener">View on Google Maps</a>
+      </article>
+    </div>
+  </div>
+</section>

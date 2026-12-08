@@ -1,0 +1,36 @@
+---
+// Shell for the legal pages: page header, links to every policy, and the policy text
+// (the page's content, written with <h2> section headings).
+import Base from './Base.astro';
+import { LEGAL, type LegalSlug } from '../data/legal';
+import { SITE } from '../data/site';
+
+interface Props {
+  slug: LegalSlug;
+}
+
+const page = LEGAL.find((p) => p.slug === Astro.props.slug)!;
+---
+<Base title={`${page.label} | ${SITE.name}`} description={page.description} contactForm={false}>
+  <section class="hero legal-hero">
+    <div class="wrap">
+      <span class="eyebrow">Legal</span>
+      <h1>{page.title}</h1>
+    </div>
+  </section>
+
+  <section class="legal-page">
+    <div class="wrap">
+      <nav class="legal-nav" aria-label="Legal policies">
+        <ul>
+          {LEGAL.map((p) => (
+            <li><a href={`/${p.slug}`} aria-current={p.slug === page.slug ? 'page' : undefined}>{p.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <article class="prose">
+        <slot />
+      </article>
+    </div>
+  </section>
+</Base>
