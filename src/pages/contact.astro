@@ -1,0 +1,42 @@
+---
+// Contact page: every way to reach us, the lead form, and a few FAQs about working
+// together. Linked from the header, footer and Google Ads sitelinks.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ContactMethods from '../components/ContactMethods.astro';
+import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq.astro';
+import { faqsById } from '../data/faqs';
+import { BUSINESS_ID, SITE } from '../data/site';
+
+const a = SITE.address;
+---
+<Base
+  title="Contact Us | WhatsApp, Call or Email | The 1 Stop Solution"
+  description={`WhatsApp or call ${SITE.phone.display}, email ${SITE.email}, or send your details and we'll reply within 24 hours. ${SITE.hours.display}. ${a.street}, ${a.locality} ${a.postalCode}.`}
+  ogTitle="Contact The 1 Stop Solution"
+  ogDescription="WhatsApp, call or email us, or send your details. We reply within 24 hours."
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: 'Contact The 1 Stop Solution',
+      url: `${SITE.url}/contact`,
+      mainEntity: { '@id': BUSINESS_ID },
+    },
+  ]}
+>
+  <Hero
+    eyebrow="Contact"
+    lead={`Tell us about your business and what you need. We'll reply within 24 hours with ideas and a rough price. WhatsApp, call, email or the form below: whichever suits you.`}
+    promises={['Reply within 24 hours', `Open ${SITE.hours.display}`, 'Free consultation, no obligation']}
+    ctaLabel="Send us your details"
+  >Talk to the people who will <em>build and run it</em>.</Hero>
+
+  <ContactMethods />
+  <Contact heading="Send us your details. We'll reply within 24 hours." need="Not sure yet" />
+  <Faq
+    items={faqsById(['other-city', 'outside-india', 'payments', 'one-time-or-monthly', 'ownership'])}
+    heading="Before you get in touch"
+  />
+</Base>

@@ -28,6 +28,7 @@ const source = SITE.domain + (path === '/' ? '' : path);
         <li><span>WhatsApp or call</span><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
         <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li><span>Office</span>{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}</li>
+        <li><span>Hours</span>{SITE.hours.display}</li>
       </ul>
     </div>
     <form id="lead-form" novalidate data-source={source}>

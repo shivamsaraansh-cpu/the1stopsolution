@@ -20,6 +20,13 @@ export const SITE = {
     country: 'IN',
     countryName: 'India',
   },
+  hours: {
+    display: 'Mon–Sat, 10am–7pm', // shown to visitors
+    // JSON-LD openingHoursSpecification
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '10:00',
+    closes: '19:00',
+  },
   themeColor: '#0b1736',
   // Google Tag Manager only loads on these hostnames, so the dev site
   // (dev.the1stopsolution.in) and local previews don't count as traffic.
@@ -55,6 +62,13 @@ export function pagePath(url: URL): string {
   return url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
 }
 
+/** Google Maps search for the office address. */
+export function mapsLink(): string {
+  const a = SITE.address;
+  const query = `${SITE.name}, ${a.street}, ${a.locality} ${a.postalCode}, ${a.countryName}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
 /** Indian-format rupee amount, e.g. 150000 -> "₹1,50,000". */
 export function inr(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
@@ -67,6 +81,7 @@ export const NAV = [
   { label: 'How we work', href: '/#how' },
   { label: 'Team', href: '/#team' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 /** Options of the "What do you need?" select in the lead form. */

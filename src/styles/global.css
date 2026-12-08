@@ -39,6 +39,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 .mobile-menu{display:none;border-top:1px solid var(--line);padding:12px 20px 20px;background:#fff}
 .mobile-menu a{display:block;padding:10px 0;color:var(--ink);font-weight:600;text-decoration:none}
 .mobile-menu.open{display:block}
+.nav ul a,.nav .btn{white-space:nowrap}
+@media (max-width:1100px){.nav-phone{display:none}.nav ul{gap:20px}}
 @media (max-width:900px){.nav ul,.nav-phone{display:none}.menu-btn{display:block}}
 @media (max-width:480px){.nav .btn{display:none}}
 
@@ -248,3 +250,12 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .thanks-note strong{color:#fff}
 .steps.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.steps.three{grid-template-columns:1fr}}
+
+/* Contact page: ways to reach us */
+.section-alt{background:var(--bg-2)}
+.cards.cols-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.cards.cols-4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.cards.cols-4{grid-template-columns:1fr}}
+.method .for{flex:1;margin-bottom:16px}
+.method-link{font-weight:700;text-decoration:none}
+.method-link:hover{text-decoration:underline}

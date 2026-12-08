@@ -28,6 +28,7 @@ Node version is in `.nvmrc` (Astro 7 needs Node ≥ 22.23).
 | `/website-development` | `src/pages/website-development.astro` | "Build" landing page (websites, stores, apps) |
 | `/seo-services` | `src/pages/seo-services.astro` | "Get found" landing page (SEO, local SEO) |
 | `/google-ads-management` | `src/pages/google-ads-management.astro` | "Get leads" landing page (Google/Meta ads) |
+| `/contact` | `src/pages/contact.astro` | All ways to reach us, the form, FAQs. Needed for Meta/Google Ads business checks and sitelinks |
 | `/thank-you` | `src/pages/thank-you.astro` | After a form submit; counts the conversion. `noindex`, not in the sitemap |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Generated from the files in `src/pages` |
 
@@ -36,7 +37,7 @@ The service landing pages are what Google Ads campaigns point at — keep their 
 ### Layout
 
 - `src/data/` — **single source of truth** for content shared across pages:
-  - `site.ts` — business details (phone, email, address, WhatsApp number), GTM id + prod hostnames, `LEAD_ENDPOINT` (Apps Script URL; `PUBLIC_LEAD_ENDPOINT` env var overrides it), `NAV` (desktop and mobile nav both render from it), lead-form `NEEDS`, helpers `inr()`, `whatsappLink()`, `pagePath()`.
+  - `site.ts` — business details (phone, email, address, office hours, WhatsApp number), GTM id + prod hostnames, `LEAD_ENDPOINT` (Apps Script URL; `PUBLIC_LEAD_ENDPOINT` env var overrides it), `NAV` (desktop and mobile nav both render from it), lead-form `NEEDS`, helpers `inr()`, `whatsappLink()`, `mapsLink()`, `pagePath()`.
   - `plans.ts` — pricing plans, the `PAY_TYPES` cards, and the derived JSON-LD `PRICE_RANGE` (lowest plan price).
   - `services.ts` — the three services (home cards, landing page URLs, pre-selected form "need"), and `serviceSchema()` for landing-page JSON-LD.
   - `faqs.ts` — all FAQs with ids; home shows all, landing pages pick with `faqsById([...])` (a typo fails the build).
@@ -62,7 +63,9 @@ The service landing pages are what Google Ads campaigns point at — keep their 
 - **Lead form (`#lead-form`, `Contact.astro` + `src/scripts/lead-form.ts`)**: every submit is POSTed (as `text/plain` JSON) to `LEAD_ENDPOINT`, the Apps Script web app that writes a row to the Google Sheet and emails the team; then the tab goes to `/thank-you`. The submit button's `data-via` picks the flow: `whatsapp` saves with `sendBeacon`, opens `wa.me` with the message prefilled (must stay synchronous inside the click, or popup blockers stop it) and goes to `/thank-you`; `form` ("Send enquiry") waits for the save, shows an inline error if it fails, and falls back to `mailto:` only while `LEAD_ENDPOINT` is empty. Field `name`s (`fullname`, `phone`, `email`, `business`, `need`, `plan`, `message`, honeypot `company_website`) are read by the script and match the JSON keys the Apps Script expects (`COLUMNS` in `lead-capture.gs`), so renaming one means updating both. Name and phone are required; phone is normalized to E.164 (`normalizePhone`); email is optional. Errors are shown inline (`.field-error`). The payload also carries the page, the stored attribution (`attribution.ts`), the hostname and the fill time (spam check). Landing pages pre-select "What do you need?" via the `need` prop. Adding a Sheet column: add it to `COLUMNS` in the `.gs` file, send the key from `lead-form.ts`, and redeploy the script as a new version (same URL).
 - **Conversion tracking**: `/thank-you` pushes `generate_lead` (with `user_data` for Google Ads enhanced conversions) once per lead, using the sessionStorage handoff, never on refresh or a direct visit. No personal details may go in URLs (GA records them). `tracking.ts` pushes `contact_click` for every `wa.me` / `tel:` / `mailto:` link click. GTM tags for these are set up in the GTM UI, documented in `integrations/google-sheets/README.md`.
 - **Legal dialog (`LegalDialog.astro`)**: Privacy / Terms / Refund / Disclaimer are `.legal-tab` sections with ids `legal-<tab>`. Any element with `data-legal="<tab>"` opens it on that tab; tab buttons use `data-tab="<tab>"`. A new tab needs a section and a button.
-- **Section anchors** (`#services`, `#pricing`, `#how`, `#team`, `#faq`, `#contact`): header/footer links use `/#id` so they work from every page. Landing pages reuse the same ids for their own sections; the header still links to the home page's sections.
+- **Section anchors** (`#services`, `#pricing`, `#how`, `#team`, `#faq`, `#contact`): header/footer links use `/#id` so they work from every page. Landing pages reuse the same ids for their own sections; the header still links to the home page's sections. "Contact" in the nav and footer goes to the `/contact` page.
+- **Header "Free consultation" button** scrolls to the form on the current page (`#contact`), so ad visitors stay on their landing page. Pages without the form pass `contactForm={false}` to `Base` (as `/thank-you` does), and the button goes to `/contact` instead.
+- **Header width**: the desktop nav, phone number and button must fit on one line down to 900px (below that the mobile menu takes over). The phone number hides below 1100px. Adding a nav item means checking ~900–1000px widths.
 - **New page**: add `src/pages/<slug>.astro` using `Base`; it appears in the sitemap automatically (add to `EXCLUDE` in `sitemap.xml.ts` if it shouldn't). For a new service landing page, also add it to `SERVICES` so it shows in the home cards, footer and "Pair it with" section.
 
 ## Styling and copy conventions
