@@ -2,6 +2,7 @@
 import logo from '../assets/logo.webp';
 import { SITE } from '../data/site';
 import { SERVICES } from '../data/services';
+import { LEGAL } from '../data/legal';
 
 const year = new Date().getFullYear();
 ---
@@ -25,16 +26,13 @@ const year = new Date().getFullYear();
           <li><a href="/#pricing">Pricing</a></li>
           <li><a href="/#how">How we work</a></li>
           <li><a href="/#team">Team</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
       <div>
         <h4>Legal</h4>
         <ul>
-          <li><button class="link" data-legal="privacy">Privacy Policy</button></li>
-          <li><button class="link" data-legal="terms">Terms &amp; Conditions</button></li>
-          <li><button class="link" data-legal="refund">Refund &amp; Cancellation</button></li>
-          <li><button class="link" data-legal="disclaimer">Disclaimer &amp; Cookies</button></li>
+          {LEGAL.map((p) => <li><a href={`/${p.slug}`}>{p.label}</a></li>)}
         </ul>
       </div>
       <div>
@@ -43,6 +41,7 @@ const year = new Date().getFullYear();
           <li><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li>{SITE.address.street},<br>{SITE.address.locality} {SITE.address.postalCode}, {SITE.address.countryName}</li>
+          <li>{SITE.hours.display}</li>
         </ul>
       </div>
     </div>
