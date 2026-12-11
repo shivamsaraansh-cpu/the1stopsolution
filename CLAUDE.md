@@ -2,56 +2,26 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Git rules (strict)
+## Git
 
-**Only the user commits code.** Never run `git commit`, `git push`, `git merge`, `git rebase`, `git tag`, or open/merge pull requests — not even when a task feels "done". Make the file changes, then stop and let the user review and commit. Read-only git commands (`status`, `diff`, `log`, `show`, `branch`) are fine. Don't stage changes either (`git add`) unless asked.
+The user reviews and commits every change themselves, so make the file changes and stop there: no commits, pushes, merges, rebases, tags or pull requests, and no staging unless asked. Read-only git commands are fine. `.claude/settings.json` enforces this (denies the write commands, asks before `git add`).
 
 ## What this is
 
 Marketing site for **The 1 Stop Solution** (Lucknow-based agency: websites, apps, SEO, ads), built with **Astro** as a fully static site (no client framework; a few small inline scripts). No tests or linter beyond `astro check`.
 
-```sh
-npm install        # once
-npm run dev        # dev server with hot reload, http://localhost:4321
-npm run build      # static output in dist/
-npm run preview    # serve dist/ (maps /seo-services to seo-services.html like prod does)
-npm run check      # TypeScript + Astro diagnostics
-```
-
-Node version is in `.nvmrc` (Astro 7 needs Node ≥ 22.23).
+A change is done when `npm run check` and `npm run build` pass. For visual changes, also look at the page in `npm run dev`, including the header at ~900–1100px.
 
 ### Pages
 
-| URL | File | Purpose |
-|---|---|---|
-| `/` | `src/pages/index.astro` | Home: all services, full pricing, FAQ |
-| `/website-development` | `src/pages/website-development.astro` | "Build" landing page (websites, stores, apps) |
-| `/seo-services` | `src/pages/seo-services.astro` | "Get found" landing page (SEO, local SEO) |
-| `/google-ads-management` | `src/pages/google-ads-management.astro` | "Get leads" landing page (Google/Meta ads) |
-| `/contact` | `src/pages/contact.astro` | All ways to reach us, the form, FAQs. Needed for Meta/Google Ads business checks and sitelinks |
-| `/thank-you` | `src/pages/thank-you.astro` | After a form submit; counts the conversion. `noindex`, not in the sitemap |
-| `/privacy`, `/terms`, `/refund`, `/disclaimer` | `src/pages/<slug>.astro` | Legal policies. Their URLs are given to Meta (Lead Ads, business verification), Google Ads and payment gateways, so keep them stable |
-| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Generated from the files in `src/pages` |
-
-The service landing pages are what Google Ads campaigns point at — keep their URLs stable. Pages build as `name.html` (`build.format: 'file'`, `trailingSlash: 'never'`) and are served without the extension, so canonicals and ad URLs have no trailing slash.
+Keep the URLs of the service landing pages and legal pages stable: Google Ads campaigns point at the landing pages, and the legal URLs are registered with Meta (Lead Ads, business verification), Google Ads and payment gateways. Keep `/contact` too: Meta/Google Ads business checks and sitelinks use it. Pages build as `name.html` (`build.format: 'file'`, `trailingSlash: 'never'`) and are served without the extension, so canonicals and ad URLs have no trailing slash.
 
 ### Layout
 
-- `src/data/` — **single source of truth** for content shared across pages:
-  - `site.ts` — business details (phone, email, address, office hours, WhatsApp number), GTM id + prod hostnames, `LEAD_ENDPOINT` (Apps Script URL; `PUBLIC_LEAD_ENDPOINT` env var overrides it), `NAV` (desktop and mobile nav both render from it), lead-form `NEEDS`, helpers `inr()`, `whatsappLink()`, `mapsLink()`, `pagePath()`.
-  - `plans.ts` — pricing plans, the `PAY_TYPES` cards, and the derived JSON-LD `PRICE_RANGE` (lowest plan price).
-  - `services.ts` — the three services (home cards, landing page URLs, pre-selected form "need"), and `serviceSchema()` for landing-page JSON-LD.
-  - `faqs.ts` — all FAQs with ids; home shows all, landing pages pick with `faqsById([...])` (a typo fails the build).
-  - `team.ts` — founders and photos.
-  - `legal.ts` — the legal pages (slug, title, footer label, meta description). The footer's Legal column and the policy links on each legal page render from it.
-- `src/layouts/Base.astro` — every page's shell: `<head>` (GTM, meta/OG, canonical, fonts, JSON-LD), header, footer, floating WhatsApp button, reload-to-top script. Pages pass `title`, `description`, optional `ogTitle`/`ogDescription` and extra `schema` objects.
-- `src/layouts/Legal.astro` — wraps `Base` for the legal pages: page header, links to every policy, and the policy text (the page's content, with `<h2>` section headings).
-- `src/components/` — sections (`Hero`, `Problem`, `ServiceCards`, `Included`, `Pricing`, `CostBreakdown`, `Process`, `OtherServices`, `Team`, `Faq`, `Contact`) and parts (`PlanCard`, `KickstartCard`, `PayTypes`, `PricingFine`, `Icon`, `Header`, `Footer`, `WhatsAppFloat`, `ContactMethods`). Component `<script>`s are bundled by Astro and run once per page.
-- `src/scripts/` — browser code shared by components: `lead-form.ts` (form validation and submit), `attribution.ts` (remembers UTM tags / ad click ids for 90 days), `tracking.ts` (GTM `dataLayer` events), `lead-handoff.ts` (form → thank-you page data, in sessionStorage).
+- `src/data/` — **single source of truth** for content shared across pages.
 - `src/styles/global.css` — all CSS, imported once by `Base.astro`.
 - `integrations/google-sheets/` — the Google Apps Script that receives leads (`lead-capture.gs`) and its setup guide, including the GTM setup (`README.md`). Not part of the site build; it's pasted into Apps Script by hand.
 - `src/assets/` — logo and team photos (already small WebP, used as-is via `img.src`; no re-encoding).
-- `public/` — copied to the site root untouched: `CNAME`, favicons, `robots.txt`.
 
 ## Deployment
 
