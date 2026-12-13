@@ -1,0 +1,30 @@
+---
+// Shown for any URL that doesn't exist (GitHub Pages and Netlify both serve 404.html
+// for missing paths), so a broken or mistyped ad link still lands on our site with a
+// way forward. Kept out of search results and the sitemap.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { SITE, whatsappLink } from '../data/site';
+---
+<Base
+  title="Page not found | The 1 Stop Solution"
+  description="This page doesn't exist. See our services or get in touch."
+  noindex
+  contactForm={false}
+>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Page not found</span>
+      <h1>This page has moved <em>or doesn't exist</em>.</h1>
+      <p class="lead">The link may be old or mistyped. Pick a service below, or message us and we'll help you directly.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="/">Go to the home page</a>
+        <a class="btn btn-wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+        <a class="btn btn-ghost" href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+</Base>

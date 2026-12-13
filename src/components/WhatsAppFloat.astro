@@ -1,5 +1,12 @@
 ---
+// Always-visible contact. On phones (up to 640px) it's a bar along the bottom with Call
+// and WhatsApp side by side, within thumb reach; on wider screens it's the round
+// WhatsApp button. The CSS picks one (global.css, "Quick contact").
 import Icon from './Icon.astro';
-import { whatsappLink } from '../data/site';
+import { SITE, whatsappLink } from '../data/site';
 ---
 <a class="wa-float" href={whatsappLink()} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" /></a>
+<nav class="contact-bar" aria-label="Contact us">
+  <a class="btn btn-call" href={`tel:${SITE.phone.tel}`}><Icon name="phone" /> Call</a>
+  <a class="btn btn-wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+</nav>

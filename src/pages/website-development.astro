@@ -12,20 +12,23 @@ import Contact from '../components/Contact.astro';
 import { faqsById } from '../data/faqs';
 import { service, serviceSchema } from '../data/services';
 import { inr } from '../data/site';
+import { PRICES } from '../data/plans';
+import { PROCESS } from '../data/process';
 
 const s = service('build');
-const description = `Business websites from ${inr(19999)}, Shopify and WooCommerce stores from ${inr(59999)}, and Android and iOS apps. Fixed written quote, mobile-first design, and you own everything once it's paid.`;
+const description = `Business websites from ${inr(PRICES.website)}, Shopify and WooCommerce stores from ${inr(PRICES.store)}, and Android and iOS apps. Fixed written quote, mobile-first design, and you own everything once it's paid.`;
 ---
 <Base
   title="Website & App Development | Fixed Quotes | The 1 Stop Solution"
   description={description}
   ogTitle="Websites and apps built to bring in enquiries | The 1 Stop Solution"
-  ogDescription={`Business websites from ${inr(19999)}, online stores and mobile apps. Fixed written quote before we start.`}
-  schema={[serviceSchema({ id: 'build', name: s.pageName, serviceType: 'Website and mobile app development', description, minPrice: 19999 })]}
+  ogDescription={`Business websites from ${inr(PRICES.website)}, online stores and mobile apps. Fixed written quote before we start.`}
+  localNav
+  schema={[serviceSchema({ id: 'build', name: s.pageName, serviceType: 'Website and mobile app development', description, minPrice: PRICES.website })]}
 >
   <Hero
     eyebrow="Build · Websites, stores and apps"
-    lead={`Business websites from ${inr(19999)}, online stores from ${inr(59999)}, and Android and iOS apps from ${inr(150000)}. You get a fixed written quote before we start, and you own the code, domain and admin access once it's paid.`}
+    lead={`Business websites from ${inr(PRICES.website)}, online stores from ${inr(PRICES.store)}, and Android and iOS apps from ${inr(PRICES.app)}. You get a fixed written quote before we start, and you own the code, domain and admin access once it's paid.`}
     promises={['Fixed written quote before we start', 'Mobile-first, with a WhatsApp button', 'Free bug fixes after launch']}
     whatsappText="Hi, I found you on the1stopsolution.in and want to discuss a website or app."
   >Websites and apps <em>built to bring in enquiries</em>, not just look good.</Hero>
@@ -38,7 +41,7 @@ const description = `Business websites from ${inr(19999)}, Shopify and WooCommer
         title: 'Business websites',
         for: 'For businesses that need enquiries from their site',
         ticks: [
-          `Up to 5 pages from ${inr(19999)}, or up to 10 pages with a blog from ${inr(34999)}`,
+          `Up to 5 pages from ${inr(PRICES.website)}, or up to 10 pages with a blog from ${inr(PRICES.websiteBlog)}`,
           'Mobile-first design that loads fast on mobile',
           'WhatsApp button and basic SEO included',
           'Two rounds of revisions included',
@@ -48,7 +51,7 @@ const description = `Business websites from ${inr(19999)}, Shopify and WooCommer
         title: 'Online stores',
         for: 'Shopify and WooCommerce',
         ticks: [
-          `Online store from ${inr(59999)}`,
+          `Online store from ${inr(PRICES.store)}`,
           'Mobile-first design and WhatsApp button included',
           'Payment gateway, theme and plugin costs billed at cost, with no markup',
           'You own the store, domain and admin access once paid',
@@ -58,10 +61,10 @@ const description = `Business websites from ${inr(19999)}, Shopify and WooCommer
         title: 'Mobile apps',
         for: 'Android and iOS, built with Flutter or React Native',
         ticks: [
-          `Apps from ${inr(150000)}, fixed price after a free scoping call`,
+          `Apps from ${inr(PRICES.app)}, fixed price after a free scoping call`,
           'Paid in milestones, each due after you approve the stage before',
           'Free bug fixes for 60 days after launch',
-          `Optional app care plan from ${inr(4999)} / month`,
+          `Optional app care plan from ${inr(PRICES.appCare)} / month`,
         ],
       },
       {
@@ -83,7 +86,7 @@ const description = `Business websites from ${inr(19999)}, Shopify and WooCommer
     heading="Fixed prices, agreed in writing"
     lead="Every build starts with a free call and a written quote. The price is fixed for the agreed scope, and anything extra is quoted before we start."
   />
-  <Process heading="From first call to launch" />
+  <Process heading="From first call to launch" steps={PROCESS.build} />
   <OtherServices current="build" />
   <Team />
   <Faq

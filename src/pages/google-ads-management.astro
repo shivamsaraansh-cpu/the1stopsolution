@@ -12,20 +12,22 @@ import Contact from '../components/Contact.astro';
 import { faqsById } from '../data/faqs';
 import { service, serviceSchema } from '../data/services';
 import { inr } from '../data/site';
+import { PRICES } from '../data/plans';
 
 const s = service('leads');
-const description = `Google and Meta ads set up and managed, with a landing page, leads sent to your WhatsApp and a monthly cost-per-lead report. From ${inr(9999)}/month; your ad spend stays in your own account.`;
+const description = `Google and Meta ads set up and managed, with a landing page, leads sent to your WhatsApp and a monthly cost-per-lead report. From ${inr(PRICES.monthly)}/month; your ad spend stays in your own account.`;
 ---
 <Base
   title="Google Ads & Meta Ads Management | Lead Generation | The 1 Stop Solution"
   description={description}
   ogTitle="Ads that bring calls and WhatsApp enquiries | The 1 Stop Solution"
-  ogDescription={`Google and Meta ads managed from ${inr(9999)}/month, with a monthly cost-per-lead report.`}
-  schema={[serviceSchema({ id: 'leads', name: s.pageName, serviceType: 'Pay-per-click advertising management', description, minPrice: 9999 })]}
+  ogDescription={`Google and Meta ads managed from ${inr(PRICES.monthly)}/month, with a monthly cost-per-lead report.`}
+  localNav
+  schema={[serviceSchema({ id: 'leads', name: s.pageName, serviceType: 'Pay-per-click advertising management', description, minPrice: PRICES.monthly })]}
 >
   <Hero
     eyebrow="Get leads · Google and Meta ads"
-    lead={`We set up and run your Google and Meta (Instagram, Facebook) ads, build the landing page, and send every lead straight to your WhatsApp or CRM. Management from ${inr(9999)} a month, and a report every month on what each lead cost you.`}
+    lead={`We set up and run your Google and Meta (Instagram, Facebook) ads, build the landing page, and send every lead straight to your WhatsApp or CRM. Management from ${inr(PRICES.monthly)} a month, and a report every month on what each lead cost you.`}
     promises={['Ad spend stays in your own ad account', 'Cost per lead reported monthly', 'Price locked for 12 months']}
     whatsappText="Hi, I found you on the1stopsolution.in and want to discuss Google or Meta ads."
   >Ads that bring <em>calls and WhatsApp enquiries</em>, not just clicks.</Hero>

@@ -4,7 +4,7 @@
 // logic is in src/scripts/lead-form.ts, which reads fields by their name attribute.
 // Buttons anywhere on the page with data-plan="<formValue>" pre-select the package.
 import Icon from './Icon.astro';
-import { NEEDS, SITE, pagePath, type Need } from '../data/site';
+import { NEEDS, SITE, pagePath, whatsappLink, type Need } from '../data/site';
 import { FORM_PLAN_ORDER, PLANS } from '../data/plans';
 
 interface Props {
@@ -25,7 +25,8 @@ const source = SITE.domain + (path === '/' ? '' : path);
       <h2>{heading}</h2>
       <p>Share a few details and we'll come back with ideas and a rough price. No obligation, no spam.</p>
       <ul class="contact-ways">
-        <li><span>WhatsApp or call</span><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
+        <li><span>Call</span><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
+        <li><span>WhatsApp</span><a href={whatsappLink()} target="_blank" rel="noopener">Chat on WhatsApp</a></li>
         <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li><span>Office</span>{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}</li>
         <li><span>Hours</span>{SITE.hours.display}</li>
@@ -58,6 +59,7 @@ const source = SITE.domain + (path === '/' ? '' : path);
         <button type="submit" class="btn btn-wa" data-via="whatsapp"><Icon name="whatsapp" /> Send on WhatsApp</button>
         <button type="submit" class="btn btn-ghost" data-via="form">Send enquiry</button>
       </div>
+      <p class="form-hint">WhatsApp opens with your message ready to send. Or send the enquiry here and we'll reply within 24 hours.</p>
       <p class="form-status" role="alert" hidden></p>
       <p class="form-note">We only use your details to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
