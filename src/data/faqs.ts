@@ -1,4 +1,5 @@
 import { inr } from './site';
+import { PRICES } from './plans';
 
 // Every answer here comes from the Terms and Refund policy. The home page shows all of
 // them in this order; service pages pick the relevant ones by id.
@@ -28,7 +29,7 @@ export const FAQS: Faq[] = [
   {
     id: 'scope-changes',
     q: "What if I want changes after we've agreed the scope?",
-    a: `Each package includes two rounds of revisions. Anything new, such as extra pages, screens or features, is quoted in writing at ${inr(1000)} per hour, and we only start once you approve it. You will never find an extra on your invoice that you did not agree to.`,
+    a: `Each package includes two rounds of revisions. Anything new, such as extra pages, screens or features, is quoted in writing at ${inr(PRICES.hourly)} per hour, and we only start once you approve it. You will never find an extra on your invoice that you did not agree to.`,
   },
   {
     id: 'not-included',
@@ -38,12 +39,12 @@ export const FAQS: Faq[] = [
   {
     id: 'ad-spend',
     q: 'Is ad spend included in your packages?',
-    a: `No. Your Google and Meta ad budget is paid by you directly to the platform, so you keep full control and see every rupee. Our fee covers setup, management and reporting. For a local business we suggest an ad budget of at least ${inr(15000)} a month.`,
+    a: `No. Your Google and Meta ad budget is paid by you directly to the platform, so you keep full control and see every rupee. Our fee covers setup, management and reporting. For a local business we suggest an ad budget of at least ${inr(PRICES.adBudget)} a month.`,
   },
   {
     id: 'after-launch',
     q: 'What happens after my website or app goes live?',
-    a: `Bug fixes are free for 30 days after a website launches and 60 days after an app launches. After that you can manage it yourself or take an optional care plan, from ${inr(1999)} a month for websites and ${inr(4999)} a month for apps.`,
+    a: `Bug fixes are free for 30 days after a website launches and 60 days after an app launches. After that you can manage it yourself or take an optional care plan, from ${inr(PRICES.websiteCare)} a month for websites and ${inr(PRICES.appCare)} a month for apps.`,
   },
   {
     id: 'care-plan',

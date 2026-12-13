@@ -74,13 +74,18 @@ export function inr(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
 }
 
-/** Header and mobile-menu links. Both navs render from this one list. */
+/**
+ * Header and mobile-menu links. Both navs render from this one list. `local` marks the
+ * sections every service landing page also has: on those pages (`localNav` on Base) the
+ * link stays on the page (`#pricing`) instead of going to the home page, so ad visitors
+ * aren't sent away.
+ */
 export const NAV = [
   { label: 'Services', href: '/#services' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'How we work', href: '/#how' },
-  { label: 'Team', href: '/#team' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Pricing', href: '/#pricing', local: true },
+  { label: 'How we work', href: '/#how', local: true },
+  { label: 'Team', href: '/#team', local: true },
+  { label: 'FAQ', href: '/#faq', local: true },
   { label: 'Contact', href: '/contact' },
 ];
 

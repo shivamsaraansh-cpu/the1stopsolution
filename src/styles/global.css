@@ -1,13 +1,17 @@
 :root{
-  --navy:#0b1736; --navy-2:#13234d; --blue:#2563eb; --blue-d:#1d4ed8; --cyan:#06b6d4;
-  --ink:#0f172a; --text:#334155; --muted:#64748b; --line:#e2e8f0; --bg:#ffffff; --bg-2:#f5f7fb;
-  --wa:#1fa855; --radius:16px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+  --navy:#0b1736; --navy-2:#13234d; --blue:#2563eb; --blue-d:#1d4ed8; --cyan:#06b6d4; --cyan-l:#67e8f9;
+  --ink:#0f172a; --text:#334155; --muted:#556274; --line:#e2e8f0; --bg:#ffffff; --bg-2:#f5f7fb;
+  /* WhatsApp green, darkened so white button text passes 4.5:1 */
+  --wa:#15803d; --wa-d:#166534; --radius:16px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--blue)}
+/* Keyboard focus: a clear ring everywhere; cyan on the navy bands */
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:is(.hero,.process,footer,.plan.featured) :focus-visible{outline-color:var(--cyan-l)}
 h1,h2,h3,h4{color:var(--ink);line-height:1.2;margin:0 0 .5em}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 section{padding:80px 0}
@@ -19,7 +23,9 @@ section{padding:80px 0}
 .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px -8px rgba(37,99,235,.6)}
 .btn-primary:hover{background:var(--blue-d)}
 .btn-wa{background:var(--wa);color:#fff}
-.btn-wa:hover{background:#178a45}
+.btn-wa:hover{background:var(--wa-d)}
+.btn-call{background:var(--navy);color:#fff}
+.btn-call:hover{background:var(--navy-2)}
 .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
 .btn svg{width:20px;height:20px;flex:none}
@@ -133,7 +139,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 .plan.featured .tag{color:#67e8f9}
 .plan.featured .who,.plan.featured .price small{color:#94a3b8}
 .plan.featured .ticks li::before{filter:brightness(1.6)}
-.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
 .fine{margin-top:28px;font-size:.9rem;color:var(--muted);text-align:center}
 @media (max-width:900px){.plans,.paytypes{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}.kick{max-width:480px;margin-left:auto;margin-right:auto}}
 
@@ -180,8 +186,9 @@ form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28p
 label{display:block;font-weight:600;font-size:.9rem;color:var(--ink);margin-bottom:6px}
 label .opt{font-weight:500;color:var(--muted)}
 input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
 .form-note{font-size:.82rem;color:var(--muted);margin:0}
+.form-hint{font-size:.85rem;color:var(--muted);margin:-6px 0 0}
 .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:820px){.contact-grid{grid-template-columns:1fr;gap:28px}}
 @media (max-width:520px){.row,.form-actions{grid-template-columns:1fr}}
@@ -199,7 +206,17 @@ footer{background:var(--navy);color:#94a3b8;padding:56px 0 32px;font-size:.92rem
 @media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.foot{grid-template-columns:1fr}}
 
-/* Floating WhatsApp */
+/* Quick contact: round WhatsApp button on wider screens; on phones a bottom bar with
+   Call and WhatsApp, within thumb reach. Hidden while typing in the form so it never
+   sits on top of a field above the keyboard. */
+.contact-bar{display:none}
+@media (max-width:640px){
+  .wa-float{display:none}
+  .contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px -10px rgba(15,23,42,.2)}
+  .contact-bar .btn{min-height:48px;padding:12px 16px}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  body:has(:is(input,select,textarea):focus) .contact-bar{display:none}
+}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 

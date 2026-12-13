@@ -6,9 +6,10 @@ export function track(event: string, params: Record<string, unknown> = {}): void
   window.dataLayer.push({ event, ...params });
 }
 
-/** Where on the page a link is: "header", "footer", "floating_button", or the section. */
+/** Where on the page a link is: "header", "footer", "floating_button", "mobile_bar", or the section. */
 function clickLocation(a: HTMLAnchorElement): string {
   if (a.classList.contains('wa-float')) return 'floating_button';
+  if (a.closest('.contact-bar')) return 'mobile_bar';
   if (a.closest('header')) return 'header';
   if (a.closest('footer')) return 'footer';
   const section = a.closest('section');

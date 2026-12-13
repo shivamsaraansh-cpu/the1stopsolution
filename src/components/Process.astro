@@ -1,8 +1,12 @@
 ---
+// "How we work" band. Pass the steps for the page's service (src/data/process.ts).
+import { PROCESS, type Step } from '../data/process';
+
 interface Props {
   heading?: string;
+  steps?: Step[];
 }
-const { heading = 'From first call to first lead' } = Astro.props;
+const { heading = 'From first call to first lead', steps = PROCESS.default } = Astro.props;
 ---
 <section id="how" class="process">
   <div class="wrap">
@@ -12,10 +16,7 @@ const { heading = 'From first call to first lead' } = Astro.props;
       <p class="lead">No jargon, no surprise invoices.</p>
     </div>
     <ol class="steps">
-      <li><h3>Free consultation</h3><p>A 20-minute call or WhatsApp chat about your business, your customers and your goals.</p></li>
-      <li><h3>Written proposal</h3><p>Scope, timeline and a fixed price in writing. Work starts after a booking deposit.</p></li>
-      <li><h3>Build and launch</h3><p>We design, build and set up tracking. You review and approve at each milestone.</p></li>
-      <li><h3>Measure and grow</h3><p>A monthly report on visitors, leads and cost per lead, and a plan for what to improve next.</p></li>
+      {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
     </ol>
   </div>
 </section>

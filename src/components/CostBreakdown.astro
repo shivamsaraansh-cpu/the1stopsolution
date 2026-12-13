@@ -2,26 +2,26 @@
 // Pricing section for the ads page: our fee, setup and ad budget side by side,
 // so it's clear what goes to us and what goes to Google or Meta.
 import PricingFine from './PricingFine.astro';
-import { PLANS } from '../data/plans';
+import { PLANS, PRICES } from '../data/plans';
 import { inr } from '../data/site';
 
 const plan = PLANS.leads;
 const costs = [
   {
     title: 'Our management fee',
-    amount: `from ${inr(9999)}`,
+    amount: `from ${inr(PRICES.monthly)}`,
     unit: '/ month',
     text: "Managing your Google or Meta campaigns, plus a monthly report on leads and cost per lead. Billed in advance. 2-month minimum, then cancel with 15 days' notice.",
   },
   {
     title: 'One-time setup',
-    amount: inr(14999),
+    amount: inr(PRICES.adsSetup),
     unit: 'once',
     text: 'Covers your landing page, tracking and WhatsApp follow-up. Paid once, with month one.',
   },
   {
     title: 'Your ad budget',
-    amount: `${inr(15000)}+`,
+    amount: `${inr(PRICES.adBudget)}+`,
     unit: '/ month',
     text: 'Paid by you directly to Google or Meta, from your own ad account, so you see every rupee. For a local business we suggest at least this much.',
   },
