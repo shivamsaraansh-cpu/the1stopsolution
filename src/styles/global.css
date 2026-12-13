@@ -3,6 +3,9 @@
   --ink:#0f172a; --text:#334155; --muted:#556274; --line:#e2e8f0; --bg:#ffffff; --bg-2:#f5f7fb;
   /* WhatsApp green, darkened so white button text passes 4.5:1 */
   --wa:#15803d; --wa-d:#166534; --radius:16px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+  /* Social brand colors (footer and /contact social links) */
+  --linkedin:#0a66c2; --facebook:#1877f2; --instagram:#d62976;
+  --instagram-grad:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -202,6 +205,26 @@ footer{background:var(--navy);color:#94a3b8;padding:56px 0 32px;font-size:.92rem
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .foot a{color:#94a3b8;text-decoration:none}
 .foot a:hover{color:#fff}
+/* Social links: round icons in the footer, labelled pills on /contact */
+.social{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.social-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.social-link svg{width:18px;height:18px;flex:none}
+.social-link:hover{transform:translateY(-2px)}
+.social-icons{margin-top:20px}
+.foot .social-icons{display:flex;gap:10px}
+.social-icons .social-link{width:40px;height:40px;border-radius:50%;color:#cbd5e1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.social-icons .social-link:hover{color:#fff;border-color:transparent}
+.social-icons .is-linkedin:hover{background:var(--linkedin)}
+.social-icons .is-facebook:hover{background:var(--facebook)}
+.social-icons .is-instagram:hover{background:var(--instagram-grad)}
+.social-pills{justify-content:center}
+.social-pills .social-link{gap:10px;padding:10px 20px 10px 16px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem}
+.social-pills .social-link:hover{box-shadow:var(--shadow)}
+.social-pills .social-link svg{width:20px;height:20px}
+.social-pills .is-linkedin svg{color:var(--linkedin)}.social-pills .is-linkedin:hover{border-color:var(--linkedin)}
+.social-pills .is-facebook svg{color:var(--facebook)}.social-pills .is-facebook:hover{border-color:var(--facebook)}
+.social-pills .is-instagram svg{color:var(--instagram)}.social-pills .is-instagram:hover{border-color:var(--instagram)}
+@media (prefers-reduced-motion:reduce){.social-link,.social-link:hover{transition:none;transform:none}}
 .legal-line{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.82rem}
 @media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.foot{grid-template-columns:1fr}}
@@ -261,6 +284,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .method .for{flex:1;margin-bottom:16px}
 .method-link{font-weight:700;text-decoration:none}
 .method-link:hover{text-decoration:underline}
+.follow{margin-top:48px;text-align:center}
+.follow p{margin:0 0 16px;font-weight:600;color:var(--muted)}
 
 /* Legal pages (/privacy, /terms, /refund, /disclaimer) */
 .legal-hero{padding:64px 0 56px}

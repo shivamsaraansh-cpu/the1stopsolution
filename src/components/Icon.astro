@@ -1,7 +1,7 @@
 ---
 // Inline SVG icons. Add new ones to the map below.
 interface Props {
-  name: 'whatsapp' | 'code' | 'search' | 'target' | 'phone' | 'mail' | 'pin';
+  name: 'whatsapp' | 'code' | 'search' | 'target' | 'phone' | 'mail' | 'pin' | 'linkedin' | 'instagram' | 'facebook';
 }
 const { name } = Astro.props;
 const WHATSAPP_PATH =
@@ -24,6 +24,15 @@ const WHATSAPP_PATH =
 )}
 {name === 'mail' && (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+)}
+{name === 'linkedin' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z" /></svg>
+)}
+{name === 'instagram' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.6" cy="6.4" r=".6" fill="currentColor" /></svg>
+)}
+{name === 'facebook' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14A22.6 22.6 0 0 0 14.32 4c-2.45 0-4.12 1.5-4.12 4.24v2.36H7.43v3.2h2.77V22h3.3z" /></svg>
 )}
 {name === 'pin' && (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>

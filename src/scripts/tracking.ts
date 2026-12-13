@@ -20,11 +20,17 @@ function clickLocation(a: HTMLAnchorElement): string {
  * Sends a "contact_click" event for every WhatsApp, phone and email link click,
  * e.g. { method: 'whatsapp', click_location: 'hero' }. Form submits are tracked
  * separately as "generate_lead" on the thank-you page.
+ * Social profile links (data-social, SocialLinks.astro) send "social_click" instead,
+ * e.g. { network: 'instagram', click_location: 'footer' }, so they never count as contacts.
  */
 export function trackContactClicks(): void {
   document.addEventListener('click', (e) => {
     const a = (e.target as Element | null)?.closest?.('a');
     if (!a) return;
+    if (a.dataset.social) {
+      track('social_click', { network: a.dataset.social, click_location: clickLocation(a) });
+      return;
+    }
     const href = a.getAttribute('href') || '';
     const method = href.startsWith('https://wa.me/') ? 'whatsapp' : href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : null;
     if (method) track('contact_click', { method, click_location: clickLocation(a) });

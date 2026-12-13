@@ -44,6 +44,17 @@ export const LEAD_ENDPOINT: string =
   import.meta.env.PUBLIC_LEAD_ENDPOINT ||
   'https://script.google.com/macros/s/AKfycbwSfmLHGXaBLaob_3T996sTCdPB3Wp1PXz1a-kEPZ-fR1NnKeG6RUaJOrqlMuCj2BPKrw/exec';
 
+/**
+ * Social media profiles. Shown in the footer and on /contact, and listed as `sameAs` in the
+ * business JSON-LD so Google ties the profiles to the site. `network` picks the icon.
+ */
+export const SOCIAL = [
+  { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/the1stopsolution-team-0b1104456' },
+  { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/the1stopsolutions' },
+  { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597108319604' },
+] as const;
+export type SocialNetwork = (typeof SOCIAL)[number]['network'];
+
 /** JSON-LD @id of the business, so service pages can point at it as the provider. */
 export const BUSINESS_ID = `${SITE.url}/#business`;
 
