@@ -1,8 +1,9 @@
 ---
-import logo from '../assets/logo.webp';
+import logo from '../assets/logo-on-dark.svg';
 import { SITE } from '../data/site';
 import { SERVICES } from '../data/services';
 import { LEGAL } from '../data/legal';
+import SocialLinks from './SocialLinks.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -10,8 +11,9 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="foot">
       <div>
-        <span class="logo"><img src={logo.src} alt={SITE.domain} width="136" height="34" loading="lazy"></span>
+        <span class="logo"><img src={logo.src} alt={SITE.domain} width="169" height="34" loading="lazy"></span>
         <p>Your one stop solution for websites, mobile apps, SEO and digital marketing. We build it, get it found and turn visitors into enquiries, all under one roof.</p>
+        <SocialLinks />
       </div>
       <div>
         <h4>Services</h4>

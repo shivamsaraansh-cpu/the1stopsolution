@@ -44,6 +44,17 @@ export const LEAD_ENDPOINT: string =
   import.meta.env.PUBLIC_LEAD_ENDPOINT ||
   'https://script.google.com/macros/s/AKfycbwSfmLHGXaBLaob_3T996sTCdPB3Wp1PXz1a-kEPZ-fR1NnKeG6RUaJOrqlMuCj2BPKrw/exec';
 
+/**
+ * Social media profiles. Shown in the footer and on /contact, and listed as `sameAs` in the
+ * business JSON-LD so Google ties the profiles to the site. `network` picks the icon.
+ */
+export const SOCIAL = [
+  { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/the1stopsolution-team-0b1104456' },
+  { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/the1stopsolutions' },
+  { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597108319604' },
+] as const;
+export type SocialNetwork = (typeof SOCIAL)[number]['network'];
+
 /** JSON-LD @id of the business, so service pages can point at it as the provider. */
 export const BUSINESS_ID = `${SITE.url}/#business`;
 
@@ -74,13 +85,18 @@ export function inr(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
 }
 
-/** Header and mobile-menu links. Both navs render from this one list. */
+/**
+ * Header and mobile-menu links. Both navs render from this one list. `local` marks the
+ * sections every service landing page also has: on those pages (`localNav` on Base) the
+ * link stays on the page (`#pricing`) instead of going to the home page, so ad visitors
+ * aren't sent away.
+ */
 export const NAV = [
   { label: 'Services', href: '/#services' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'How we work', href: '/#how' },
-  { label: 'Team', href: '/#team' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Pricing', href: '/#pricing', local: true },
+  { label: 'How we work', href: '/#how', local: true },
+  { label: 'Team', href: '/#team', local: true },
+  { label: 'FAQ', href: '/#faq', local: true },
   { label: 'Contact', href: '/contact' },
 ];
 

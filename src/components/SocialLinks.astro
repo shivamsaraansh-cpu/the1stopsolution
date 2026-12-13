@@ -1,0 +1,29 @@
+---
+// Links to our social profiles (list in SOCIAL, src/data/site.ts).
+// "icons": round icon buttons, for the navy footer. "pills": icon + name, for light sections.
+// Clicks are reported as "social_click" (src/scripts/tracking.ts) via data-social.
+import Icon from './Icon.astro';
+import { SITE, SOCIAL } from '../data/site';
+
+interface Props {
+  variant?: 'icons' | 'pills';
+}
+const { variant = 'icons' } = Astro.props;
+---
+<ul class:list={['social', `social-${variant}`]}>
+  {SOCIAL.map((s) => (
+    <li>
+      <a
+        class={`social-link is-${s.network}`}
+        href={s.href}
+        target="_blank"
+        rel="noopener"
+        data-social={s.network}
+        aria-label={variant === 'icons' ? `${SITE.name} on ${s.label}` : undefined}
+      >
+        <Icon name={s.network} />
+        {variant === 'pills' && <span>{s.label}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

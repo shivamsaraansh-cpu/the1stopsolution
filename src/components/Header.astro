@@ -1,18 +1,24 @@
 ---
-import logo from '../assets/logo.webp';
+import logo from '../assets/logo.svg';
 import { NAV, SITE } from '../data/site';
 
 interface Props {
   /** Where "Free consultation" goes: the form on this page, or the contact page. */
   ctaHref?: string;
+  /** On a service landing page: links to sections it also has stay on the page. */
+  localNav?: boolean;
 }
-const { ctaHref = '#contact' } = Astro.props;
+const { ctaHref = '#contact', localNav = false } = Astro.props;
+const links = NAV.map((item) => ({
+  label: item.label,
+  href: localNav && 'local' in item && item.local ? item.href.replace(/^\//, '') : item.href,
+}));
 ---
 <header>
   <div class="wrap nav">
-    <a class="logo" href="/#top" aria-label="The 1 Stop Solution home"><img src={logo.src} alt={SITE.domain} width="160" height="40"></a>
+    <a class="logo" href="/#top" aria-label="The 1 Stop Solution home"><img src={logo.src} alt={SITE.domain} width="199" height="40"></a>
     <ul>
-      {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      {links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
     </ul>
     <div class="nav-cta">
       <a class="nav-phone" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
@@ -21,7 +27,7 @@ const { ctaHref = '#contact' } = Astro.props;
     </div>
   </div>
   <nav class="mobile-menu" id="mobile-menu">
-    {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+    {links.map((item) => <a href={item.href}>{item.label}</a>)}
     <a href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
     <a class="btn btn-primary" href={ctaHref} style="margin-top:8px;color:#fff">Get a free consultation</a>
   </nav>

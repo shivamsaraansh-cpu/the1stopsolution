@@ -4,6 +4,25 @@ import { inr } from './site';
 // `formValue`, and plan buttons pre-select it with the same value, so they always match.
 // The JSON-LD priceRange is derived from the lowest `price`.
 
+/**
+ * Every price the site quotes, in rupees. Plans, landing pages, the ads cost breakdown
+ * and the FAQs read these, so a price is changed here once. (Payment thresholds such as
+ * "jobs under ₹15,000 are paid upfront" are terms, not prices, and stay in their text.)
+ */
+export const PRICES = {
+  kickstart: 6999, // Digital Kickstart, one-time
+  website: 19999, // business website, up to 5 pages
+  websiteBlog: 34999, // up to 10 pages with a blog
+  store: 59999, // online store
+  app: 150000, // apps and custom builds
+  websiteCare: 1999, // website care plan, per month
+  appCare: 4999, // app care plan, per month
+  monthly: 9999, // ads management or local SEO, per month
+  adsSetup: 14999, // one-time ads setup
+  adBudget: 15000, // suggested minimum ad budget per month, paid to Google or Meta
+  hourly: 1000, // extra work outside the agreed scope, per hour
+} as const;
+
 export interface Plan {
   id: 'kickstart' | 'website' | 'leads' | 'seo' | 'custom';
   tag: string;
@@ -24,7 +43,7 @@ export interface Plan {
 }
 
 // Ads and SEO share one option in the form's "Package" select.
-const ADS_OR_SEO = `Ads or SEO (from ${inr(9999)}/month)`;
+const ADS_OR_SEO = `Ads or SEO (from ${inr(PRICES.monthly)}/month)`;
 
 export const PLANS: Record<Plan['id'], Plan> = {
   website: {
@@ -32,33 +51,33 @@ export const PLANS: Record<Plan['id'], Plan> = {
     tag: 'Build',
     title: 'Website or store',
     who: 'For businesses that need a site that brings in enquiries and orders.',
-    price: 19999,
+    price: PRICES.website,
     from: true,
     suffix: 'one-time',
     ticks: [
-      `Business website, up to 5 pages: from ${inr(19999)}`,
-      `Up to 10 pages with a blog: from ${inr(34999)}`,
-      `Online store (Shopify or WooCommerce): from ${inr(59999)}`,
+      `Business website, up to 5 pages: from ${inr(PRICES.website)}`,
+      `Up to 10 pages with a blog: from ${inr(PRICES.websiteBlog)}`,
+      `Online store (Shopify or WooCommerce): from ${inr(PRICES.store)}`,
       'Mobile-first design, WhatsApp button and basic SEO included',
-      `Optional care plan after launch: from ${inr(1999)} / month`,
+      `Optional care plan after launch: from ${inr(PRICES.websiteCare)} / month`,
     ],
     pay: '<strong>One-time price.</strong> Pay 50% to book and 50% before launch.',
     cta: 'Get a website quote',
     ctaStyle: 'ghost',
-    formValue: `Website or online store (from ${inr(19999)})`,
+    formValue: `Website or online store (from ${inr(PRICES.website)})`,
   },
   leads: {
     id: 'leads',
     tag: 'Grow',
     title: 'Get Leads',
     who: 'For businesses with a website that want a steady flow of enquiries.',
-    price: 9999,
+    price: PRICES.monthly,
     from: true,
     suffix: '/ month',
-    plus: `+ ${inr(14999)} one-time setup for ads`,
+    plus: `+ ${inr(PRICES.adsSetup)} one-time setup for ads`,
     ticks: [
-      `Google or Meta ads managed: from ${inr(9999)} / month`,
-      `Local SEO: from ${inr(9999)} / month`,
+      `Google or Meta ads managed: from ${inr(PRICES.monthly)} / month`,
+      `Local SEO: from ${inr(PRICES.monthly)} / month`,
       'Setup covers your landing page, tracking and WhatsApp follow-up',
       'Monthly report on leads and cost per lead',
     ],
@@ -67,7 +86,7 @@ export const PLANS: Record<Plan['id'], Plan> = {
     ctaStyle: 'primary',
     formValue: ADS_OR_SEO,
     featured: true,
-    badge: 'Most popular',
+    badge: 'Best for steady enquiries',
   },
   // SEO on its own, for the SEO landing page. Same monthly price as in "Get Leads".
   seo: {
@@ -75,7 +94,7 @@ export const PLANS: Record<Plan['id'], Plan> = {
     tag: 'Get found',
     title: 'Local SEO',
     who: 'For businesses that want to show up in Google and Maps when nearby customers search.',
-    price: 9999,
+    price: PRICES.monthly,
     from: true,
     suffix: '/ month',
     ticks: [
@@ -95,26 +114,26 @@ export const PLANS: Record<Plan['id'], Plan> = {
     tag: 'Custom',
     title: 'Apps & custom builds',
     who: 'For mobile apps, web apps and dashboards built around your business.',
-    price: 150000,
+    price: PRICES.app,
     from: true,
     ticks: [
       'Android and iOS app (Flutter or React Native)',
       'Custom web apps, dashboards and integrations',
       'Fixed price in writing after a free scoping call',
       'One dedicated point of contact',
-      `Optional app care plan after launch: from ${inr(4999)} / month`,
+      `Optional app care plan after launch: from ${inr(PRICES.appCare)} / month`,
     ],
     pay: '<strong>Paid in 4 milestones:</strong> 30% to book, 30% on design approval, 30% on the test build, 10% at launch. Larger projects are split into smaller stages, about a month apart.',
     cta: 'Get a custom quote',
     ctaStyle: 'ghost',
-    formValue: `App or custom build (from ${inr(150000)})`,
+    formValue: `App or custom build (from ${inr(PRICES.app)})`,
   },
   kickstart: {
     id: 'kickstart',
     tag: 'Starter',
     title: 'Digital Kickstart',
     who: 'No website yet? Get found on Google and social media first.',
-    price: 6999,
+    price: PRICES.kickstart,
     suffix: 'one-time',
     ticks: [
       'Google Business Profile set up for Maps and local search',
@@ -125,9 +144,9 @@ export const PLANS: Record<Plan['id'], Plan> = {
     pay: 'Paid upfront. No monthly fee.',
     cta: 'Start with Kickstart',
     ctaStyle: 'primary',
-    formValue: `Digital Kickstart (${inr(6999)})`,
+    formValue: `Digital Kickstart (${inr(PRICES.kickstart)})`,
     badge: 'Lowest-cost start',
-    credit: `Book a website within 30 days and the full ${inr(6999)} comes off its price.`,
+    credit: `Book a website within 30 days and the full ${inr(PRICES.kickstart)} comes off its price.`,
   },
 };
 

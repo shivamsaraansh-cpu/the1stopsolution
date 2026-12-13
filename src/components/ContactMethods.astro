@@ -1,6 +1,7 @@
 ---
-// Ways to reach us: WhatsApp, call, email, office. Used on /contact.
+// Ways to reach us: WhatsApp, call, email, office, then our social profiles. Used on /contact.
 import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
 import { SITE, mapsLink, whatsappLink } from '../data/site';
 ---
 <section id="reach-us" class="section-alt">
@@ -35,6 +36,10 @@ import { SITE, mapsLink, whatsappLink } from '../data/site';
         <p class="for">{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}, {SITE.address.region}</p>
         <a class="method-link" href={mapsLink()} target="_blank" rel="noopener">View on Google Maps</a>
       </article>
+    </div>
+    <div class="follow">
+      <p>Follow us for updates and tips</p>
+      <SocialLinks variant="pills" />
     </div>
   </div>
 </section>
