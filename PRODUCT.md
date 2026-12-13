@@ -40,7 +40,7 @@ One team owns the whole path from build to customers: website or app, getting fo
 
 ## Brand Commitments
 
-- Name: **The 1 Stop Solution**; domain the1stopsolution.in; existing logo at `src/assets/logo.webp`.
+- Name: **The 1 Stop Solution**; domain the1stopsolution.in; logo at `src/assets/logo.svg` (`logo-on-dark.svg` for dark backgrounds; source files in `../1S logo/`).
 - Voice: plain, direct English only, no jargon, no Hindi or Hinglish. Speaks to an owner about outcomes (calls, WhatsApp messages, sales) and money (prices, what's included, what isn't).
 - Honest by policy: copy only makes claims that the Terms, Refund policy or published pricing already state. No ranking guarantees ("No honest agency can").
 

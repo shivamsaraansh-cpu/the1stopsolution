@@ -1,5 +1,5 @@
 ---
-import logo from '../assets/logo.webp';
+import logo from '../assets/logo.svg';
 import { NAV, SITE } from '../data/site';
 
 interface Props {
@@ -16,7 +16,7 @@ const links = NAV.map((item) => ({
 ---
 <header>
   <div class="wrap nav">
-    <a class="logo" href="/#top" aria-label="The 1 Stop Solution home"><img src={logo.src} alt={SITE.domain} width="160" height="40"></a>
+    <a class="logo" href="/#top" aria-label="The 1 Stop Solution home"><img src={logo.src} alt={SITE.domain} width="199" height="40"></a>
     <ul>
       {links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
     </ul>
