@@ -52,6 +52,7 @@ export const SOCIAL = [
   { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/the1stopsolution-team-0b1104456' },
   { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/the1stopsolutions' },
   { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597108319604' },
+  { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@the1stopsolution' },
 ] as const;
 export type SocialNetwork = (typeof SOCIAL)[number]['network'];
 
