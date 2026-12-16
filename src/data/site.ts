@@ -7,11 +7,11 @@ export const SITE = {
   url: 'https://the1stopsolution.in',
   email: 'info@the1stopsolution.in',
   phone: {
-    tel: '+919278251901', // for tel: links
-    display: '+91 92782 51901', // shown to visitors
-    schema: '+91-9278251901', // JSON-LD format
+    tel: '+919267010800', // for tel: links
+    display: '+91 92670 10800', // shown to visitors
+    schema: '+91-9267010800', // JSON-LD format
   },
-  whatsapp: '919278251901', // wa.me number: country code, no "+"
+  whatsapp: '919267010800', // wa.me number: country code, no "+"
   address: {
     street: '545k New Colony Para',
     locality: 'Lucknow',
@@ -52,6 +52,7 @@ export const SOCIAL = [
   { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/the1stopsolution-team-0b1104456' },
   { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/the1stopsolutions' },
   { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597108319604' },
+  { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@the1stopsolution' },
 ] as const;
 export type SocialNetwork = (typeof SOCIAL)[number]['network'];
 

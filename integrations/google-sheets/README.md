@@ -96,7 +96,7 @@ The site sends these events to the data layer:
 |---|---|---|
 | `generate_lead` | Once per submitted lead, on `/thank-you` (not on refresh or a direct visit) | `method` (`whatsapp`/`form`), `need`, `plan`, `lead_page`, `user_data.email`, `user_data.phone_number` |
 | `contact_click` | Click on any WhatsApp, phone or email link | `method` (`whatsapp`/`phone`/`email`), `click_location` (`hero`, `header`, `footer`, `floating_button`, `mobile_bar`, `contact`, …) |
-| `social_click` | Click on a LinkedIn, Instagram or Facebook link (footer, `/contact`) | `network` (`linkedin`/`instagram`/`facebook`), `click_location` (`footer`, `reach-us`) |
+| `social_click` | Click on a LinkedIn, Instagram, Facebook or YouTube link (footer, `/contact`) | `network` (`linkedin`/`instagram`/`facebook`/`youtube`), `click_location` (`footer`, `reach-us`) |
 
 In [tagmanager.google.com](https://tagmanager.google.com), container `GTM-T2XGS6KG`:
 

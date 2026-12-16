@@ -4,7 +4,7 @@
   /* WhatsApp green, darkened so white button text passes 4.5:1 */
   --wa:#15803d; --wa-d:#166534; --radius:16px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
   /* Social brand colors (footer and /contact social links) */
-  --linkedin:#0a66c2; --facebook:#1877f2; --instagram:#d62976;
+  --linkedin:#0a66c2; --facebook:#1877f2; --instagram:#d62976; --youtube:#ff0000;
   --instagram-grad:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);
 }
 *{box-sizing:border-box}
@@ -218,6 +218,7 @@ footer{background:var(--navy);color:#94a3b8;padding:56px 0 32px;font-size:.92rem
 .social-icons .is-linkedin:hover{background:var(--linkedin)}
 .social-icons .is-facebook:hover{background:var(--facebook)}
 .social-icons .is-instagram:hover{background:var(--instagram-grad)}
+.social-icons .is-youtube:hover{background:var(--youtube)}
 .social-pills{justify-content:center}
 .social-pills .social-link{gap:10px;padding:10px 20px 10px 16px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem}
 .social-pills .social-link:hover{box-shadow:var(--shadow)}
@@ -225,6 +226,7 @@ footer{background:var(--navy);color:#94a3b8;padding:56px 0 32px;font-size:.92rem
 .social-pills .is-linkedin svg{color:var(--linkedin)}.social-pills .is-linkedin:hover{border-color:var(--linkedin)}
 .social-pills .is-facebook svg{color:var(--facebook)}.social-pills .is-facebook:hover{border-color:var(--facebook)}
 .social-pills .is-instagram svg{color:var(--instagram)}.social-pills .is-instagram:hover{border-color:var(--instagram)}
+.social-pills .is-youtube svg{color:var(--youtube)}.social-pills .is-youtube:hover{border-color:var(--youtube)}
 @media (prefers-reduced-motion:reduce){.social-link,.social-link:hover{transition:none;transform:none}}
 .legal-line{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.82rem}
 @media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
