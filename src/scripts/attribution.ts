@@ -2,6 +2,7 @@
 // a lead submitted later, even on another page or another day, records its source.
 // Stored in localStorage for 90 days, the same window as a Google Ads click (gclid).
 // A new visit with ad or UTM parameters replaces the stored source (last paid touch).
+// Only stored when the visitor's cookie choice allows it (scripts/consent.ts, Base.astro).
 
 const KEY = 't1s_attribution';
 const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
@@ -46,6 +47,15 @@ export function captureAttribution(): void {
     localStorage.setItem(KEY, JSON.stringify(a));
   } catch {
     // Storage blocked (e.g. some private modes): the lead is still sent, just without a source.
+  }
+}
+
+/** Forget the stored source (the visitor rejected cookies). */
+export function clearAttribution(): void {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // Nothing stored.
   }
 }
 

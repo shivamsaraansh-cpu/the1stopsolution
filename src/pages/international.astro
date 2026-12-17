@@ -1,0 +1,117 @@
+---
+// Page for clients outside India: the international price list (USD, GBP, EUR or AED,
+// picked with the switcher), how working together works, and the lead form.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import IntlPricing from '../components/IntlPricing.astro';
+import Included from '../components/Included.astro';
+import Process from '../components/Process.astro';
+import Team from '../components/Team.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { faqsById, type Faq as FaqItem } from '../data/faqs';
+import { BUSINESS_ID, SITE } from '../data/site';
+import { CURRENCIES, INTL_MILESTONE_FROM, INTL_PRICES, money } from '../data/international';
+
+const P = INTL_PRICES;
+const description = `Websites from ${money(P.website, 'USD')}, online stores, mobile apps, SEO and Google and Meta ads for businesses and agencies outside India. Fixed written quotes in USD, GBP, EUR or AED, paid by bank transfer or Wise.`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Websites, apps, SEO and ads for international clients',
+  serviceType: 'Website and app development, SEO and online advertising',
+  description,
+  url: `${SITE.url}/international`,
+  provider: { '@id': BUSINESS_ID },
+  offers: CURRENCIES.map((c) => ({
+    '@type': 'Offer',
+    priceCurrency: c,
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: P.kickstart[c], priceCurrency: c },
+  })),
+};
+
+// Questions specific to clients abroad, then the shared ones that name no rupee amounts.
+const faqs: FaqItem[] = [
+  {
+    id: 'intl-currency',
+    q: 'Which currencies do you quote in?',
+    a: 'US dollars, British pounds, euros or UAE dirhams. Your written quote names the currency and the fixed price, and your invoices are issued in that currency.',
+  },
+  {
+    id: 'intl-pay',
+    q: 'How do I pay from outside India?',
+    a: `By international bank transfer or Wise. Websites and stores are 50% to book and 50% before launch. Apps, custom builds and projects above ${money(INTL_MILESTONE_FROM, 'USD')} (or the same in your currency) are paid in four milestones (30%, 30%, 30%, 10%), each due after you approve the stage before it. Monthly services are billed in advance.`,
+  },
+  {
+    id: 'intl-not-included',
+    q: 'What is not included in the price?',
+    a: 'Any applicable taxes, your ad budget, and third-party costs: domain, hosting, paid themes or plugins, payment gateway charges, and app store accounts (Google Play is a $25 one-time fee and Apple is $99 a year, both set by them). We bill these at cost with no markup, or you can pay the provider directly.',
+  },
+  {
+    id: 'intl-working',
+    q: 'How do we work together from another country?',
+    a: `Everything from the first call to launch and monthly reports happens over video calls, WhatsApp and email. Our working hours are ${SITE.hours.display}, India time (UTC+5:30).`,
+  },
+  ...faqsById(['ownership', 'care-plan', 'google-guarantee', 'cancel-monthly']),
+];
+---
+<Base
+  title="International Pricing | Websites, Apps, SEO & Ads | The 1 Stop Solution"
+  description={description}
+  ogTitle="Websites, apps, SEO and ads for clients outside India | The 1 Stop Solution"
+  ogDescription="Fixed written quotes in USD, GBP, EUR or AED. You own the code, domain and ad accounts."
+  localNav
+  schema={[schema]}
+>
+  <Hero
+    eyebrow="International clients · USD, GBP, EUR, AED"
+    lead="We build websites, online stores and mobile apps, then run the SEO and Google and Meta ads that bring in enquiries, for businesses and agencies outside India. You get a fixed written quote in US dollars, British pounds, euros or UAE dirhams before we start, and you own the code, domain and ad accounts."
+    promises={['Fixed written quote before we start', 'Pay by bank transfer or Wise', 'Reply within 24 hours']}
+    ctaLabel="See prices"
+    ctaHref="#pricing"
+    whatsappText="Hi, I found you on the1stopsolution.in and want to discuss a project from outside India."
+  >Websites, apps, SEO and ads, <em>quoted in your currency</em>, by one team.</Hero>
+
+  <IntlPricing />
+
+  <Included
+    eyebrow="Working with us from abroad"
+    heading="How working together works"
+    lead="The same written quote, review stages and handover as our clients in India, in your currency."
+    items={[
+      {
+        title: 'Quotes and payment',
+        for: 'Agreed in writing before work starts',
+        ticks: [
+          'Quoted and invoiced in USD, GBP, EUR or AED',
+          'Paid by international bank transfer or Wise',
+          'The quoted price is fixed for the agreed scope',
+        ],
+      },
+      {
+        title: 'Working together',
+        for: 'Video calls, WhatsApp and email',
+        ticks: [
+          'One dedicated point of contact',
+          'You review and approve at each stage',
+          `Our hours: ${SITE.hours.display}, India time`,
+        ],
+      },
+      {
+        title: 'Handover',
+        for: 'Everything we build is yours',
+        ticks: [
+          'Code, designs, domain and admin access transferred once paid; ad accounts stay in your name',
+          'Free bug fixes for 30 days after a website launches, 60 days for apps',
+          'Optional care plan if you want us to keep it running',
+        ],
+      },
+    ]}
+  />
+
+  <Process />
+  <Team />
+  <Faq items={faqs} heading="Questions from clients outside India" />
+  <Contact heading="Tell us about your project. We'll reply within 24 hours." need="New website" international />
+</Base>
