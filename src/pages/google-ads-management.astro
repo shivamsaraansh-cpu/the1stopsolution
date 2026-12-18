@@ -10,7 +10,7 @@ import Team from '../components/Team.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import { faqsById } from '../data/faqs';
-import { service, serviceSchema } from '../data/services';
+import { service, serviceCrumbs, serviceSchema } from '../data/services';
 import { inr } from '../data/site';
 import { PRICES } from '../data/plans';
 
@@ -26,6 +26,7 @@ const description = `Google and Meta ads set up and managed, with a landing page
   schema={[serviceSchema({ id: 'leads', name: s.pageName, serviceType: 'Pay-per-click advertising management', description, minPrice: PRICES.monthly })]}
 >
   <Hero
+    crumbs={serviceCrumbs(s.id)}
     eyebrow="Get leads · Google and Meta ads"
     lead={`We set up and run your Google and Meta (Instagram, Facebook) ads, build the landing page, and send every lead straight to your WhatsApp or CRM. Management from ${inr(PRICES.monthly)} a month, and a report every month on what each lead cost you.`}
     promises={['Ad spend stays in your own ad account', 'Cost per lead reported monthly', 'Price locked for 12 months']}

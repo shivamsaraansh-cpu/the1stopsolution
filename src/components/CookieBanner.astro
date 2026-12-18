@@ -1,0 +1,13 @@
+---
+// Cookie choice for visitors in the EEA, UK and Switzerland (and anyone who opens
+// "Cookie settings" in the footer). Logic: src/scripts/consent.ts. Accept and Reject are
+// equally easy, as EU rules expect.
+---
+<section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+  <h2 id="cookie-title">Cookies on this site</h2>
+  <p>We use analytics and advertising cookies to see how visitors find us and which of our ads work. They stay off unless you accept. The site works the same either way. <a href="/disclaimer">Cookie policy</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost" data-consent="denied">Reject</button>
+    <button type="button" class="btn btn-ghost" data-consent="granted">Accept</button>
+  </div>
+</section>

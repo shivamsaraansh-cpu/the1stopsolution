@@ -127,6 +127,22 @@ In [tagmanager.google.com](https://tagmanager.google.com), container `GTM-T2XGS6
    `generate_lead` fires the GA4 and Ads tags. Delete the test row from the Sheet.
 5. **Submit / Publish** the container.
 6. In GA4 **Admin → Events**, mark `generate_lead` as a **key event**.
-7. In Google Ads **Admin → Account settings**, make sure **Auto-tagging** is on (that's what
+7. **Cookie consent.** The site sets Google Consent Mode v2 itself (in `Base.astro`, before
+   GTM loads): in the EEA, UK and Switzerland, `ad_storage`, `ad_user_data`,
+   `ad_personalization` and `analytics_storage` start `denied` until the visitor accepts
+   the cookie banner; elsewhere they start `granted`, and "Cookie settings" in the footer
+   lets anyone turn them off. Don't add a consent template or CMP in GTM: it would fight
+   with the site's own banner. In GTM:
+   - **Admin → Container Settings → Enable consent overview** (tick it).
+   - Google tags (GA4, Google Ads, Conversion Linker) read consent on their own; leave them
+     as they are.
+   - **Every non-Google tag** (e.g. a **Meta Pixel** tag or any custom HTML tracking tag):
+     open the tag → **Advanced Settings → Consent Settings → Require additional consent for
+     tag to fire** → add `ad_storage` (and `analytics_storage` for analytics-only tags).
+     Without this they still fire for visitors who rejected cookies.
+   - Test: in **Preview**, open the site with the browser's timezone set to a European
+     city (DevTools → More tools → Sensors → Location), click **Reject**, and check on the
+     *Consent* tab that the state is `denied` and the Meta tag shows *Blocked by consent*.
+8. In Google Ads **Admin → Account settings**, make sure **Auto-tagging** is on (that's what
    adds `gclid`). For Meta ads, add UTM tags to the ad URLs, e.g.
    `?utm_source=meta&utm_medium=paid_social&utm_campaign=<name>`.

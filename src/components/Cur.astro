@@ -1,0 +1,22 @@
+---
+// Text that names an international price. Renders the US dollar version, and carries the
+// other currencies as data attributes so the switcher (scripts/currency.ts) can swap it.
+// Plain strings render as they are. `html` is for trusted text with markup (<strong>).
+import { CURRENCIES, type Text } from '../data/international';
+
+interface Props {
+  text: Text;
+  html?: boolean;
+}
+const { text, html = false } = Astro.props;
+const versions =
+  typeof text === 'string'
+    ? {}
+    : Object.fromEntries(CURRENCIES.map((c) => [`data-${c.toLowerCase()}`, text(c)]));
+const usd = typeof text === 'string' ? text : text('USD');
+---
+{typeof text === 'string'
+  ? html ? <Fragment set:html={usd} /> : usd
+  : html
+    ? <span data-cur data-cur-html {...versions} set:html={usd} />
+    : <span data-cur {...versions}>{usd}</span>}

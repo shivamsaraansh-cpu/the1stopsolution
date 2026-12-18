@@ -1,7 +1,10 @@
 ---
 // Dark hero band. Put the <h1> text in the default slot; wrap the highlighted words in <em>.
+// Pages below the home page pass `crumbs` (Home first, this page last): a small "you are here"
+// trail above the eyebrow, plus the matching BreadcrumbList JSON-LD for search results.
 import Icon from './Icon.astro';
-import { whatsappLink } from '../data/site';
+import { SITE, pagePath, whatsappLink } from '../data/site';
+import type { Crumb } from '../data/services';
 
 interface Props {
   eyebrow: string;
@@ -10,6 +13,7 @@ interface Props {
   ctaLabel?: string;
   ctaHref?: string;
   whatsappText?: string;
+  crumbs?: Crumb[];
 }
 const {
   eyebrow,
@@ -18,10 +22,35 @@ const {
   ctaLabel = 'Get a free consultation',
   ctaHref = '#contact',
   whatsappText,
+  crumbs = [],
 } = Astro.props;
+
+// Search engines get only real pages: a crumb pointing at a home-page section (/#services)
+// is left out, and the last crumb is this page.
+const crumbSchema = crumbs.length > 0 && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs
+    .filter((c, i) => i === crumbs.length - 1 || (c.href && !c.href.includes('#')))
+    .map((c, i, list) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: SITE.url + (i === list.length - 1 ? pagePath(Astro.url) : c.href),
+    })),
+};
 ---
 <section class="hero">
   <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((c, i) => (
+            <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
     <span class="eyebrow">{eyebrow}</span>
     <h1><slot /></h1>
     <p class="lead">{lead}</p>
@@ -36,3 +65,4 @@ const {
     )}
   </div>
 </section>
+{crumbSchema && <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />}

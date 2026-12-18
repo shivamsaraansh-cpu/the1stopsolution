@@ -74,7 +74,7 @@ export const FAQS: Faq[] = [
   {
     id: 'outside-india',
     q: 'Do you work with clients outside India?',
-    a: 'Yes. We build websites and apps for businesses and agencies abroad, quote in USD, GBP or AED, and accept international bank transfer or Wise. Ask us for the international price list.',
+    a: 'Yes. We build websites, stores and apps and run SEO and ads for businesses and agencies abroad. We quote in US dollars, British pounds, euros or UAE dirhams, and accept international bank transfer or Wise. Our international prices are on the International pricing page, linked under our prices and in the footer.',
   },
 ];
 
