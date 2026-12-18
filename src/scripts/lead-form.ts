@@ -19,10 +19,14 @@ type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 const form = document.getElementById('lead-form') as HTMLFormElement | null;
 const startedAt = performance.now();
 
-/** "98765 43210", "+91 98765-43210", "098765..." → "+919876543210"; other countries need "+". */
-export function normalizePhone(raw: string): string | null {
+/**
+ * "98765 43210", "+91 98765-43210", "098765..." → "+919876543210"; other countries need "+".
+ * On the international form (`international`) a number without a country code is not
+ * assumed to be Indian, so the visitor is asked for the code instead.
+ */
+export function normalizePhone(raw: string, international = false): string | null {
   const s = raw.replace(/[\s\-().]/g, '');
-  if (/^(?:\+?91|0)?[6-9]\d{9}$/.test(s)) return '+91' + s.slice(-10);
+  if (!international && /^(?:\+?91|0)?[6-9]\d{9}$/.test(s)) return '+91' + s.slice(-10);
   if (/^\+\d{8,15}$/.test(s)) return s;
   if (/^00\d{8,15}$/.test(s)) return '+' + s.slice(2);
   return null;
@@ -95,11 +99,18 @@ if (form) {
     const name = field('fullname').value.trim();
     const phoneRaw = field('phone').value.trim();
     const email = field('email').value.trim();
-    const phone = normalizePhone(phoneRaw);
+    const international = form!.dataset.intl !== undefined;
+    const phone = normalizePhone(phoneRaw, international);
     const problems: [Field, string][] = [];
     if (!name) problems.push([field('fullname'), 'Please enter your name']);
     if (!phoneRaw) problems.push([field('phone'), 'Please enter your WhatsApp or phone number']);
-    else if (!phone) problems.push([field('phone'), 'Please enter a valid mobile number, e.g. 98765 43210']);
+    else if (!phone)
+      problems.push([
+        field('phone'),
+        international
+          ? 'Please enter your number with its country code, e.g. +44 7700 900123'
+          : 'Please enter a valid mobile number, e.g. 98765 43210',
+      ]);
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problems.push([field('email'), 'Please check your email address']);
     problems.forEach(([el, msg]) => setError(el, msg));
     if (problems.length) {

@@ -1,0 +1,94 @@
+---
+// Pricing section of /international: the currency switcher, the same plans as the home
+// page (Website or store, Get Leads, Apps & custom builds, Digital Kickstart), how you pay
+// and the small print. Prices come from src/data/international.ts.
+import Cur from './Cur.astro';
+import {
+  CURRENCIES,
+  CURRENCY_LABELS,
+  INTL_PAY_TYPES,
+  INTL_PLANS,
+  INTL_PRICES,
+  money,
+  type IntlPlan,
+} from '../data/international';
+
+const cards: IntlPlan[] = [INTL_PLANS.website, INTL_PLANS.leads, INTL_PLANS.custom];
+const kick = INTL_PLANS.kickstart;
+
+/** data-plan (USD) plus data-plan-usd/-gbp/-eur/-aed, so the switcher can swap the package. */
+const planAttrs = (plan: IntlPlan) => ({
+  'data-plan': plan.formValue('USD'),
+  ...Object.fromEntries(CURRENCIES.map((c) => [`data-plan-${c.toLowerCase()}`, plan.formValue(c)])),
+});
+---
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">International pricing</span>
+      <h2>Fixed prices in your currency</h2>
+      <p class="lead">Every project starts with a free call and a written quote. Each price below says whether it is one-time, paid in milestones, or monthly.</p>
+    </div>
+    <div class="cur-switch" role="group" aria-label="Show prices in">
+      {CURRENCIES.map((c) => (
+        <button type="button" data-currency={c} aria-pressed={c === 'USD' ? 'true' : 'false'} title={CURRENCY_LABELS[c]}>{c}</button>
+      ))}
+    </div>
+    <div class="plans">
+      {cards.map((plan) => (
+        <article class:list={['plan', { featured: plan.featured }]}>
+          {plan.badge && <span class="badge">{plan.badge}</span>}
+          <span class="tag">{plan.tag}</span>
+          <h3>{plan.title}</h3>
+          <p class="who">{plan.who}</p>
+          <div class="price">{plan.from && <span class="from">from</span>} <Cur text={(c) => money(plan.price, c)} />{plan.suffix && <> <small>{plan.suffix}</small></>}</div>
+          {plan.plus && <p class="plus"><Cur text={plan.plus} /></p>}
+          <ul class="ticks">
+            {plan.ticks.map((t) => <li><Cur text={t} /></li>)}
+          </ul>
+          <p class="pay"><Cur text={plan.pay} html /></p>
+          <a class={`btn btn-${plan.ctaStyle}`} href="#contact" {...planAttrs(plan)}>{plan.cta}</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="kick">
+      <span class="badge">{kick.badge}</span>
+      <div>
+        <span class="tag">{kick.tag}</span>
+        <h3>{kick.title}</h3>
+        <p class="who">{kick.who}</p>
+        <ul class="ticks">
+          {kick.ticks.map((t) => <li><Cur text={t} /></li>)}
+        </ul>
+        {kick.credit && <p class="credit"><Cur text={kick.credit} /></p>}
+      </div>
+      <div class="kick-buy">
+        <div class="price"><Cur text={(c) => money(kick.price, c)} /> <small>{kick.suffix}</small></div>
+        <p class="pay"><Cur text={kick.pay} html /></p>
+        <a class={`btn btn-${kick.ctaStyle}`} href="#contact" {...planAttrs(kick)}>{kick.cta}</a>
+      </div>
+    </div>
+
+    <h3 class="pay-head">How you pay</h3>
+    <p class="pay-sub">Every quote names one of these three, so there is no confusion later.</p>
+    <div class="paytypes">
+      {INTL_PAY_TYPES.map((t) => (
+        <div class="paytype">
+          <h4>{t.title}</h4>
+          <p class="covers">{t.covers}</p>
+          <dl>
+            <dt>When you pay</dt><dd><Cur text={t.when} /></dd>
+            <dt>Can it change?</dt><dd>{t.change}</dd>
+          </dl>
+        </div>
+      ))}
+    </div>
+
+    <p class="fine">Prices are for clients outside India and exclude any applicable taxes. Ad spend is paid by you, directly to Google or Meta, from your own ad account. Changes outside the agreed scope are quoted in writing at <Cur text={(c) => money(INTL_PRICES.hourly, c)} /> per hour, before we start them.<br>Domain, hosting, paid plugins and app store fees are not included. You pay them separately, at the provider's price with no markup from us. Based in India? <a href="/#pricing">See our prices in rupees</a>.</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/currency';
+</script>

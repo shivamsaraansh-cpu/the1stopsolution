@@ -10,7 +10,7 @@ import Team from '../components/Team.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import { faqsById } from '../data/faqs';
-import { service, serviceSchema } from '../data/services';
+import { service, serviceCrumbs, serviceSchema } from '../data/services';
 import { inr } from '../data/site';
 import { PRICES } from '../data/plans';
 import { PROCESS } from '../data/process';
@@ -27,6 +27,7 @@ const description = `Business websites from ${inr(PRICES.website)}, Shopify and 
   schema={[serviceSchema({ id: 'build', name: s.pageName, serviceType: 'Website and mobile app development', description, minPrice: PRICES.website })]}
 >
   <Hero
+    crumbs={serviceCrumbs(s.id)}
     eyebrow="Build · Websites, stores and apps"
     lead={`Business websites from ${inr(PRICES.website)}, online stores from ${inr(PRICES.store)}, and Android and iOS apps from ${inr(PRICES.app)}. You get a fixed written quote before we start, and you own the code, domain and admin access once it's paid.`}
     promises={['Fixed written quote before we start', 'Mobile-first, with a WhatsApp button', 'Free bug fixes after launch']}
