@@ -10,7 +10,7 @@ import Team from '../components/Team.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import { faqsById } from '../data/faqs';
-import { service, serviceSchema } from '../data/services';
+import { service, serviceCrumbs, serviceSchema } from '../data/services';
 import { inr } from '../data/site';
 import { PRICES } from '../data/plans';
 import { PROCESS } from '../data/process';
@@ -27,6 +27,7 @@ const description = `Technical SEO, keyword research, on-page optimisation and G
   schema={[serviceSchema({ id: 'found', name: s.pageName, serviceType: 'Search engine optimisation', description, minPrice: PRICES.kickstart })]}
 >
   <Hero
+    crumbs={serviceCrumbs(s.id)}
     eyebrow="Get found · SEO and local search"
     lead={`We fix your site's technical SEO, target the words your customers actually search for, and set up your Google Business Profile so you show up in Maps and local results. Local SEO from ${inr(PRICES.monthly)} a month, or start with a one-time ${inr(PRICES.kickstart)} Kickstart.`}
     promises={['Monthly ranking and traffic report', 'Price locked for 12 months', 'No fake ranking guarantees']}

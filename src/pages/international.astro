@@ -10,6 +10,7 @@ import Team from '../components/Team.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import { faqsById, type Faq as FaqItem } from '../data/faqs';
+import { HOME_CRUMB } from '../data/services';
 import { BUSINESS_ID, SITE } from '../data/site';
 import { CURRENCIES, INTL_MILESTONE_FROM, INTL_PRICES, money } from '../data/international';
 
@@ -65,6 +66,7 @@ const faqs: FaqItem[] = [
   schema={[schema]}
 >
   <Hero
+    crumbs={[HOME_CRUMB, { label: 'International clients' }]}
     eyebrow="International clients · USD, GBP, EUR, AED"
     lead="We build websites, online stores and mobile apps, then run the SEO and Google and Meta ads that bring in enquiries, for businesses and agencies outside India. You get a fixed written quote in US dollars, British pounds, euros or UAE dirhams before we start, and you own the code, domain and ad accounts."
     promises={['Fixed written quote before we start', 'Pay by bank transfer or Wise', 'Reply within 24 hours']}

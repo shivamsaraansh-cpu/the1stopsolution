@@ -65,6 +65,19 @@ export function service(id: Service['id']): Service {
   return SERVICES.find((s) => s.id === id)!;
 }
 
+/** One step of a page's breadcrumb trail (`Hero`'s `crumbs`). The last one is the page itself. */
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+export const HOME_CRUMB: Crumb = { label: 'Home', href: '/' };
+
+/** Breadcrumb trail of a service landing page: Home › Services › <page>. */
+export function serviceCrumbs(id: Service['id']): Crumb[] {
+  return [HOME_CRUMB, { label: 'Services', href: '/#services' }, { label: service(id).pageName }];
+}
+
 /** JSON-LD for a service landing page, pointing at the business as the provider. */
 export function serviceSchema(opts: {
   id: Service['id'];
