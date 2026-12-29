@@ -1,16 +1,22 @@
 {
   "permissions": {
     "deny": [
-      "Bash(git push *)",
+      "Bash(git push * main)",
+      "Bash(git push * develop)",
+      "Bash(git push *:main)",
+      "Bash(git push *:develop)",
+      "Bash(git push *--force*)",
+      "Bash(git push * -f *)",
       "Bash(git merge *)",
       "Bash(git rebase *)",
       "Bash(git tag *)",
-      "Bash(gh pr create *)",
       "Bash(gh pr merge *)"
     ],
     "ask": [
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(gh pr create *)"
     ]
   }
 }

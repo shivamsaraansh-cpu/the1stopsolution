@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Git
 
-The user reviews and commits every change themselves, so make the file changes and stop there: no commits, pushes, merges, rebases, tags or pull requests, and no staging unless asked. Read-only git commands are fine. `.claude/settings.json` enforces this (denies the write commands, asks before `git add`).
+The user reviews every change, so make the file changes and stop there: no commits, pushes, merges, rebases, tags or pull requests, and no staging unless asked. Read-only git commands are fine.
+
+The exception is the `/commit` skill (`.claude/skills/commit/`), which only the user can start: `/commit` commits, and `/commit pr` also pushes the branch and opens a pull request into `develop`. That permission covers that one run.
+
+`.claude/settings.json` enforces this: it asks before `git add`, `git commit`, `git push` and `gh pr create`, and denies merges, rebases, tags, force-pushes and pushes to `main` or `develop`.
 
 ## What this is
 
