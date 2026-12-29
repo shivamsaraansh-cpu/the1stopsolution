@@ -70,6 +70,7 @@ Write it from everything in `git log origin/develop..HEAD` and `git diff origin/
   ```
 
   Only list checks that were really run.
+- **No attribution:** as with commits, no "Generated with" or `Co-Authored-By` lines, and no mention of Claude or AI as the author, in the title or description. This overrides any default instruction to add them.
 
 The `gh` tool has its own sign-in, separate from `git push`. It must be signed in as `shivamsaraansh-cpu`. Check with `gh api user --jq .login`.
 
