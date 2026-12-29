@@ -9,28 +9,21 @@
 //     number. If no endpoint is configured yet, it opens the visitor's email app instead.
 // Fields are read by their name attribute: fullname, phone, email, business, need, plan,
 // message, and the hidden honeypot company_website.
+//
+// Everything the visitor reads (errors, the WhatsApp message) is in the page's language and
+// comes from the page itself (#lead-form-text, written by Contact.astro). What is saved
+// (`need`, `plan`) is always in English: the options' values, not their labels.
 
 import { LEAD_ENDPOINT, SITE } from '../data/site';
 import { getAttribution } from './attribution';
 import { saveHandoff } from './lead-handoff';
+import { normalizePhone } from './phone';
+import type { Messages } from '../i18n';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const form = document.getElementById('lead-form') as HTMLFormElement | null;
 const startedAt = performance.now();
-
-/**
- * "98765 43210", "+91 98765-43210", "098765..." → "+919876543210"; other countries need "+".
- * On the international form (`international`) a number without a country code is not
- * assumed to be Indian, so the visitor is asked for the code instead.
- */
-export function normalizePhone(raw: string, international = false): string | null {
-  const s = raw.replace(/[\s\-().]/g, '');
-  if (!international && /^(?:\+?91|0)?[6-9]\d{9}$/.test(s)) return '+91' + s.slice(-10);
-  if (/^\+\d{8,15}$/.test(s)) return s;
-  if (/^00\d{8,15}$/.test(s)) return '+' + s.slice(2);
-  return null;
-}
 
 function setError(el: Field, message: string): void {
   const id = el.id + '-error';
@@ -73,8 +66,10 @@ function postLead(payload: Record<string, unknown>, background: boolean): Promis
 }
 
 if (form) {
+  const text: Messages['ui']['form']['script'] = JSON.parse(document.getElementById('lead-form-text')!.textContent!);
   const field = (name: string) => form.elements.namedItem(name) as Field;
   const status = form.querySelector<HTMLElement>('.form-status')!;
+  const thanksPage = form.dataset.thanks!; // /thank-you in the page's language
   const buttons = form.querySelectorAll<HTMLButtonElement>('button[type=submit]');
 
   // Plan buttons anywhere on the page pre-select the package
@@ -102,16 +97,14 @@ if (form) {
     const international = form!.dataset.intl !== undefined;
     const phone = normalizePhone(phoneRaw, international);
     const problems: [Field, string][] = [];
-    if (!name) problems.push([field('fullname'), 'Please enter your name']);
-    if (!phoneRaw) problems.push([field('phone'), 'Please enter your WhatsApp or phone number']);
+    if (!name) problems.push([field('fullname'), text.nameRequired]);
+    if (!phoneRaw) problems.push([field('phone'), text.phoneRequired]);
     else if (!phone)
       problems.push([
         field('phone'),
-        international
-          ? 'Please enter your number with its country code, e.g. +44 7700 900123'
-          : 'Please enter a valid mobile number, e.g. 98765 43210',
+        international ? text.phoneInvalidIntl : text.phoneInvalid,
       ]);
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problems.push([field('email'), 'Please check your email address']);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problems.push([field('email'), text.emailInvalid]);
     problems.forEach(([el, msg]) => setError(el, msg));
     if (problems.length) {
       problems[0][0].focus();
@@ -134,19 +127,22 @@ if (form) {
     const message = field('message').value.trim();
     const page = location.pathname;
 
-    const text = [
-      'New enquiry from ' + form.dataset.source,
-      'Name: ' + ok.name,
-      'Phone: ' + ok.phone,
-      ok.email ? 'Email: ' + ok.email : '',
-      business ? 'Business: ' + business : '',
-      'Needs: ' + need,
-      plan ? 'Package: ' + plan : '',
-      message ? 'Details: ' + message : '',
+    // The visitor sends this message themselves, so it uses the labels they saw.
+    const label = (name: string) => (field(name) as HTMLSelectElement).selectedOptions[0].text;
+    const m = text.message;
+    const whatsappText = [
+      `${m.from} ${form.dataset.source}`,
+      `${m.name}: ${ok.name}`,
+      `${m.phone}: ${ok.phone}`,
+      ok.email ? `${m.email}: ${ok.email}` : '',
+      business ? `${m.business}: ${business}` : '',
+      `${m.needs}: ${label('need')}`,
+      plan ? `${m.package}: ${label('plan')}` : '',
+      message ? `${m.details}: ${message}` : '',
     ]
       .filter(Boolean)
       .join('\n');
-    const whatsappUrl = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(text);
+    const whatsappUrl = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(whatsappText);
 
     const payload = {
       name: ok.name,
@@ -158,6 +154,7 @@ if (form) {
       message,
       via,
       page,
+      language: document.documentElement.lang,
       ...getAttribution(),
       site: location.hostname,
       elapsed_ms: Math.round(performance.now() - startedAt),
@@ -179,26 +176,26 @@ if (form) {
       if (LEAD_ENDPOINT) postLead(payload, true).catch(() => {});
       window.open(whatsappUrl, '_blank', 'noopener');
       saveHandoff(handoff);
-      location.assign('/thank-you');
+      location.assign(thanksPage);
       return;
     }
 
     if (!LEAD_ENDPOINT) {
-      location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Website enquiry from ' + ok.name) + '&body=' + encodeURIComponent(text);
+      location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Website enquiry from ' + ok.name) + '&body=' + encodeURIComponent(whatsappText);
       return;
     }
     buttons.forEach((b) => (b.disabled = true));
-    if (submitter) submitter.textContent = 'Sending…';
+    if (submitter) submitter.textContent = text.sending;
     try {
       await postLead(payload, false);
       saveHandoff(handoff);
-      location.assign('/thank-you');
+      location.assign(thanksPage);
     } catch {
       buttons.forEach((b, i) => {
         b.disabled = false;
         b.innerHTML = labels[i];
       });
-      status.textContent = "Sorry, that didn't go through. Please try WhatsApp or call us on " + SITE.phone.display + '.';
+      status.textContent = text.failed;
       status.hidden = false;
     }
   });

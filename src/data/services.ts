@@ -1,67 +1,24 @@
-// The three services. The home page's "What we do" cards render from `summary`, and
-// each service has its own landing page at `href` (src/pages/<slug>.astro).
+// The three services. Each has a card on the home page and its own landing page at `href`.
+// Their names and descriptions are in src/i18n/<language>/sections.ts (`services`).
+import { i18n } from '../i18n';
 import { BUSINESS_ID, SITE, type Need } from './site';
 
+export type ServiceId = 'build' | 'found' | 'leads';
+
 export interface Service {
-  id: 'build' | 'found' | 'leads';
-  name: string; // short name used across the site
-  for: string;
+  id: ServiceId;
   icon: 'code' | 'search' | 'target';
-  summary: string[]; // ticks on the home page card
-  href: string; // landing page
-  pageName: string; // landing page name in links and the footer
+  href: string; // landing page (English path; use href() from i18n() in links)
   need: Need; // pre-selected "What do you need?" on its landing page
 }
 
 export const SERVICES: Service[] = [
-  {
-    id: 'build',
-    name: 'Build',
-    for: 'Websites, online stores and mobile apps',
-    icon: 'code',
-    summary: [
-      'Business websites that load fast on mobile',
-      'Shopify and WordPress stores',
-      'Android and iOS apps (Flutter, React Native)',
-      'Custom web apps, dashboards and API integrations',
-    ],
-    href: '/website-development',
-    pageName: 'Website & app development',
-    need: 'New website',
-  },
-  {
-    id: 'found',
-    name: 'Get found',
-    for: 'SEO and local search',
-    icon: 'search',
-    summary: [
-      'Technical SEO audit and fixes',
-      'Keyword research and on-page optimisation',
-      'Google Business Profile for local searches',
-      'Monthly ranking and traffic report',
-    ],
-    href: '/seo-services',
-    pageName: 'SEO & local search',
-    need: 'SEO / Google ranking',
-  },
-  {
-    id: 'leads',
-    name: 'Get leads',
-    for: 'Ads, landing pages and follow-up',
-    icon: 'target',
-    summary: [
-      'Google Ads and Meta (Instagram, Facebook) ads',
-      'Landing pages built to convert',
-      'Leads sent straight to WhatsApp or your CRM',
-      'Cost-per-lead tracking, so you see what works',
-    ],
-    href: '/google-ads-management',
-    pageName: 'Google & Meta ads',
-    need: 'Google or Meta ads / more leads',
-  },
+  { id: 'build', icon: 'code', href: '/website-development', need: 'New website' },
+  { id: 'found', icon: 'search', href: '/seo-services', need: 'SEO / Google ranking' },
+  { id: 'leads', icon: 'target', href: '/google-ads-management', need: 'Google or Meta ads / more leads' },
 ];
 
-export function service(id: Service['id']): Service {
+export function service(id: ServiceId): Service {
   return SERVICES.find((s) => s.id === id)!;
 }
 
@@ -71,28 +28,33 @@ export interface Crumb {
   href?: string;
 }
 
-export const HOME_CRUMB: Crumb = { label: 'Home', href: '/' };
+export function homeCrumb(url: URL): Crumb {
+  const { t, href } = i18n(url);
+  return { label: t.ui.breadcrumb.home, href: href('/') };
+}
 
 /** Breadcrumb trail of a service landing page: Home › Services › <page>. */
-export function serviceCrumbs(id: Service['id']): Crumb[] {
-  return [HOME_CRUMB, { label: 'Services', href: '/#services' }, { label: service(id).pageName }];
+export function serviceCrumbs(id: ServiceId, url: URL): Crumb[] {
+  const { t, href } = i18n(url);
+  return [homeCrumb(url), { label: t.ui.breadcrumb.services, href: href('/#services') }, { label: t.sections.services[id].pageName }];
 }
 
 /** JSON-LD for a service landing page, pointing at the business as the provider. */
 export function serviceSchema(opts: {
-  id: Service['id'];
-  name: string;
+  id: ServiceId;
+  url: URL; // the page (Astro.url), for its language
   serviceType: string;
   description: string;
   minPrice: number;
 }): Record<string, unknown> {
+  const { t, href } = i18n(opts.url);
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: opts.name,
+    name: t.sections.services[opts.id].pageName,
     serviceType: opts.serviceType,
     description: opts.description,
-    url: SITE.url + service(opts.id).href,
+    url: SITE.url + href(service(opts.id).href),
     provider: { '@id': BUSINESS_ID },
     areaServed: SITE.address.country,
     offers: {

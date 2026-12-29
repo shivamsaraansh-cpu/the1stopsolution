@@ -1,16 +1,18 @@
 ---
 import type { Faq } from '../data/faqs';
+import { i18n } from '../i18n';
 
 interface Props {
   items: Faq[];
   heading?: string;
 }
-const { items, heading = 'Questions people ask before hiring us' } = Astro.props;
+const text = i18n(Astro.url).t.sections.faq;
+const { items, heading = text.heading } = Astro.props;
 ---
 <section id="faq" class="faq">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">FAQ</span>
+      <span class="eyebrow">{text.eyebrow}</span>
       <h2>{heading}</h2>
     </div>
     <div class="faq-list">

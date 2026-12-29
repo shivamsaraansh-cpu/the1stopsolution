@@ -2,11 +2,13 @@
 // Small print under pricing: GST, ad spend, third-party costs. Above it, a visible link to
 // the international price list for visitors outside India.
 import Icon from './Icon.astro';
-import { CURRENCIES } from '../data/international';
+import { i18n } from '../i18n';
+
+const { t, href } = i18n(Astro.url);
 ---
-<a class="intl-link" href="/international">
+<a class="intl-link" href={href('/international')}>
   <Icon name="globe" />
-  <span><strong>Based outside India?</strong> See our prices in {CURRENCIES.slice(0, -1).join(', ')} or {CURRENCIES.at(-1)}</span>
+  <span set:html={t.sections.pricing.intlHtml} />
   <span class="arrow" aria-hidden="true">→</span>
 </a>
-<p class="fine">Prices are for clients in India and exclude GST where applicable. Ad spend is paid by you, directly to Google or Meta, from your own ad account.<br>Domain, hosting and app store fees are not included. You pay them separately, at the provider's price with no markup from us.</p>
+<p class="fine" set:html={t.sections.pricing.fineHtml} />

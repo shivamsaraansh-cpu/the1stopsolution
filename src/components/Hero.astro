@@ -5,6 +5,7 @@
 import Icon from './Icon.astro';
 import { SITE, pagePath, whatsappLink } from '../data/site';
 import type { Crumb } from '../data/services';
+import { i18n } from '../i18n';
 
 interface Props {
   eyebrow: string;
@@ -15,13 +16,14 @@ interface Props {
   whatsappText?: string;
   crumbs?: Crumb[];
 }
+const { t } = i18n(Astro.url);
 const {
   eyebrow,
   lead,
   promises = [],
-  ctaLabel = 'Get a free consultation',
+  ctaLabel = t.ui.hero.cta,
   ctaHref = '#contact',
-  whatsappText,
+  whatsappText = t.ui.whatsapp.text,
   crumbs = [],
 } = Astro.props;
 
@@ -43,7 +45,7 @@ const crumbSchema = crumbs.length > 0 && {
 <section class="hero">
   <div class="wrap">
     {crumbs.length > 0 && (
-      <nav class="crumbs" aria-label="Breadcrumb">
+      <nav class="crumbs" aria-label={t.ui.breadcrumb.label}>
         <ol>
           {crumbs.map((c, i) => (
             <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
@@ -56,7 +58,7 @@ const crumbSchema = crumbs.length > 0 && {
     <p class="lead">{lead}</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href={ctaHref}>{ctaLabel}</a>
-      <a class="btn btn-wa" href={whatsappLink(whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+      <a class="btn btn-wa" href={whatsappLink(whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t.ui.whatsapp.chat}</a>
     </div>
     {promises.length > 0 && (
       <ul class="promises">

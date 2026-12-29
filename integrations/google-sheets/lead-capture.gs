@@ -45,6 +45,8 @@ const COLUMNS = [
   ['wbraid', 'wbraid', 300],
   ['fbclid', 'fbclid', 300],
   ['Site', 'site', 100],
+  // Rows are written by position: add new columns at the end, never in the middle.
+  ['Language', 'language', 10],
 ];
 
 /** Website form submissions arrive here. */
@@ -158,6 +160,7 @@ function notify_(data) {
     'Needs: ' + need,
     data.plan ? 'Package: ' + clean_(data.plan, 100) : null,
     data.message ? 'Details: ' + clean_(data.message, 2000) : null,
+    data.language ? 'Language: ' + clean_(data.language, 10) : null,
     'Sent via: ' + clean_(data.via, 20),
     data.utm_campaign ? 'Campaign: ' + clean_(data.utm_campaign, 200) : null,
     data.gclid ? 'From a Google ad (gclid recorded)' : null,
