@@ -7,7 +7,7 @@ the team. It's free, there's no server, and the data stays in your Google Drive.
 ```
 Visitor submits form ──▶ Apps Script web app ──▶ Row in "Leads" sheet
         │                                    └─▶ Email to NOTIFY_EMAIL
-        └──▶ /thank-you page ──▶ "generate_lead" event ──▶ GTM ──▶ GA4 + Google Ads
+        └──▶ /thank-you page (or /hi/thank-you) ──▶ "generate_lead" event ──▶ GTM ──▶ GA4 + Google Ads
 ```
 
 ## Part 1: Create the Sheet and the web app (about 10 minutes)
@@ -64,6 +64,18 @@ After editing the code: **Deploy → Manage deployments → ✏️ Edit → Vers
 Deploy**. This keeps the same URL. Don't use "New deployment", which creates a new URL the
 website doesn't know about.
 
+### Adding a column to a Sheet that is already in use
+
+The script writes each row by position and only creates headers in an empty Sheet, so for a
+new column (such as **Language**):
+
+1. Check that nobody has added their own columns to the right of the last one (**Site**). If
+   they have, move them to another tab first, or the new value would land in them.
+2. Type the new header, `Language`, in the first empty cell of row 1, right after **Site**.
+3. Paste the new `lead-capture.gs` and publish it as a **new version** (above).
+
+The website can go live before this: until the script is updated, it ignores the new value.
+
 ### Limits
 
 A free Gmail account can send about 100 notification emails a day; Google Workspace
@@ -82,6 +94,7 @@ One row per lead. The columns you'll use most:
 | Page | Page the form was sent from. |
 | Landing page, Referrer, utm_*, gclid, gbraid, wbraid, fbclid | How they first reached the site, kept for 90 days. A `gclid` means a Google ad click. |
 | Site | `the1stopsolution.in` for real leads; test leads from the dev site or your laptop show another hostname. |
+| Language | Language of the page the form was on: `en` or `hi`. Need and Package are always saved in English; the message is as the visitor typed it. |
 
 Keep the Status column up to date. Later you can upload `Won` leads with their `gclid` to
 Google Ads (offline conversion import), so Ads optimizes for paying clients, not just form
@@ -94,7 +107,7 @@ The site sends these events to the data layer:
 
 | Event | When | Parameters |
 |---|---|---|
-| `generate_lead` | Once per submitted lead, on `/thank-you` (not on refresh or a direct visit) | `method` (`whatsapp`/`form`), `need`, `plan`, `lead_page`, `user_data.email`, `user_data.phone_number` |
+| `generate_lead` | Once per submitted lead, on `/thank-you` or `/hi/thank-you` (not on refresh or a direct visit) | `method` (`whatsapp`/`form`), `need`, `plan`, `lead_page`, `user_data.email`, `user_data.phone_number` |
 | `contact_click` | Click on any WhatsApp, phone or email link | `method` (`whatsapp`/`phone`/`email`), `click_location` (`hero`, `header`, `footer`, `floating_button`, `mobile_bar`, `contact`, …) |
 | `social_click` | Click on a LinkedIn, Instagram, Facebook or YouTube link (footer, `/contact`) | `network` (`linkedin`/`instagram`/`facebook`/`youtube`), `click_location` (`footer`, `reach-us`) |
 

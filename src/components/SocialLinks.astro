@@ -3,11 +3,13 @@
 // "icons": round icon buttons, for the navy footer. "pills": icon + name, for light sections.
 // Clicks are reported as "social_click" (src/scripts/tracking.ts) via data-social.
 import Icon from './Icon.astro';
-import { SITE, SOCIAL } from '../data/site';
+import { SOCIAL } from '../data/site';
+import { i18n } from '../i18n';
 
 interface Props {
   variant?: 'icons' | 'pills';
 }
+const { t } = i18n(Astro.url);
 const { variant = 'icons' } = Astro.props;
 ---
 <ul class:list={['social', `social-${variant}`]}>
@@ -19,7 +21,7 @@ const { variant = 'icons' } = Astro.props;
         target="_blank"
         rel="noopener"
         data-social={s.network}
-        aria-label={variant === 'icons' ? `${SITE.name} on ${s.label}` : undefined}
+        aria-label={variant === 'icons' ? t.ui.socialLabel(s.label) : undefined}
       >
         <Icon name={s.network} />
         {variant === 'pills' && <span>{s.label}</span>}

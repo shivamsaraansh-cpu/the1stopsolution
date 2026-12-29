@@ -6,6 +6,9 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import { SITE, whatsappLink } from '../data/site';
+import { i18n } from '../i18n';
+
+const { t } = i18n(Astro.url);
 ---
 <Base
   title="Page not found | The 1 Stop Solution"
@@ -18,9 +21,10 @@ import { SITE, whatsappLink } from '../data/site';
       <span class="eyebrow">Page not found</span>
       <h1>This page has moved <em>or doesn't exist</em>.</h1>
       <p class="lead">The link may be old or mistyped. Pick a service below, or message us and we'll help you directly.</p>
+      <p class="lead"><a href="/hi" lang="hi" hreflang="hi">हिन्दी में देखें</a></p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="/">Go to the home page</a>
-        <a class="btn btn-wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+        <a class="btn btn-wa" href={whatsappLink(t.ui.whatsapp.text)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
         <a class="btn btn-ghost" href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
       </div>
     </div>

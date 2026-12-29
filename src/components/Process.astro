@@ -1,22 +1,24 @@
 ---
-// "How we work" band. Pass the steps for the page's service (src/data/process.ts).
-import { PROCESS, type Step } from '../data/process';
+// "How we work" band. `steps` picks the ones for the page's service
+// (`process.steps` in src/i18n/<language>/sections.ts).
+import { i18n, type Messages } from '../i18n';
 
 interface Props {
   heading?: string;
-  steps?: Step[];
+  steps?: keyof Messages['sections']['process']['steps'];
 }
-const { heading = 'From first call to first lead', steps = PROCESS.default } = Astro.props;
+const text = i18n(Astro.url).t.sections.process;
+const { heading = text.heading, steps = 'default' } = Astro.props;
 ---
 <section id="how" class="process">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">How we work</span>
+      <span class="eyebrow">{text.eyebrow}</span>
       <h2>{heading}</h2>
-      <p class="lead">No jargon, no surprise invoices.</p>
+      <p class="lead">{text.lead}</p>
     </div>
     <ol class="steps">
-      {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      {text.steps[steps].map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
     </ol>
   </div>
 </section>

@@ -2,12 +2,15 @@
 // Cookie choice for visitors in the EEA, UK and Switzerland (and anyone who opens
 // "Cookie settings" in the footer). Logic: src/scripts/consent.ts. Accept and Reject are
 // equally easy, as EU rules expect.
+import { i18n } from '../i18n';
+
+const text = i18n(Astro.url).t.ui.cookies;
 ---
 <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
-  <h2 id="cookie-title">Cookies on this site</h2>
-  <p>We use analytics and advertising cookies to see how visitors find us and which of our ads work. They stay off unless you accept. The site works the same either way. <a href="/disclaimer">Cookie policy</a></p>
+  <h2 id="cookie-title">{text.title}</h2>
+  <p set:html={text.textHtml} />
   <div class="cookie-actions">
-    <button type="button" class="btn btn-ghost" data-consent="denied">Reject</button>
-    <button type="button" class="btn btn-ghost" data-consent="granted">Accept</button>
+    <button type="button" class="btn btn-ghost" data-consent="denied">{text.reject}</button>
+    <button type="button" class="btn btn-ghost" data-consent="granted">{text.accept}</button>
   </div>
 </section>

@@ -3,8 +3,10 @@ import logo from '../assets/logo-on-dark.svg';
 import { SITE } from '../data/site';
 import { SERVICES } from '../data/services';
 import { LEGAL } from '../data/legal';
+import { i18n } from '../i18n';
 import SocialLinks from './SocialLinks.astro';
 
+const { t, href } = i18n(Astro.url);
 const year = new Date().getFullYear();
 ---
 <footer>
@@ -12,46 +14,46 @@ const year = new Date().getFullYear();
     <div class="foot">
       <div>
         <span class="logo"><img src={logo.src} alt={SITE.domain} width="169" height="34" loading="lazy"></span>
-        <p>Your one stop solution for websites, mobile apps, SEO and digital marketing. We build it, get it found and turn visitors into enquiries, all under one roof.</p>
+        <p>{t.ui.footer.about}</p>
         <SocialLinks />
       </div>
       <div>
-        <h4>Services</h4>
+        <h4>{t.ui.footer.services}</h4>
         <ul>
-          {SERVICES.map((s) => <li><a href={s.href}>{s.pageName}</a></li>)}
+          {SERVICES.map((s) => <li><a href={href(s.href)}>{t.sections.services[s.id].pageName}</a></li>)}
         </ul>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h4>{t.ui.footer.explore}</h4>
         <ul>
-          <li><a href="/#services">Services</a></li>
-          <li><a href="/#pricing">Pricing</a></li>
-          <li><a href="/international">International pricing</a></li>
-          <li><a href="/#how">How we work</a></li>
-          <li><a href="/#team">Team</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href={href('/#services')}>{t.ui.nav.services}</a></li>
+          <li><a href={href('/#pricing')}>{t.ui.nav.pricing}</a></li>
+          <li><a href={href('/international')}>{t.ui.footer.international}</a></li>
+          <li><a href={href('/#how')}>{t.ui.nav.how}</a></li>
+          <li><a href={href('/#team')}>{t.ui.nav.team}</a></li>
+          <li><a href={href('/contact')}>{t.ui.nav.contact}</a></li>
         </ul>
       </div>
       <div>
-        <h4>Legal</h4>
+        <h4>{t.ui.footer.legal}</h4>
         <ul>
-          {LEGAL.map((p) => <li><a href={`/${p.slug}`}>{p.label}</a></li>)}
+          {LEGAL.map((p) => <li><a href={href(`/${p.slug}`)}>{t.ui.legal[p.slug]}</a></li>)}
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4>{t.ui.footer.contact}</h4>
         <ul>
           <li><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li>{SITE.address.street},<br>{SITE.address.locality} {SITE.address.postalCode}, {SITE.address.countryName}</li>
-          <li>{SITE.hours.display}</li>
+          <li>{t.ui.hours}</li>
         </ul>
       </div>
     </div>
     <div class="legal-line">
       <!-- Add your registered entity name and GSTIN here once you have them, e.g. "The 1 Stop Solution LLP · GSTIN 09XXXXX" -->
-      <span>© {year} {SITE.name} ({SITE.domain}). All rights reserved.</span>
-      <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
+      <span>© {year} {SITE.name} ({SITE.domain}). {t.ui.footer.rights}</span>
+      <button type="button" class="link-btn" data-cookie-settings>{t.ui.footer.cookieSettings}</button>
     </div>
   </div>
 </footer>

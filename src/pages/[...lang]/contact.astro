@@ -1,0 +1,38 @@
+---
+// Contact page: every way to reach us, the lead form, and a few FAQs about working
+// together. Linked from the header, footer and Google Ads sitelinks.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import ContactMethods from '../../components/ContactMethods.astro';
+import Contact from '../../components/Contact.astro';
+import Faq from '../../components/Faq.astro';
+import { faqsById } from '../../data/faqs';
+import { BUSINESS_ID, SITE } from '../../data/site';
+import { i18n, langPaths } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { t, href } = i18n(Astro.url);
+const text = t.pages.contact;
+---
+<Base
+  {...text.meta}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: text.meta.ogTitle,
+      url: SITE.url + href('/contact'),
+      mainEntity: { '@id': BUSINESS_ID },
+    },
+  ]}
+>
+  <Hero eyebrow={text.hero.eyebrow} lead={text.hero.lead} promises={text.hero.promises} ctaLabel={text.hero.cta}><Fragment set:html={text.hero.titleHtml} /></Hero>
+
+  <ContactMethods />
+  <Contact heading={text.formHeading} need="Not sure yet" />
+  <Faq
+    items={faqsById(['other-city', 'outside-india', 'payments', 'one-time-or-monthly', 'ownership'], t)}
+    heading={text.faqHeading}
+  />
+</Base>

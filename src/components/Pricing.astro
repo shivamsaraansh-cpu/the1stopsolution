@@ -5,27 +5,29 @@ import PlanCard from './PlanCard.astro';
 import KickstartCard from './KickstartCard.astro';
 import PayTypes from './PayTypes.astro';
 import PricingFine from './PricingFine.astro';
-import { PLANS, type Plan } from '../data/plans';
+import { PLANS, type PlanId } from '../data/plans';
+import { i18n } from '../i18n';
 
 interface Props {
-  plans?: Plan['id'][];
+  plans?: PlanId[];
   kickstart?: boolean; // the wide Kickstart card under the plans
   payTypes?: boolean;
   heading?: string;
   lead?: string;
 }
+const { t } = i18n(Astro.url);
 const {
   plans = ['website', 'leads', 'custom'],
   kickstart = true,
   payTypes = true,
-  heading = 'Clear prices. You always know how you pay.',
-  lead = 'Every project starts with a free call and a written quote. Each price below says whether it is one-time, paid in milestones, or monthly.',
+  heading = t.sections.pricing.heading,
+  lead = t.sections.pricing.lead,
 } = Astro.props;
 ---
 <section id="pricing" class="pricing">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">Pricing</span>
+      <span class="eyebrow">{t.sections.pricing.eyebrow}</span>
       <h2>{heading}</h2>
       <p class="lead">{lead}</p>
     </div>

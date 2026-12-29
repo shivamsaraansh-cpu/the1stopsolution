@@ -1,5 +1,7 @@
 ---
 // "What's included" cards for a service page. Four items lay out as a 2×2 grid.
+import { i18n } from '../i18n';
+
 interface Item {
   title: string;
   for: string;
@@ -11,7 +13,7 @@ interface Props {
   lead?: string;
   items: Item[];
 }
-const { eyebrow = "What's included", heading, lead, items } = Astro.props;
+const { eyebrow = i18n(Astro.url).t.sections.included.eyebrow, heading, lead, items } = Astro.props;
 ---
 <section id="services">
   <div class="wrap">

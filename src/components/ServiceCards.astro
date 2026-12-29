@@ -1,24 +1,28 @@
 ---
 import Icon from './Icon.astro';
 import { SERVICES } from '../data/services';
+import { i18n } from '../i18n';
+
+const { t, href } = i18n(Astro.url);
+const text = t.sections.serviceCards;
 ---
 <section id="services">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">What we do</span>
-      <h2>Build it, get it found, fill it with leads.</h2>
-      <p class="lead">Pick one service or let us run the whole thing.</p>
+      <span class="eyebrow">{text.eyebrow}</span>
+      <h2>{text.heading}</h2>
+      <p class="lead">{text.lead}</p>
     </div>
     <div class="cards">
       {SERVICES.map((s) => (
         <article class="card">
           <div class="icon"><Icon name={s.icon} /></div>
-          <h3>{s.name}</h3>
-          <p class="for">{s.for}</p>
+          <h3>{t.sections.services[s.id].name}</h3>
+          <p class="for">{t.sections.services[s.id].for}</p>
           <ul class="ticks">
-            {s.summary.map((t) => <li>{t}</li>)}
+            {t.sections.services[s.id].summary.map((tick) => <li>{tick}</li>)}
           </ul>
-          <a class="card-link" href={s.href}>{s.pageName} <span aria-hidden="true">→</span></a>
+          <a class="card-link" href={href(s.href)}>{t.sections.services[s.id].pageName} <span aria-hidden="true">→</span></a>
         </article>
       ))}
     </div>
