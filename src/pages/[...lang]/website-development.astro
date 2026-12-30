@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Included from '../../components/Included.astro';
+import Demos from '../../components/Demos.astro';
 import Pricing from '../../components/Pricing.astro';
 import Process from '../../components/Process.astro';
 import OtherServices from '../../components/OtherServices.astro';
@@ -36,6 +37,7 @@ const { serviceType, ...meta } = text.meta;
   ><Fragment set:html={text.hero.titleHtml} /></Hero>
 
   <Included {...text.included} />
+  <Demos />
 
   <Pricing plans={['website', 'custom']} kickstart={false} heading={text.pricing.heading} lead={text.pricing.lead} />
   <Process heading={text.processHeading} steps="build" />

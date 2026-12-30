@@ -1,0 +1,28 @@
+---
+// Every demo website, grouped by industry, for /demos. Each group has its own link
+// (/demos#health), so we can send someone the demos for their kind of business.
+import DemoCard from './DemoCard.astro';
+import { DEMOS, INDUSTRIES } from '../data/demos';
+import { i18n } from '../i18n';
+
+const { t, href } = i18n(Astro.url);
+const text = t.sections.demos;
+---
+<section id="demos">
+  <div class="wrap">
+    <nav class="demo-nav" aria-label={text.navLabel}>
+      <ul>
+        {INDUSTRIES.map((id) => <li><a href={`#${id}`}>{text.industries[id]}</a></li>)}
+      </ul>
+    </nav>
+    {INDUSTRIES.map((industry) => (
+      <div class="demo-group" id={industry}>
+        <h2>{text.industries[industry]}</h2>
+        <div class="cards">
+          {DEMOS.filter((d) => d.industry === industry).map((d) => <DemoCard id={d.id} />)}
+        </div>
+      </div>
+    ))}
+    <p class="cost-note">{text.priceNote} <a href={href('/#pricing')}>{text.priceLink}</a></p>
+  </div>
+</section>

@@ -178,6 +178,25 @@ export const pages = {
     contactHeading: 'Want more enquiries? Tell us about your business.',
   },
 
+  /** /demos */
+  demos: {
+    meta: {
+      title: 'Demo Websites for Every Kind of Business | The 1 Stop Solution',
+      description:
+        'Open live demo websites for coaching centres, preschools, clinics, hospitals, restaurants, gyms, travel, taxis and real estate. Tell us which one you like.',
+      ogTitle: 'Demo websites for businesses like yours | The 1 Stop Solution',
+      ogDescription: 'Live demos for clinics, coaching centres, restaurants, gyms, travel and real estate. Open one and try it.',
+    },
+    hero: {
+      eyebrow: 'Demo websites',
+      titleHtml: 'Demo websites for <em>businesses like yours</em>.',
+      lead: "These are concept sites we designed to show what's possible. The brands are made up, but the sites work: open one on your phone, try it, and tell us which one you like.",
+      promises: ['Fixed written quote before we start', 'You own the code and domain once paid', 'Reply within 24 hours'],
+      whatsapp: 'Hi, I saw the demo websites on the1stopsolution.in and want a website for my business.',
+    },
+    contactHeading: 'Like one of these? Tell us which one.',
+  },
+
   /** /contact */
   contact: {
     meta: {
