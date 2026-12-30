@@ -1,7 +1,9 @@
 // Remembers where a visitor came from (ad click ids, UTM tags, landing page, referrer) so
 // a lead submitted later, even on another page or another day, records its source.
 // Stored in localStorage for 90 days, the same window as a Google Ads click (gclid).
-// A new visit with ad or UTM parameters replaces the stored source (last paid touch).
+// A new visit with ad or UTM parameters replaces the stored source (last paid touch), except
+// one from our own demo sites (utm_source=demos): most of those visitors opened the demo from
+// this site, so the ad or search that first brought them is kept.
 // Only stored when the visitor's cookie choice allows it (scripts/consent.ts, Base.astro).
 
 const KEY = 't1s_attribution';
@@ -36,7 +38,7 @@ export function captureAttribution(): void {
     const v = q.get(p);
     if (v) found[p] = v.slice(0, 300);
   }
-  if (Object.keys(found).length === 0 && read()) return;
+  if ((Object.keys(found).length === 0 || found.utm_source === 'demos') && read()) return;
   const a: Attribution = {
     ...found,
     landing_page: (location.pathname + location.search).slice(0, 500),

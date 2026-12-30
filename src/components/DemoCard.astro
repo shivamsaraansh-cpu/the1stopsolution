@@ -1,0 +1,22 @@
+---
+// One demo website: screenshot, what kind of business it's for, and a link to the live demo.
+// It opens in a new tab, so visitors from ads don't lose this page.
+import { demoImage, demoLink, type DemoId } from '../data/demos';
+import { i18n } from '../i18n';
+
+interface Props {
+  id: DemoId;
+}
+const { id } = Astro.props;
+const text = i18n(Astro.url).t.sections.demos;
+const { name, text: about } = text.items[id];
+const image = demoImage(id);
+---
+<article class="card demo">
+  <img src={image.src} alt={text.imageAlt(name)} width={image.width} height={image.height} loading="lazy">
+  <div class="demo-body">
+    <h3>{name}</h3>
+    <p>{about}</p>
+    <a class="card-link" href={demoLink(id)} target="_blank" rel="noopener" data-demo={id} aria-label={text.openLabel(name)}>{text.open} <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
