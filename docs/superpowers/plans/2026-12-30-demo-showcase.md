@@ -26,7 +26,7 @@ links to them. No hosting changes, and the repos stay separate.
 
 Added later the same day, once there were ten demos: the `/demos` page, which lists all of them by industry with
 a link per industry (`/demos#health`) and is linked from the footer. The section now shows three demos and "See
-all 10 demos".
+all demos".
 
 ## Steps
 

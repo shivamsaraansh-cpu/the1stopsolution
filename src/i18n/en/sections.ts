@@ -93,7 +93,7 @@ export const sections = {
     open: 'Open live demo',
     openLabel: (name: string): string => `Open live demo: ${name} (opens in a new tab)`,
     imageAlt: (name: string): string => `Screenshot of the demo website: ${name}`,
-    all: (count: number): string => `See all ${count} demos`,
+    all: 'See all demos',
 
     /** On /demos only: links to each industry, and the note below the list. */
     navLabel: 'Demos by industry',
