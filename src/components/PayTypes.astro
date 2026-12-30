@@ -1,16 +1,18 @@
 ---
-import { PAY_TYPES } from '../data/plans';
+import { i18n } from '../i18n';
+
+const text = i18n(Astro.url).t.sections.payTypes;
 ---
-<h3 class="pay-head">How you pay</h3>
-<p class="pay-sub">Every quote names one of these three, so there is no confusion later.</p>
+<h3 class="pay-head">{text.heading}</h3>
+<p class="pay-sub">{text.lead}</p>
 <div class="paytypes">
-  {PAY_TYPES.map((t) => (
+  {text.items.map((t) => (
     <div class="paytype">
       <h4>{t.title}</h4>
       <p class="covers">{t.covers}</p>
       <dl>
-        <dt>When you pay</dt><dd>{t.when}</dd>
-        <dt>Can it change?</dt><dd>{t.change}</dd>
+        <dt>{text.whenLabel}</dt><dd>{t.when}</dd>
+        <dt>{text.changeLabel}</dt><dd>{t.change}</dd>
       </dl>
     </div>
   ))}

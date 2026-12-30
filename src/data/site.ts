@@ -59,10 +59,8 @@ export type SocialNetwork = (typeof SOCIAL)[number]['network'];
 /** JSON-LD @id of the business, so service pages can point at it as the provider. */
 export const BUSINESS_ID = `${SITE.url}/#business`;
 
-export const WHATSAPP_DEFAULT_TEXT =
-  'Hi, I found you on the1stopsolution.in and want to discuss a project.';
-
-export function whatsappLink(text: string = WHATSAPP_DEFAULT_TEXT): string {
+/** Opens a WhatsApp chat with us, with `text` already typed in (usually `t.ui.whatsapp.text`). */
+export function whatsappLink(text: string): string {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
@@ -87,21 +85,25 @@ export function inr(amount: number): string {
 }
 
 /**
- * Header and mobile-menu links. Both navs render from this one list. `local` marks the
- * sections every service landing page also has: on those pages (`localNav` on Base) the
- * link stays on the page (`#pricing`) instead of going to the home page, so ad visitors
- * aren't sent away.
+ * Header and mobile-menu links, labelled from `t.ui.nav`. Both navs render from this one
+ * list. `local` marks the sections every service landing page also has: on those pages
+ * (`localNav` on Base) the link stays on the page (`#pricing`) instead of going to the
+ * home page, so ad visitors aren't sent away.
  */
 export const NAV = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Pricing', href: '/#pricing', local: true },
-  { label: 'How we work', href: '/#how', local: true },
-  { label: 'Team', href: '/#team', local: true },
-  { label: 'FAQ', href: '/#faq', local: true },
-  { label: 'Contact', href: '/contact' },
-];
+  { id: 'services', href: '/#services', local: false },
+  { id: 'pricing', href: '/#pricing', local: true },
+  { id: 'how', href: '/#how', local: true },
+  { id: 'team', href: '/#team', local: true },
+  { id: 'faq', href: '/#faq', local: true },
+  { id: 'contact', href: '/contact', local: false },
+] as const;
+export type NavId = (typeof NAV)[number]['id'];
 
-/** Options of the "What do you need?" select in the lead form. */
+/**
+ * Options of the "What do you need?" select in the lead form, as saved with the lead. The
+ * labels visitors see are in `t.ui.needs`.
+ */
 export const NEEDS = [
   'New website',
   'Mobile app',

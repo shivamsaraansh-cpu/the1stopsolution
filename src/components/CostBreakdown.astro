@@ -4,35 +4,24 @@
 import PricingFine from './PricingFine.astro';
 import { PLANS, PRICES } from '../data/plans';
 import { inr } from '../data/site';
+import { i18n } from '../i18n';
 
+const { t } = i18n(Astro.url);
+const text = t.sections.costs;
+const { from } = t.sections.pricing;
 const plan = PLANS.leads;
 const costs = [
-  {
-    title: 'Our management fee',
-    amount: `from ${inr(PRICES.monthly)}`,
-    unit: '/ month',
-    text: "Managing your Google or Meta campaigns, plus a monthly report on leads and cost per lead. Billed in advance. 2-month minimum, then cancel with 15 days' notice.",
-  },
-  {
-    title: 'One-time setup',
-    amount: inr(PRICES.adsSetup),
-    unit: 'once',
-    text: 'Covers your landing page, tracking and WhatsApp follow-up. Paid once, with month one.',
-  },
-  {
-    title: 'Your ad budget',
-    amount: `${inr(PRICES.adBudget)}+`,
-    unit: '/ month',
-    text: 'Paid by you directly to Google or Meta, from your own ad account, so you see every rupee. For a local business we suggest at least this much.',
-  },
+  { ...text.fee, amount: `${from.before} ${inr(PRICES.monthly)} ${from.after}`.trim() },
+  { ...text.setup, amount: inr(PRICES.adsSetup) },
+  { ...text.budget, amount: `${inr(PRICES.adBudget)}+` },
 ];
 ---
 <section id="pricing" class="pricing">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">Pricing</span>
-      <h2>What you pay, and who you pay it to</h2>
-      <p class="lead">Our fee and your ad budget are kept separate, so you always know what the ads cost and what our work costs.</p>
+      <span class="eyebrow">{t.sections.pricing.eyebrow}</span>
+      <h2>{text.heading}</h2>
+      <p class="lead">{text.lead}</p>
     </div>
     <div class="paytypes">
       {costs.map((c) => (
@@ -43,9 +32,9 @@ const costs = [
         </div>
       ))}
     </div>
-    <p class="cost-note">Your monthly fee is locked for 12 months. It moves to the next tier only if your ad budget grows past your plan's limit for two months in a row.</p>
+    <p class="cost-note">{text.note}</p>
     <div class="center">
-      <a class="btn btn-primary" href="#contact" data-plan={plan.formValue}>{plan.cta}</a>
+      <a class="btn btn-primary" href="#contact" data-plan={plan.formValue}>{t.plans.leads.cta}</a>
     </div>
     <PricingFine />
   </div>

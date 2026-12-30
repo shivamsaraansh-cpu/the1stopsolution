@@ -10,12 +10,15 @@ import Team from '../components/Team.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import { faqsById, type Faq as FaqItem } from '../data/faqs';
-import { HOME_CRUMB } from '../data/services';
+import { homeCrumb } from '../data/services';
 import { BUSINESS_ID, SITE } from '../data/site';
 import { CURRENCIES, INTL_MILESTONE_FROM, INTL_PRICES, money } from '../data/international';
+import { i18n } from '../i18n';
+
+const { t } = i18n(Astro.url);
 
 const P = INTL_PRICES;
-const description = `Websites from ${money(P.website, 'USD')}, online stores, mobile apps, SEO and Google and Meta ads for businesses and agencies outside India. Fixed written quotes in USD, GBP, EUR or AED, paid by bank transfer or Wise.`;
+const description = `Websites from ${money(P.website, 'USD')}, online stores, apps, SEO and ads for clients outside India. Fixed written quotes in USD, GBP, EUR or AED.`;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -54,11 +57,11 @@ const faqs: FaqItem[] = [
     q: 'How do we work together from another country?',
     a: `Everything from the first call to launch and monthly reports happens over video calls, WhatsApp and email. Our working hours are ${SITE.hours.display}, India time (UTC+5:30).`,
   },
-  ...faqsById(['ownership', 'care-plan', 'google-guarantee', 'cancel-monthly']),
+  ...faqsById(['ownership', 'care-plan', 'google-guarantee', 'cancel-monthly'], t),
 ];
 ---
 <Base
-  title="International Pricing | Websites, Apps, SEO & Ads | The 1 Stop Solution"
+  title="Website & App Pricing Outside India | The 1 Stop Solution"
   description={description}
   ogTitle="Websites, apps, SEO and ads for clients outside India | The 1 Stop Solution"
   ogDescription="Fixed written quotes in USD, GBP, EUR or AED. You own the code, domain and ad accounts."
@@ -66,7 +69,7 @@ const faqs: FaqItem[] = [
   schema={[schema]}
 >
   <Hero
-    crumbs={[HOME_CRUMB, { label: 'International clients' }]}
+    crumbs={[homeCrumb(Astro.url), { label: 'International clients' }]}
     eyebrow="International clients · USD, GBP, EUR, AED"
     lead="We build websites, online stores and mobile apps, then run the SEO and Google and Meta ads that bring in enquiries, for businesses and agencies outside India. You get a fixed written quote in US dollars, British pounds, euros or UAE dirhams before we start, and you own the code, domain and ad accounts."
     promises={['Fixed written quote before we start', 'Pay by bank transfer or Wise', 'Reply within 24 hours']}

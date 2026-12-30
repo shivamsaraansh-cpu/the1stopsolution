@@ -2,6 +2,7 @@
 // Shell for every page: <head> (GTM, SEO/OG meta, fonts, JSON-LD), header, footer,
 // and the always-visible Call / WhatsApp contact (bottom bar on phones, round button on wider screens).
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
@@ -9,12 +10,18 @@ import CookieBanner from '../components/CookieBanner.astro';
 import { CONSENT_KEY, CONSENT_MAX_AGE_MS, CONSENT_REGIONS } from '../data/consent';
 import { BUSINESS_ID, SITE, SOCIAL, pagePath } from '../data/site';
 import { PRICE_RANGE } from '../data/plans';
+import type { ServiceId } from '../data/services';
+import { i18n } from '../i18n';
+import { DEFAULT_LANG, LANGS, LANG_INFO, TRANSLATED_PATHS } from '../i18n/config';
+import { basePath, localePath } from '../i18n/paths';
 
 interface Props {
   title: string;
   description: string;
   ogTitle?: string;
   ogDescription?: string;
+  /** Picture shown when the link is shared: public/og/<name>-<lang>.jpg, 1200×630. */
+  ogImage?: 'home' | ServiceId;
   /** Extra JSON-LD objects for this page (the business itself is always included). */
   schema?: Record<string, unknown>[];
   /** Keep this page out of search results (e.g. /thank-you). */
@@ -25,8 +32,21 @@ interface Props {
   localNav?: boolean;
 }
 
-const { title, description, ogTitle = title, ogDescription = description, schema = [], noindex = false, contactForm = true, localNav = false } = Astro.props;
-const canonical = new URL(pagePath(Astro.url), SITE.url).href;
+const { title, description, ogTitle = title, ogDescription = description, ogImage = 'home', schema = [], noindex = false, contactForm = true, localNav = false } = Astro.props;
+const { lang, href } = i18n(Astro.url);
+const { dir, font } = LANG_INFO[lang];
+const path = pagePath(Astro.url);
+const absolute = (p: string) => new URL(p, SITE.url).href;
+const canonical = absolute(path);
+// This page in every language, itself included, so Google shows each searcher the right one.
+// "x-default" is for all other languages.
+const alternates =
+  noindex || !TRANSLATED_PATHS.includes(basePath(path))
+    ? []
+    : [
+        ...LANGS.map((l) => ({ hreflang: l as string, href: absolute(localePath(basePath(path), l)) })),
+        { hreflang: 'x-default', href: absolute(localePath(basePath(path), DEFAULT_LANG)) },
+      ];
 
 const ORGANIZATION = {
   '@context': 'https://schema.org',
@@ -34,6 +54,8 @@ const ORGANIZATION = {
   '@id': BUSINESS_ID,
   name: SITE.name,
   url: `${SITE.url}/`,
+  logo: absolute('/logo.png'),
+  image: absolute(`/og/home-${lang}.jpg`),
   email: SITE.email,
   telephone: SITE.phone.schema,
   address: {
@@ -56,7 +78,7 @@ const ORGANIZATION = {
 };
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang} dir={dir}>
 <head>
 <meta charset="UTF-8">
 <!-- Cookie consent defaults (Google Consent Mode v2). Must run before GTM. In the EEA, UK
@@ -91,23 +113,27 @@ if (prodHosts.includes(location.hostname)) {
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex">}
 <link rel="canonical" href={canonical}>
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href}>)}
 <meta property="og:type" content="website">
 <meta property="og:url" content={canonical}>
 <meta property="og:title" content={ogTitle}>
 <meta property="og:description" content={ogDescription}>
+<meta property="og:image" content={absolute(`/og/${ogImage}-${lang}.jpg`)}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content={SITE.themeColor}>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<Font cssVariable="--font-main" preload={[{ subset: 'latin' }]} />
+{font && <Font cssVariable={font} preload />}
 <script type="application/ld+json" set:html={JSON.stringify([ORGANIZATION, ...schema])} />
 </head>
 <body>
 
-<Header ctaHref={contactForm ? '#contact' : '/contact'} localNav={localNav} />
+<Header ctaHref={contactForm ? '#contact' : href('/contact')} localNav={localNav} />
 
 <main id="top">
   <slot />

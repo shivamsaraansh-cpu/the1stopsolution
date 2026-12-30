@@ -1,0 +1,49 @@
+---
+// Landing page for "Get found": SEO, local SEO and Google Business Profile.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Included from '../../components/Included.astro';
+import Pricing from '../../components/Pricing.astro';
+import Process from '../../components/Process.astro';
+import OtherServices from '../../components/OtherServices.astro';
+import Team from '../../components/Team.astro';
+import Faq from '../../components/Faq.astro';
+import Contact from '../../components/Contact.astro';
+import { faqsById } from '../../data/faqs';
+import { service, serviceCrumbs, serviceSchema } from '../../data/services';
+import { PRICES } from '../../data/plans';
+import { i18n, langPaths } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { t } = i18n(Astro.url);
+const s = service('found');
+const text = t.pages.found;
+const { serviceType, ...meta } = text.meta;
+---
+<Base
+  {...meta}
+  ogImage={s.id}
+  localNav
+  schema={[serviceSchema({ id: s.id, url: Astro.url, serviceType, description: meta.description, minPrice: PRICES.kickstart })]}
+>
+  <Hero
+    crumbs={serviceCrumbs(s.id, Astro.url)}
+    eyebrow={text.hero.eyebrow}
+    lead={text.hero.lead}
+    promises={text.hero.promises}
+    whatsappText={text.hero.whatsapp}
+  ><Fragment set:html={text.hero.titleHtml} /></Hero>
+
+  <Included {...text.included} />
+
+  <Pricing plans={['kickstart', 'seo']} kickstart={false} payTypes={false} heading={text.pricing.heading} lead={text.pricing.lead} />
+  <Process heading={text.processHeading} steps="found" />
+  <OtherServices current={s.id} />
+  <Team />
+  <Faq
+    items={faqsById(['google-guarantee', 'one-time-or-monthly', 'price-increase', 'cancel-monthly', 'not-included', 'ownership', 'other-city'], t)}
+    heading={text.faqHeading}
+  />
+  <Contact heading={text.contactHeading} need={s.need} />
+</Base>

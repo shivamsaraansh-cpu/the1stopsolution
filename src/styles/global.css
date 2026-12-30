@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--font-main),system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--blue)}
 /* Keyboard focus: a clear ring everywhere; cyan on the navy bands */
@@ -47,6 +47,9 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 .nav-cta{display:flex;align-items:center;gap:16px}
 .nav-phone{color:var(--ink);font-weight:700;text-decoration:none;font-size:.95rem;white-space:nowrap}
 .nav .btn{padding:10px 18px;font-size:.95rem}
+/* Link to this page in the other language. Shown at every width. */
+.lang-switch{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--blue);font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.lang-switch:hover{text-decoration:underline}
 .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer}
 .menu-btn span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px}
 .mobile-menu{display:none;border-top:1px solid var(--line);padding:12px 20px 20px;background:#fff}
@@ -54,9 +57,12 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 .mobile-menu.open{display:block}
 .mobile-menu a[aria-current]{color:var(--blue)}
 .nav ul a,.nav .btn{white-space:nowrap}
-@media (max-width:1100px){.nav-phone{display:none}.nav ul{gap:20px}}
+@media (max-width:1140px){.nav-phone{display:none}}
+@media (max-width:1100px){.nav ul{gap:20px}}
+@media (max-width:1000px){.nav ul{gap:12px}.nav-cta{gap:8px}}
 @media (max-width:900px){.nav ul,.nav-phone{display:none}.menu-btn{display:block}}
-@media (max-width:480px){.nav .btn{display:none}}
+@media (max-width:540px){.nav .btn{display:none}.nav{gap:8px}.nav-cta{gap:4px}}
+@media (max-width:354px){.nav .logo img{height:32px}}
 
 /* Hero */
 .hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(6,182,212,.25),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(37,99,235,.35),transparent 60%),var(--navy);color:#cbd5e1;padding:96px 0 88px}
@@ -340,3 +346,14 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .prose h2{font-size:1.25rem;margin-top:1.8em}
 .prose ul{padding-left:1.2em}
 .prose li{margin-bottom:.5em}
+
+.hero .lead a{color:var(--cyan-l);font-weight:700}
+
+/* Hindi. Its letters have marks above and below, so lines need more room, and spreading
+   letters apart (letter-spacing) breaks words up. The font is loaded in Base.astro. */
+/* Spaces come from the first font and are narrow for Hindi, hence the word-spacing. */
+html:lang(hi) body{font-family:var(--font-main),var(--font-hindi),system-ui,-apple-system,Segoe UI,Roboto,sans-serif;word-spacing:.08em}
+html:lang(hi) :is(h1,h2,h3,h4){line-height:1.35}
+html:lang(hi) :is(.eyebrow,.hero h1,.plan .tag,.kick .tag,.badge,.person .role,.paytype .cost){letter-spacing:0}
+/* The gradient only paints inside the text's box: make it tall enough for the marks. */
+html:lang(hi) .hero h1 em{padding-block:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

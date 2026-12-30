@@ -2,11 +2,13 @@
 // Contact section and lead form. Submitting saves the lead to the Google Sheet and goes to
 // /thank-you; "Send on WhatsApp" also opens WhatsApp with the message prefilled. All the
 // logic is in src/scripts/lead-form.ts, which reads fields by their name attribute.
+// Options show a label in the page's language but always submit the English value.
 // Buttons anywhere on the page with data-plan="<formValue>" pre-select the package.
 import Icon from './Icon.astro';
 import { NEEDS, SITE, pagePath, whatsappLink, type Need } from '../data/site';
 import { FORM_PLAN_ORDER, PLANS } from '../data/plans';
 import { CURRENCIES, INTL_FORM_PLAN_ORDER, INTL_PLANS } from '../data/international';
+import { i18n } from '../i18n';
 
 interface Props {
   heading?: string;
@@ -18,7 +20,9 @@ interface Props {
    */
   international?: boolean;
 }
-const { heading = "Tell us what you need. We'll reply within 24 hours.", need, international = false } = Astro.props;
+const { t, href } = i18n(Astro.url);
+const text = t.ui.form;
+const { heading = text.heading, need, international = false } = Astro.props;
 
 // Shown as the first line of the message, so you can tell which page the lead came from.
 const path = pagePath(Astro.url);
@@ -27,52 +31,53 @@ const source = SITE.domain + (path === '/' ? '' : path);
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
     <div>
-      <span class="eyebrow">Free consultation</span>
+      <span class="eyebrow">{text.eyebrow}</span>
       <h2>{heading}</h2>
-      <p>Share a few details and we'll come back with ideas and a rough price. No obligation, no spam.</p>
+      <p>{text.lead}</p>
       <ul class="contact-ways">
-        <li><span>Call</span><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
-        <li><span>WhatsApp</span><a href={whatsappLink()} target="_blank" rel="noopener">Chat on WhatsApp</a></li>
-        <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-        <li><span>Office</span>{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}</li>
-        <li><span>Hours</span>{SITE.hours.display}</li>
+        <li><span>{text.ways.call}</span><a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></li>
+        <li><span>{text.ways.whatsapp}</span><a href={whatsappLink(t.ui.whatsapp.text)} target="_blank" rel="noopener">{t.ui.whatsapp.chat}</a></li>
+        <li><span>{text.ways.email}</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><span>{text.ways.office}</span>{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}</li>
+        <li><span>{text.ways.hours}</span>{t.ui.hours}</li>
       </ul>
     </div>
-    <form id="lead-form" novalidate data-source={source} data-intl={international ? '' : undefined}>
+    <form id="lead-form" novalidate data-source={source} data-thanks={href('/thank-you')} data-intl={international ? '' : undefined}>
       <div class="row">
-        <div><label for="f-name">Your name</label><input id="f-name" name="fullname" autocomplete="name" required></div>
-        <div><label for="f-phone">WhatsApp / phone{international && <> <span class="opt">(with country code)</span></>}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={international ? '+44 7700 900123' : '+91'} required></div>
+        <div><label for="f-name">{text.name}</label><input id="f-name" name="fullname" autocomplete="name" required></div>
+        <div><label for="f-phone">{text.phone}{international && <> <span class="opt">{text.phoneIntl}</span></>}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={international ? '+44 7700 900123' : '+91'} required></div>
       </div>
       <div class="row">
-        <div><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
-        <div><label for="f-biz">Business name <span class="opt">(optional)</span></label><input id="f-biz" name="business" autocomplete="organization"></div>
+        <div><label for="f-email">{text.email} <span class="opt">{text.optional}</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+        <div><label for="f-biz">{text.business} <span class="opt">{text.optional}</span></label><input id="f-biz" name="business" autocomplete="organization"></div>
       </div>
-      <div><label for="f-need">What do you need?</label>
+      <div><label for="f-need">{text.need}</label>
         <select id="f-need" name="need">
-          {NEEDS.map((n) => <option selected={n === need}>{n}</option>)}
+          {NEEDS.map((n) => <option value={n} selected={n === need}>{t.ui.needs[n]}</option>)}
         </select>
       </div>
-      <div><label for="f-plan">Package <span class="opt">(optional)</span></label>
+      <div><label for="f-plan">{text.plan} <span class="opt">{text.optional}</span></label>
         <select id="f-plan" name="plan">
-          <option value="">Not decided</option>
+          <option value="">{text.planNone}</option>
           {international
             ? INTL_FORM_PLAN_ORDER.map((id) => INTL_PLANS[id]).map((p) => (
                 <option data-cur {...Object.fromEntries(CURRENCIES.map((c) => [`data-${c.toLowerCase()}`, p.formValue(c)]))}>{p.formValue('USD')}</option>
               ))
-            : FORM_PLAN_ORDER.map((id) => <option>{PLANS[id].formValue}</option>)}
+            : FORM_PLAN_ORDER.map((id) => <option value={PLANS[id].formValue}>{t.plans[id].formLabel}</option>)}
         </select>
       </div>
-      <div><label for="f-msg">Anything else? <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" rows="3" placeholder="Your website link, goals, deadline..."></textarea></div>
+      <div><label for="f-msg">{text.message} <span class="opt">{text.optional}</span></label><textarea id="f-msg" name="message" rows="3" placeholder={text.messagePlaceholder}></textarea></div>
       <!-- Honeypot: hidden from people, filled in by spam bots. Leads with it filled are dropped. -->
-      <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="company_website" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><label for="f-website">{text.honeypot}</label><input id="f-website" name="company_website" tabindex="-1" autocomplete="off"></div>
       <div class="form-actions">
-        <button type="submit" class="btn btn-wa" data-via="whatsapp"><Icon name="whatsapp" /> Send on WhatsApp</button>
-        <button type="submit" class="btn btn-ghost" data-via="form">Send enquiry</button>
+        <button type="submit" class="btn btn-wa" data-via="whatsapp"><Icon name="whatsapp" /> {text.sendWhatsapp}</button>
+        <button type="submit" class="btn btn-ghost" data-via="form">{text.sendForm}</button>
       </div>
-      <p class="form-hint">WhatsApp opens with your message ready to send. Or send the enquiry here and we'll reply within 24 hours.</p>
+      <p class="form-hint">{text.hint}</p>
       <p class="form-status" role="alert" hidden></p>
-      <p class="form-note">We only use your details to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="form-note" set:html={text.noteHtml} />
     </form>
+    <script type="application/json" id="lead-form-text" set:html={JSON.stringify(text.script).replaceAll('<', '\\u003c')} />
   </div>
 </section>
 
