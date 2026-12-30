@@ -8,7 +8,7 @@ export const pages: Messages['pages'] = {
     meta: {
       title: 'वेबसाइट, ऐप, SEO और विज्ञापन | The 1 Stop Solution',
       description:
-        'हम छोटे बिज़नेस के लिए तेज़ वेबसाइट और ऐप बनाते हैं, फिर Google, Meta और SEO से पूछताछ लाते हैं। तय कीमत, और सब कुछ आपके नाम। पूरे भारत के बिज़नेस के साथ काम करते हैं।',
+        'छोटे बिज़नेस के लिए तेज़ वेबसाइट और ऐप, और पूछताछ लाने वाले Google, Meta और SEO कैंपेन। तय कीमत। पूरे भारत में काम करते हैं।',
       ogTitle: 'वेबसाइट और ऐप जो आपको ग्राहक दिलाएँ | The 1 Stop Solution',
       ogDescription: 'वेबसाइट, ऐप, SEO और विज्ञापन के लिए एक ही टीम। काम शुरू होने से पहले तय कीमत।',
     },
@@ -23,7 +23,7 @@ export const pages: Messages['pages'] = {
   build: {
     meta: {
       title: 'वेबसाइट और ऐप बनवाएँ | तय कीमत | The 1 Stop Solution',
-      description: `बिज़नेस वेबसाइट ${inr(PRICES.website)} से, Shopify और WooCommerce स्टोर ${inr(PRICES.store)} से, और Android और iOS ऐप। लिखित में तय कीमत, मोबाइल के हिसाब से डिज़ाइन, और भुगतान पूरा होने पर सब कुछ आपका।`,
+      description: `बिज़नेस वेबसाइट ${inr(PRICES.website)} से, ऑनलाइन स्टोर ${inr(PRICES.store)} से, और Android और iOS ऐप। लिखित में तय कीमत, और भुगतान पूरा होने पर सब कुछ आपका।`,
       ogTitle: 'वेबसाइट और ऐप जो पूछताछ लाएँ | The 1 Stop Solution',
       ogDescription: `बिज़नेस वेबसाइट ${inr(PRICES.website)} से, ऑनलाइन स्टोर और मोबाइल ऐप। काम शुरू होने से पहले लिखित में तय कीमत।`,
       serviceType: 'वेबसाइट और मोबाइल ऐप बनाना',
@@ -92,15 +92,15 @@ export const pages: Messages['pages'] = {
 
   found: {
     meta: {
-      title: 'SEO और लोकल SEO | Google Business Profile | The 1 Stop Solution',
-      description: `टेक्निकल SEO, कीवर्ड रिसर्च, पेजों में SEO सुधार और Google Business Profile का सेटअप, और हर महीने रैंकिंग और ट्रैफ़िक की रिपोर्ट। लोकल SEO हर महीने ${inr(PRICES.monthly)} से शुरू।`,
-      ogTitle: 'जब ग्राहक खोजें, तो आप दिखें | The 1 Stop Solution',
+      title: 'SEO और लोकल SEO सेवाएँ | The 1 Stop Solution',
+      description: `टेक्निकल SEO, कीवर्ड रिसर्च और Google Business Profile का सेटअप, और हर महीने रैंकिंग और ट्रैफ़िक की रिपोर्ट। लोकल SEO हर महीने ${inr(PRICES.monthly)} से।`,
+      ogTitle: 'SEO, ताकि जब ग्राहक खोजें, तो आप दिखें | The 1 Stop Solution',
       ogDescription: `SEO और लोकल सर्च हर महीने ${inr(PRICES.monthly)} से, साफ़ रिपोर्ट के साथ। या ${inr(PRICES.kickstart)} के डिजिटल किकस्टार्ट से शुरू करें।`,
       serviceType: 'SEO (सर्च इंजन ऑप्टिमाइज़ेशन)',
     },
     hero: {
       eyebrow: 'Google पर दिखें · SEO और लोकल सर्च',
-      titleHtml: 'जब ग्राहक <em>आपका सामान या सेवा खोजें</em>, तो आप दिखें।',
+      titleHtml: 'SEO, ताकि जब ग्राहक <em>आपका सामान या सेवा खोजें</em>, तो आप दिखें।',
       lead: `हम आपकी वेबसाइट का टेक्निकल SEO ठीक करते हैं, उन शब्दों पर काम करते हैं जो आपके ग्राहक सच में खोजते हैं, और आपकी Google Business Profile तैयार करते हैं, ताकि आप Maps और आस-पास की खोज में दिखें। लोकल SEO हर महीने ${inr(PRICES.monthly)} से शुरू, या सिर्फ़ एक बार ${inr(PRICES.kickstart)} देकर किकस्टार्ट से शुरू करें।`,
       promises: ['हर महीने रैंकिंग और ट्रैफ़िक की रिपोर्ट', '12 महीने तक वही कीमत', 'रैंकिंग की कोई झूठी गारंटी नहीं'],
       whatsapp: 'नमस्ते, मुझे the1stopsolution.in से आपके बारे में पता चला। मुझे अपने बिज़नेस के SEO के बारे में बात करनी है।',
@@ -137,15 +137,15 @@ export const pages: Messages['pages'] = {
 
   leads: {
     meta: {
-      title: 'Google और Meta विज्ञापन | ज़्यादा लीड पाएँ | The 1 Stop Solution',
-      description: `Google और Meta विज्ञापन का सेटअप और देखरेख, लैंडिंग पेज, लीड सीधे आपके WhatsApp पर, और हर महीने रिपोर्ट कि एक लीड कितने की पड़ी। हर महीने ${inr(PRICES.monthly)} से शुरू; विज्ञापन का खर्च आपके अपने अकाउंट में रहता है।`,
-      ogTitle: 'विज्ञापन जो कॉल और WhatsApp पर पूछताछ लाएँ | The 1 Stop Solution',
+      title: 'Google और Meta विज्ञापन | The 1 Stop Solution',
+      description: `Google और Meta विज्ञापन का सेटअप और देखरेख, लीड सीधे आपके WhatsApp पर, और हर महीने प्रति लीड खर्च की रिपोर्ट। हर महीने ${inr(PRICES.monthly)} से, विज्ञापन का खर्च अलग।`,
+      ogTitle: 'Google और Meta विज्ञापन जो कॉल और WhatsApp पर पूछताछ लाएँ | The 1 Stop Solution',
       ogDescription: `Google और Meta विज्ञापन की देखरेख हर महीने ${inr(PRICES.monthly)} से, और हर महीने रिपोर्ट कि एक लीड कितने की पड़ी।`,
       serviceType: 'Google और Meta विज्ञापन चलाना',
     },
     hero: {
       eyebrow: 'लीड पाएँ · Google और Meta विज्ञापन',
-      titleHtml: 'विज्ञापन, जो सिर्फ़ क्लिक नहीं, <em>कॉल और WhatsApp पर पूछताछ</em> लाएँ।',
+      titleHtml: 'Google और Meta विज्ञापन, जो सिर्फ़ क्लिक नहीं, <em>कॉल और WhatsApp पर पूछताछ</em> लाएँ।',
       lead: `हम आपके Google और Meta (Instagram, Facebook) विज्ञापन बनाते और चलाते हैं, लैंडिंग पेज तैयार करते हैं, और हर लीड (यानी संपर्क करने वाले व्यक्ति की जानकारी) सीधे आपके WhatsApp या CRM पर भेजते हैं। हमारी फ़ीस हर महीने ${inr(PRICES.monthly)} से शुरू, और हर महीने रिपोर्ट कि एक लीड आपको कितने की पड़ी।`,
       promises: ['विज्ञापन का खर्च आपके अपने अकाउंट में', 'एक लीड कितने की पड़ी, हर महीने रिपोर्ट', '12 महीने तक वही कीमत'],
       whatsapp: 'नमस्ते, मुझे the1stopsolution.in से आपके बारे में पता चला। मुझे Google या Meta विज्ञापन के बारे में बात करनी है।',
@@ -178,7 +178,7 @@ export const pages: Messages['pages'] = {
   contact: {
     meta: {
       title: 'संपर्क करें | WhatsApp, कॉल या ईमेल | The 1 Stop Solution',
-      description: `${SITE.phone.display} पर WhatsApp या कॉल करें, ${SITE.email} पर ईमेल करें, या अपनी जानकारी भेजें। हम 24 घंटे में जवाब देंगे। ${ui.hours}। ${SITE.address.street}, ${SITE.address.locality} ${SITE.address.postalCode}।`,
+      description: `${SITE.phone.display} पर WhatsApp या कॉल करें, ${SITE.email} पर ईमेल करें, या जानकारी भेजें। 24 घंटे में जवाब। ${ui.hours}।`,
       ogTitle: 'The 1 Stop Solution से संपर्क करें',
       ogDescription: 'WhatsApp, कॉल या ईमेल करें, या अपनी जानकारी भेजें। हम 24 घंटे में जवाब देते हैं।',
     },

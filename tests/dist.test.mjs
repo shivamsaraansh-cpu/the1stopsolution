@@ -58,6 +58,14 @@ test('internal links lead to a built page and an existing section', () => {
   assert.deepEqual(broken, []);
 });
 
+test('every page has a share picture in its own language', () => {
+  for (const [path, html] of pages) {
+    const image = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1] ?? '';
+    assert.ok(image.startsWith(`${SITE_URL}/og/`) && image.endsWith(`-${langOfPath(path)}.jpg`), `${path}: ${image}`);
+    assert.ok(existsSync(image.replace(SITE_URL, 'dist')), `${path}: ${image} is missing`);
+  }
+});
+
 test('sitemap lists every indexable page once', () => {
   const listed = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort();
   const indexable = [...pages].filter(([, html]) => !/<meta name="robots" content="noindex"/.test(html)).map(([path]) => SITE_URL + path).sort();
@@ -139,7 +147,23 @@ test('no English in what the lead form says on Hindi pages', () => {
 });
 
 test('only Hindi pages load the Hindi font', () => {
-  for (const [path, html] of pages) assert.equal(html.includes('Noto+Sans+Devanagari'), path === '/hi' || path.startsWith('/hi/'), path);
+  for (const [path, html] of pages) assert.equal(html.includes('Noto Sans Devanagari'), path === '/hi' || path.startsWith('/hi/'), path);
+});
+
+test('fonts come from this site, not from Google', () => {
+  for (const [path, html] of pages) {
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/, path);
+    const files = [...html.matchAll(/url\("(\/[^"]+\.woff2)"\)/g)].map((m) => m[1]);
+    assert.ok(files.length > 0, path);
+    for (const file of files) assert.ok(existsSync(`dist${file}`), `${path}: ${file} is missing`);
+  }
+});
+
+test('the business logo and image given to Google exist', () => {
+  for (const [path, html] of pages) {
+    const business = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])[0];
+    for (const url of [business.logo, business.image]) assert.ok(existsSync(url.replace(SITE_URL, 'dist')), `${path}: ${url} is missing`);
+  }
 });
 
 test('translated pages list all their versions for search engines', () => {
