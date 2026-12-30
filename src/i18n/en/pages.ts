@@ -8,7 +8,7 @@ export const pages = {
     meta: {
       title: 'The 1 Stop Solution | Websites, Apps, SEO & Lead Generation',
       description:
-        'We build fast websites and apps for small businesses, then run the Google, Meta and SEO campaigns that bring in enquiries. Fixed quotes, and you own everything. Working with businesses across India.',
+        'Fast websites and apps for small businesses, plus the Google, Meta and SEO campaigns that bring in enquiries. Fixed quotes. Working across India.',
       ogTitle: 'The 1 Stop Solution | Websites and apps that bring you customers',
       ogDescription: 'One team for your website, app, SEO and ads. Fixed quotes before we start.',
     },
@@ -24,7 +24,7 @@ export const pages = {
   build: {
     meta: {
       title: 'Website & App Development | Fixed Quotes | The 1 Stop Solution',
-      description: `Business websites from ${inr(PRICES.website)}, Shopify and WooCommerce stores from ${inr(PRICES.store)}, and Android and iOS apps. Fixed written quote, mobile-first design, and you own everything once it's paid.`,
+      description: `Business websites from ${inr(PRICES.website)}, online stores from ${inr(PRICES.store)}, and Android and iOS apps. Fixed written quote, and you own everything once it's paid.`,
       ogTitle: 'Websites and apps built to bring in enquiries | The 1 Stop Solution',
       ogDescription: `Business websites from ${inr(PRICES.website)}, online stores and mobile apps. Fixed written quote before we start.`,
       serviceType: 'Website and mobile app development',
@@ -94,15 +94,15 @@ export const pages = {
   /** /seo-services */
   found: {
     meta: {
-      title: 'SEO & Local SEO Services | Google Business Profile | The 1 Stop Solution',
-      description: `Technical SEO, keyword research, on-page optimisation and Google Business Profile setup, with a ranking and traffic report every month. Local SEO from ${inr(PRICES.monthly)}/month.`,
-      ogTitle: 'Show up when customers search for what you sell | The 1 Stop Solution',
+      title: 'SEO & Local SEO Services | The 1 Stop Solution',
+      description: `Technical SEO, keyword research and Google Business Profile setup, with a ranking and traffic report every month. Local SEO from ${inr(PRICES.monthly)}/month.`,
+      ogTitle: 'SEO that helps you show up when customers search | The 1 Stop Solution',
       ogDescription: `SEO and local search from ${inr(PRICES.monthly)}/month, with a clear monthly report. Start from ${inr(PRICES.kickstart)} with Digital Kickstart.`,
       serviceType: 'Search engine optimisation',
     },
     hero: {
       eyebrow: 'Get found · SEO and local search',
-      titleHtml: 'Show up when customers <em>search for what you sell</em>.',
+      titleHtml: 'SEO that helps you show up when customers <em>search for what you sell</em>.',
       lead: `We fix your site's technical SEO, target the words your customers actually search for, and set up your Google Business Profile so you show up in Maps and local results. Local SEO from ${inr(PRICES.monthly)} a month, or start with a one-time ${inr(PRICES.kickstart)} Kickstart.`,
       promises: ['Monthly ranking and traffic report', 'Price locked for 12 months', 'No fake ranking guarantees'],
       whatsapp: 'Hi, I found you on the1stopsolution.in and want to discuss SEO for my business.',
@@ -140,15 +140,15 @@ export const pages = {
   /** /google-ads-management */
   leads: {
     meta: {
-      title: 'Google Ads & Meta Ads Management | Lead Generation | The 1 Stop Solution',
-      description: `Google and Meta ads set up and managed, with a landing page, leads sent to your WhatsApp and a monthly cost-per-lead report. From ${inr(PRICES.monthly)}/month; your ad spend stays in your own account.`,
-      ogTitle: 'Ads that bring calls and WhatsApp enquiries | The 1 Stop Solution',
+      title: 'Google Ads & Meta Ads Management | The 1 Stop Solution',
+      description: `Google and Meta ads set up and managed, with leads sent to your WhatsApp and a monthly cost-per-lead report. From ${inr(PRICES.monthly)}/month, plus your ad spend.`,
+      ogTitle: 'Google and Meta ads that bring calls and WhatsApp enquiries | The 1 Stop Solution',
       ogDescription: `Google and Meta ads managed from ${inr(PRICES.monthly)}/month, with a monthly cost-per-lead report.`,
       serviceType: 'Pay-per-click advertising management',
     },
     hero: {
       eyebrow: 'Get leads · Google and Meta ads',
-      titleHtml: 'Ads that bring <em>calls and WhatsApp enquiries</em>, not just clicks.',
+      titleHtml: 'Google and Meta ads that bring <em>calls and WhatsApp enquiries</em>, not just clicks.',
       lead: `We set up and run your Google and Meta (Instagram, Facebook) ads, build the landing page, and send every lead straight to your WhatsApp or CRM. Management from ${inr(PRICES.monthly)} a month, and a report every month on what each lead cost you.`,
       promises: ['Ad spend stays in your own ad account', 'Cost per lead reported monthly', 'Price locked for 12 months'],
       whatsapp: 'Hi, I found you on the1stopsolution.in and want to discuss Google or Meta ads.',
@@ -182,7 +182,7 @@ export const pages = {
   contact: {
     meta: {
       title: 'Contact Us | WhatsApp, Call or Email | The 1 Stop Solution',
-      description: `WhatsApp or call ${SITE.phone.display}, email ${SITE.email}, or send your details and we'll reply within 24 hours. ${SITE.hours.display}. ${SITE.address.street}, ${SITE.address.locality} ${SITE.address.postalCode}.`,
+      description: `WhatsApp or call ${SITE.phone.display}, email ${SITE.email}, or send your details. We reply within 24 hours. ${SITE.hours.display}.`,
       ogTitle: 'Contact The 1 Stop Solution',
       ogDescription: 'WhatsApp, call or email us, or send your details. We reply within 24 hours.',
     },

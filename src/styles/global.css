@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--font-main),system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--blue)}
 /* Keyboard focus: a clear ring everywhere; cyan on the navy bands */
@@ -352,7 +352,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 /* Hindi. Its letters have marks above and below, so lines need more room, and spreading
    letters apart (letter-spacing) breaks words up. The font is loaded in Base.astro. */
 /* Spaces come from the first font and are narrow for Hindi, hence the word-spacing. */
-html:lang(hi) body{font-family:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;word-spacing:.08em}
+html:lang(hi) body{font-family:var(--font-main),var(--font-hindi),system-ui,-apple-system,Segoe UI,Roboto,sans-serif;word-spacing:.08em}
 html:lang(hi) :is(h1,h2,h3,h4){line-height:1.35}
 html:lang(hi) :is(.eyebrow,.hero h1,.plan .tag,.kick .tag,.badge,.person .role,.paytype .cost){letter-spacing:0}
 /* The gradient only paints inside the text's box: make it tall enough for the marks. */

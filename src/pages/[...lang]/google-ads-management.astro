@@ -23,6 +23,7 @@ const { serviceType, ...meta } = text.meta;
 ---
 <Base
   {...meta}
+  ogImage={s.id}
   localNav
   schema={[serviceSchema({ id: s.id, url: Astro.url, serviceType, description: meta.description, minPrice: PRICES.monthly })]}
 >

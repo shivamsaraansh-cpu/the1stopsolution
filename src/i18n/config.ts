@@ -11,13 +11,13 @@ export type Lang = (typeof LANGS)[number];
 /** Its pages have no language prefix: /contact, while Hindi is /hi/contact. */
 export const DEFAULT_LANG: Lang = 'en';
 
-export const LANG_INFO: Record<Lang, { name: string; dir: 'ltr' | 'rtl'; fontUrl?: string }> = {
+export const LANG_INFO: Record<Lang, { name: string; dir: 'ltr' | 'rtl'; font?: '--font-hindi' }> = {
   en: { name: 'English', dir: 'ltr' },
-  // The site's own font has no Hindi letters.
+  // `font`: an extra font (astro.config.mjs) for letters the main one doesn't have.
   hi: {
     name: 'हिन्दी',
     dir: 'ltr',
-    fontUrl: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap',
+    font: '--font-hindi',
   },
 };
 
