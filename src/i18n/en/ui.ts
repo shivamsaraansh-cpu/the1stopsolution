@@ -53,6 +53,7 @@ export const ui = {
     about: 'Your one stop solution for websites, mobile apps, SEO and digital marketing. We build it, get it found and turn visitors into enquiries, all under one roof.',
     services: 'Services',
     explore: 'Explore',
+    demos: 'Demo websites',
     international: 'International pricing',
     legal: 'Legal',
     contact: 'Contact',

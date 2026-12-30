@@ -110,14 +110,15 @@ The site sends these events to the data layer:
 | `generate_lead` | Once per submitted lead, on `/thank-you` or `/hi/thank-you` (not on refresh or a direct visit) | `method` (`whatsapp`/`form`), `need`, `plan`, `lead_page`, `user_data.email`, `user_data.phone_number` |
 | `contact_click` | Click on any WhatsApp, phone or email link | `method` (`whatsapp`/`phone`/`email`), `click_location` (`hero`, `header`, `footer`, `floating_button`, `mobile_bar`, `contact`, …) |
 | `social_click` | Click on a LinkedIn, Instagram, Facebook or YouTube link (footer, `/contact`) | `network` (`linkedin`/`instagram`/`facebook`/`youtube`), `click_location` (`footer`, `reach-us`) |
+| `demo_click` | Click on a demo website (home page, `/website-development`, `/demos`) | `demo` (its folder name, e.g. `real-estate-farmland`), `click_location` (`demos`) |
 
 In [tagmanager.google.com](https://tagmanager.google.com), container `GTM-T2XGS6KG`:
 
 1. **Variables → User-Defined → New → Data Layer Variable**, one for each:
-   `method`, `need`, `plan`, `lead_page`, `click_location`, `network`, `user_data.email`,
+   `method`, `need`, `plan`, `lead_page`, `click_location`, `network`, `demo`, `user_data.email`,
    `user_data.phone_number`. Name them e.g. `DLV - method`.
 2. **Triggers → New → Custom Event**: one with event name `generate_lead`, one with
-   `contact_click`, one with `social_click`.
+   `contact_click`, one with `social_click`, one with `demo_click`.
 3. **Tags:**
    - **Conversion Linker**, trigger *All Pages* (skip if you already have one).
    - **GA4 Event**: event name `generate_lead`, parameters `method`, `need`, `plan`,
@@ -127,6 +128,8 @@ In [tagmanager.google.com](https://tagmanager.google.com), container `GTM-T2XGS6
      Trigger: `contact_click`.
    - **GA4 Event**: event name `social_click`, parameters `network`, `click_location`.
      Trigger: `social_click`. Don't use it as a Google Ads conversion: a profile visit isn't a lead.
+   - **GA4 Event**: event name `demo_click`, parameters `demo`, `click_location`.
+     Trigger: `demo_click`. Not a Google Ads conversion either.
    - **Google Ads Conversion Tracking**: first create the conversion action in Google Ads
      (**Goals → Conversions → New conversion action → Website**, category *Submit lead
      form*, count *One*), then copy its Conversion ID and Label into the tag. Trigger:

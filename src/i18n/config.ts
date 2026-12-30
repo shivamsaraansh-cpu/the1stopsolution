@@ -22,4 +22,4 @@ export const LANG_INFO: Record<Lang, { name: string; dir: 'ltr' | 'rtl'; font?: 
 };
 
 /** Pages that exist in every language (src/pages/[...lang]/). All others are English only. */
-export const TRANSLATED_PATHS = ['/', '/website-development', '/seo-services', '/google-ads-management', '/contact', '/thank-you'];
+export const TRANSLATED_PATHS = ['/', '/website-development', '/seo-services', '/google-ads-management', '/demos', '/contact', '/thank-you'];

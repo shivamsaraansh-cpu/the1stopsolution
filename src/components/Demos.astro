@@ -1,0 +1,23 @@
+---
+// Three of our demo websites, with a link to all of them on /demos. They are concept sites for
+// made-up brands, not client work, and the text has to keep saying so.
+import DemoCard from './DemoCard.astro';
+import { DEMOS, FEATURED_DEMOS } from '../data/demos';
+import { i18n } from '../i18n';
+
+const { t, href } = i18n(Astro.url);
+const text = t.sections.demos;
+---
+<section id="demos">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">{text.eyebrow}</span>
+      <h2>{text.heading}</h2>
+      <p class="lead">{text.lead}</p>
+    </div>
+    <div class="cards">
+      {FEATURED_DEMOS.map((id) => <DemoCard id={id} />)}
+    </div>
+    <p class="demos-all"><a class="btn btn-ghost" href={href('/demos')}>{text.all(DEMOS.length)}</a></p>
+  </div>
+</section>

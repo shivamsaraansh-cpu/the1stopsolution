@@ -25,6 +25,9 @@ const pages = new Map(
 /** English pages that also exist in Hindi, as [English path, Hindi path]. */
 const PAIRS = TRANSLATED_PATHS.map((path) => [path, localePath(path, 'hi')]);
 
+/** Every demo website, by its folder name in the demos repo: each has a picture here. */
+const DEMOS = readdirSync('src/assets/demos').map((f) => f.replace(/\.webp$/, '')).sort();
+
 /** Text nodes a visitor can read. */
 const textNodes = (html) =>
   html
@@ -40,7 +43,7 @@ const metaTexts = (html) => [...html.matchAll(/<meta (?:name="description"|prope
 const attrs = (html, name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g'))].map((m) => decode(m[1]));
 
 test('every English page keeps its file name', () => {
-  const names = ['index', 'website-development', 'seo-services', 'google-ads-management', 'contact', 'thank-you'];
+  const names = ['index', 'website-development', 'seo-services', 'google-ads-management', 'demos', 'contact', 'thank-you'];
   const englishOnly = ['international', 'privacy', 'terms', 'refund', 'disclaimer', '404'];
   assert.deepEqual([...names, ...englishOnly].filter((f) => !existsSync(`dist/${f}.html`)), []);
 });
@@ -70,6 +73,32 @@ test('sitemap lists every indexable page once', () => {
   const listed = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort();
   const indexable = [...pages].filter(([, html]) => !/<meta name="robots" content="noindex"/.test(html)).map(([path]) => SITE_URL + path).sort();
   assert.deepEqual(listed, indexable);
+});
+
+/** Demos linked from a page's #demos section, after checking each link and its picture. */
+function linkedDemos(path) {
+  const section = pages.get(path)?.match(/<section id="demos".*?<\/section>/s)?.[0] ?? '';
+  const links = [...section.matchAll(/<a [^>]*data-demo=[^>]*>/g)].map((m) => m[0]);
+  const ids = links.map((a) => attrs(a, 'data-demo')[0]);
+  assert.deepEqual(links.map((a) => attrs(a, 'href')[0]), ids.map((id) => `https://demos.the1stopsolution.in/${id}/`), path);
+  for (const a of links) assert.match(a, /target="_blank" rel="noopener"/, path);
+  const images = attrs(section, 'src');
+  assert.equal(images.length, ids.length, path);
+  images.forEach((src, i) => assert.ok(src.includes(`/${ids[i]}.`) && existsSync(`dist${src}`), `${path}: ${src}`));
+  return ids;
+}
+
+const bothLanguages = (path) => [path, localePath(path, 'hi')];
+
+test('the demos page lists every demo once', () => {
+  for (const path of bothLanguages('/demos')) assert.deepEqual(linkedDemos(path).sort(), DEMOS, path);
+});
+
+test('home and website pages show three demos and link to the demos page', () => {
+  for (const [path, demosPage] of ['/', '/website-development'].flatMap((p) => bothLanguages(p).map((q, i) => [q, bothLanguages('/demos')[i]]))) {
+    assert.equal(new Set(linkedDemos(path)).size, 3, path);
+    assert.match(pages.get(path).match(/<section id="demos".*?<\/section>/s)[0], new RegExp(`href="${demosPage}"`), path);
+  }
 });
 
 /** Values the form's select would submit: the value attribute, or the text without one. */

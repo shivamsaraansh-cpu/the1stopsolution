@@ -47,7 +47,8 @@ One team owns the whole path from build to customers: website or app, getting fo
 ## Evidence on Hand
 
 - Real: named team with photos (`src/data/team.ts`, `src/assets/team-*.webp`), published pricing, written payment and refund terms, FAQs drawn from the Terms, business address and hours.
-- Absent: no testimonials, case studies, client logos, portfolio screenshots, review scores or results figures. Do not fabricate any, and do not leave placeholders implying they exist.
+- Demo websites at demos.the1stopsolution.in: concept sites for made-up brands, shown as demos and never as client work.
+- Absent: no testimonials, case studies, client logos, client portfolio, review scores or results figures. Do not fabricate any, and do not leave placeholders implying they exist.
 
 ## Product Principles
 

@@ -21,7 +21,7 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   /** Picture shown when the link is shared: public/og/<name>-<lang>.jpg, 1200×630. */
-  ogImage?: 'home' | ServiceId;
+  ogImage?: 'home' | 'demos' | ServiceId;
   /** Extra JSON-LD objects for this page (the business itself is always included). */
   schema?: Record<string, unknown>[];
   /** Keep this page out of search results (e.g. /thank-you). */

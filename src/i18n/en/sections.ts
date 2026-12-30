@@ -2,6 +2,7 @@
 // Keys ending in "Html" may contain markup; everything else is plain text.
 import { SITE, inr } from '../../data/site';
 import { CURRENCIES } from '../../data/international';
+import type { DemoId, IndustryId } from '../../data/demos';
 import type { ServiceId } from '../../data/services';
 import type { TeamId } from '../../data/team';
 
@@ -15,6 +16,11 @@ export interface ServiceText {
   for: string;
   summary: string[]; // ticks on the card
   pageName: string; // landing page name in links and the footer
+}
+
+export interface DemoText {
+  name: string; // kind of business, not the demo's made-up brand
+  text: string; // what there is to try in it
 }
 
 // The first two steps are the same for every service; the last two describe what actually
@@ -77,6 +83,72 @@ export const sections = {
     eyebrow: 'What we do',
     heading: 'Build it, get it found, fill it with leads.',
     lead: 'Pick one service or let us run the whole thing.',
+  },
+
+  /** Demo websites (data/demos.ts). Never call them our work or our clients. */
+  demos: {
+    eyebrow: 'Demo websites',
+    heading: 'See what your website could look like',
+    lead: 'These are concept sites we designed for made-up brands. Open one, try it on your phone, and tell us what you like.',
+    open: 'Open live demo',
+    openLabel: (name: string): string => `Open live demo: ${name} (opens in a new tab)`,
+    imageAlt: (name: string): string => `Screenshot of the demo website: ${name}`,
+    all: (count: number): string => `See all ${count} demos`,
+
+    /** On /demos only: links to each industry, and the note below the list. */
+    navLabel: 'Demos by industry',
+    priceNote: 'The price of your website depends on the pages and features you choose. You get a fixed quote in writing before we start.',
+    priceLink: 'See our prices',
+    industries: {
+      education: 'Education',
+      health: 'Health',
+      travel: 'Travel',
+      'food-fitness': 'Food & fitness',
+      'real-estate': 'Real estate',
+    } satisfies Record<IndustryId, string>,
+
+    items: {
+      'education-coaching-centre': {
+        name: 'Coaching centre',
+        text: 'Course finder with batches and fees, results board, scholarship estimator and free demo class booking.',
+      },
+      'education-preschool': {
+        name: 'Preschool and daycare',
+        text: 'Age calculator that finds the right class, a day at school hour by hour, fees and school visit booking.',
+      },
+      'health-dental-clinic': {
+        name: 'Dental clinic',
+        text: 'Treatment price guide, before and after slider, and an appointment picker with time slots.',
+      },
+      'health-hospital': {
+        name: 'Hospital',
+        text: 'Departments floor by floor, a doctor finder, health check-ups compared side by side and appointment requests.',
+      },
+      'travel-tour-operator': {
+        name: 'Tour operator',
+        text: 'A globe to spin and pick a trip from, day-by-day plans, group dates and a trip cost estimator.',
+      },
+      'travel-taxi-service': {
+        name: 'Taxi service',
+        text: 'Fare estimator, cars with per-km rates, popular routes and airport transfers.',
+      },
+      'restaurant-fine-dining': {
+        name: 'Restaurant',
+        text: 'A menu that opens like a book, signature dishes, a tasting menu and table booking with time slots.',
+      },
+      'fitness-gym': {
+        name: 'Gym',
+        text: 'Class timetable, membership plans, BMI and calorie calculator, and free trial booking.',
+      },
+      'real-estate-luxury-agency': {
+        name: 'Luxury property agency',
+        text: 'Property filters, a map, an EMI calculator, and English and Hindi versions.',
+      },
+      'real-estate-farmland': {
+        name: 'Farmhouse plots',
+        text: 'A plot map buyers can explore, a gallery and site visit booking.',
+      },
+    } satisfies Record<DemoId, DemoText>,
   },
 
   otherServices: {

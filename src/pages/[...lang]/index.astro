@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Problem from '../../components/Problem.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
+import Demos from '../../components/Demos.astro';
 import Pricing from '../../components/Pricing.astro';
 import Process from '../../components/Process.astro';
 import Team from '../../components/Team.astro';
@@ -20,6 +21,7 @@ const text = t.pages.home;
   <Hero eyebrow={text.hero.eyebrow} lead={text.hero.lead} promises={text.hero.promises}><Fragment set:html={text.hero.titleHtml} /></Hero>
   <Problem />
   <ServiceCards />
+  <Demos />
   <Pricing />
   <Process />
   <Team />

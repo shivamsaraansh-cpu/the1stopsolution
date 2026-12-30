@@ -22,6 +22,8 @@ function clickLocation(a: HTMLAnchorElement): string {
  * separately as "generate_lead" on the thank-you page.
  * Social profile links (data-social, SocialLinks.astro) send "social_click" instead,
  * e.g. { network: 'instagram', click_location: 'footer' }, so they never count as contacts.
+ * Links to our demo sites (data-demo, Demos.astro) send "demo_click",
+ * e.g. { demo: 'real-estate-farmland', click_location: 'demos' }.
  */
 export function trackContactClicks(): void {
   document.addEventListener('click', (e) => {
@@ -29,6 +31,10 @@ export function trackContactClicks(): void {
     if (!a) return;
     if (a.dataset.social) {
       track('social_click', { network: a.dataset.social, click_location: clickLocation(a) });
+      return;
+    }
+    if (a.dataset.demo) {
+      track('demo_click', { demo: a.dataset.demo, click_location: clickLocation(a) });
       return;
     }
     const href = a.getAttribute('href') || '';
