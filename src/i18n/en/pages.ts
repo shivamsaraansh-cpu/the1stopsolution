@@ -183,9 +183,9 @@ export const pages = {
     meta: {
       title: 'Demo Websites for Every Kind of Business | The 1 Stop Solution',
       description:
-        'Open live demo websites for coaching centres, preschools, clinics, hospitals, restaurants, gyms, travel, taxis and real estate. Tell us which one you like.',
+        'Open live demo websites for coaching centres, preschools, clinics, hospitals, restaurants, gyms, travel, taxis, real estate and events. Tell us which you like.',
       ogTitle: 'Demo websites for businesses like yours | The 1 Stop Solution',
-      ogDescription: 'Live demos for clinics, coaching centres, restaurants, gyms, travel and real estate. Open one and try it.',
+      ogDescription: 'Live demos for clinics, coaching centres, restaurants, gyms, travel, real estate and events. Open one and try it.',
     },
     hero: {
       eyebrow: 'Demo websites',

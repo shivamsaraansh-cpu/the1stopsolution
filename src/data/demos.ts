@@ -9,7 +9,7 @@ import type { ImageMetadata } from 'astro';
 const DEMOS_URL = 'https://demos.the1stopsolution.in';
 
 /** Groups on /demos, in the order shown. Also their link: /demos#health. */
-export const INDUSTRIES = ['education', 'health', 'travel', 'food-fitness', 'real-estate'] as const;
+export const INDUSTRIES = ['education', 'health', 'travel', 'food-fitness', 'real-estate', 'events'] as const;
 export type IndustryId = (typeof INDUSTRIES)[number];
 
 export const DEMOS = [
@@ -23,6 +23,7 @@ export const DEMOS = [
   { id: 'fitness-gym', industry: 'food-fitness' },
   { id: 'real-estate-luxury-agency', industry: 'real-estate' },
   { id: 'real-estate-farmland', industry: 'real-estate' },
+  { id: 'events-dj-service', industry: 'events' },
 ] as const satisfies { id: string; industry: IndustryId }[];
 export type DemoId = (typeof DEMOS)[number]['id'];
 
