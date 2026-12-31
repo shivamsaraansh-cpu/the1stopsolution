@@ -81,6 +81,7 @@ export const sections: Messages['sections'] = {
       travel: 'यात्रा',
       'food-fitness': 'रेस्टोरेंट और जिम',
       'real-estate': 'रियल एस्टेट',
+      events: 'इवेंट',
     },
 
     items: {
@@ -123,6 +124,10 @@ export const sections: Messages['sections'] = {
       'real-estate-farmland': {
         name: 'फ़ार्महाउस के प्लॉट',
         text: 'प्लॉट का नक्शा जिसे ग्राहक खुद देख सकें, गैलरी और साइट विज़िट की बुकिंग।',
+      },
+      'events-dj-service': {
+        name: 'DJ और इवेंट मैनेजमेंट',
+        text: '3D DJ कंसोल जिसे ग्राहक खुद बजा सकें, स्टेज प्लानर जो साथ-साथ कीमत भी बताए, खाली तारीखों का कैलेंडर और रेट कार्ड।',
       },
     },
   },

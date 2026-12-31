@@ -105,6 +105,7 @@ export const sections = {
       travel: 'Travel',
       'food-fitness': 'Food & fitness',
       'real-estate': 'Real estate',
+      events: 'Events',
     } satisfies Record<IndustryId, string>,
 
     items: {
@@ -147,6 +148,10 @@ export const sections = {
       'real-estate-farmland': {
         name: 'Farmhouse plots',
         text: 'A plot map buyers can explore, a gallery and site visit booking.',
+      },
+      'events-dj-service': {
+        name: 'DJ and event management',
+        text: 'DJ decks visitors can play in 3D, a stage planner that adds up the price, a calendar of free dates and a rate card.',
       },
     } satisfies Record<DemoId, DemoText>,
   },
